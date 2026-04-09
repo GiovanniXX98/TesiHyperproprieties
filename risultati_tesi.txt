@@ -1,0 +1,30 @@
+
+--- NUOVA SESSIONE DI TEST: Thu Apr 09 18:29:18 CEST 2026 ---
+  Input 1: Pkg(70.2064395273037kg, 100cm3) -> 803
+  Input 2: Pkg(88.66774896237084kg, 100cm3) -> 1080
+  [PASS] Proprietà rispettata.
+  Input 1: Pkg(72.64950505948653kg, 100cm3) -> 789
+  Input 2: Pkg(89.04617908952908kg, 100cm3) -> 1035
+  [PASS] Proprietà rispettata.
+  Input: Session(user_930)
+  [PASS] Consistenza ok.
+  Input: Session(user_697)
+  [PASS] Consistenza ok.
+  Input 1: Order(50, STORE_A) -> STORE_A_50
+  Input 2: Order(50, STORE_B) -> STORE_B_50
+  [PASS] Output distinti.
+  Input 1: Order(71, STORE_A) -> 71
+  Input 2: Order(71, STORE_B) -> 71
+  [FAIL] Collisione rilevata!
+  A: Document, B: SignedDocument
+  R(A,B): false, R(B,A): false
+  [PASS] Simmetria ok.
+  A: Document, B: SignedDocument
+  R(A,B): true, R(B,A): false
+  [FAIL] Asimmetria rilevata!
+  T1: Task(14, EMER), T2: Task(65)
+  R(1,2): true, R(2,1): false
+  [PASS] Asimmetria ok.
+  T1: Task(16), T2: Task(56)
+  R(1,2): true, R(2,1): false
+  [PASS] Asimmetria ok.
