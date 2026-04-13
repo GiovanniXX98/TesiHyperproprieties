@@ -3,28 +3,79 @@
   Input 1: Pkg(70.2064395273037kg, 100cm3) -> 803
   Input 2: Pkg(88.66774896237084kg, 100cm3) -> 1080
   [PASS] Proprietà rispettata.
+
   Input 1: Pkg(72.64950505948653kg, 100cm3) -> 789
   Input 2: Pkg(89.04617908952908kg, 100cm3) -> 1035
   [PASS] Proprietà rispettata.
+
   Input: Session(user_930)
   [PASS] Consistenza ok.
   Input: Session(user_697)
   [PASS] Consistenza ok.
+
   Input 1: Order(50, STORE_A) -> STORE_A_50
   Input 2: Order(50, STORE_B) -> STORE_B_50
   [PASS] Output distinti.
+
   Input 1: Order(71, STORE_A) -> 71
   Input 2: Order(71, STORE_B) -> 71
   [FAIL] Collisione rilevata!
+
   A: Document, B: SignedDocument
   R(A,B): false, R(B,A): false
   [PASS] Simmetria ok.
   A: Document, B: SignedDocument
   R(A,B): true, R(B,A): false
   [FAIL] Asimmetria rilevata!
+  ( qui viene rilevato correttamente che signed document e extend di document e l'equals fallisce)
+  
   T1: Task(14, EMER), T2: Task(65)
   R(1,2): true, R(2,1): false
   [PASS] Asimmetria ok.
   T1: Task(16), T2: Task(56)
   R(1,2): true, R(2,1): false
   [PASS] Asimmetria ok.
+
+--- NUOVA SESSIONE DI TEST: Mon Apr 13 20:14:36 CEST 2026 ---
+  Input 1: Pkg(88.85161031477611kg, 100cm3) -> 1082
+  Input 2: Pkg(101.6587597512781kg, 100cm3) -> 1274
+  [PASS] Proprietà rispettata.
+
+  Input 1: Pkg(36.31788526395298kg, 100cm3) -> 363
+  Input 2: Pkg(38.36264718254611kg, 100cm3) -> 383
+  [PASS] Proprietà rispettata.
+  (proprieta rispettata perche distanza di input non e abbastanza
+  definendo w2 su w1 gli input sono vicini e non vado a catturare l'errore in monotonia)
+
+
+  Input: Session(user_330)
+  [PASS] Consistenza ok.
+
+  Input: Session(user_318)
+  [FAIL] Inconsistenza! -266206426 != 0 
+  (random next boolean ci fa saltare nel precedente esempio era pass pero 
+  perche e randomico lo stato in cui dia consistenza per hashcode)
+
+  Input 1: Order(36, STORE_A) -> STORE_A_36
+  Input 2: Order(36, STORE_B) -> STORE_B_36
+  [PASS] Output distinti.
+
+  Input 1: Order(23, STORE_A) -> 23
+  Input 2: Order(23, STORE_B) -> 23
+  [FAIL] Collisione rilevata!
+
+  A: Document, B: SignedDocument
+  R(A,B): false, R(B,A): false
+  [PASS] Simmetria ok.
+  A: Document, B: SignedDocument
+  R(A,B): true, R(B,A): false
+  [FAIL] Asimmetria rilevata!
+
+  T1: Task(48), T2: Task(65)
+  R(1,2): true, R(2,1): false
+  [PASS] Asimmetria ok.
+  T1: Task(46), T2: Task(92, EMER)
+  R(1,2): false, R(2,1): true
+  [PASS] Asimmetria ok.
+( non si riesce a verificare semplicemente con due input ci sono casi 
+avversari)
