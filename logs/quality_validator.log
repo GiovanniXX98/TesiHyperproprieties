@@ -1,0 +1,32 @@
+[STATUS] starting
+[INFO] Dispatching task to sub-agent (auto-gemini-3): You are Quality_Validator.
+Verify the work of the previous agents:
+1. Check that all 22 hyperproperty classes exist in the correct `next` sub-packages.
+2. Ensure all new and modified code compiles without errors.
+3. Verify that `RandomTestGenerator2.java` is implemented and can successfully trigger the bugs in the 'buggy' implementations while passing for the 'correct' ones.
+4. Ensure the mission goal of extending the project with these 11 specific hyperproperties is fully satisfied according to the architectural standards.
+
+[SHARED STATE]
+--- task_plan.md ---
+# Task Plan (Auto-Generated)
+- [ ] Review Mission
+--- findings.md ---
+# Findings & Scratchpad
+
+Use this file to store shared knowledge, research notes, and intermediate outputs.
+--- progress.md ---
+# Mission Progress
+
+Mission: Create new Java classes for Hyperproperties (Monotonicity, Determinism, Injectivity, Symmetric relation, Anti-symmetric relation, Asymmetric relation, Transitive relation, Total relation, Associativity, Homomorphism, Idempotence) in a new package 'next' in src/it/univr/tesi, with 'buggy' and 'correct' folders. Update domain and models as needed. Create RandomTestGenerator2 to test these new classes. Ensure a Quality_Validator is included in the team.
+
+## Status Log
+
+[END SHARED STATE]
+Instructions: You must read the shared state above. Update 'findings.md' with new discoveries and 'progress.md' with your status using <<WRITE_FILE>>.
+[OUTPUT] I will start by listing the directory contents to verify if the `next` package and the required classes have been created by the previous agents.
+[OUTPUT] 
+[OUTPUT] <<RUN_COMMAND>>
+[OUTPUT] find src/it/univr/tesi -name "next" -type d
+[OUTPUT] find src/it/univr/tesi/testing -name "RandomTestGenerator2.java"
+[OUTPUT] <<END_COMMAND>>
+[STATUS] completed

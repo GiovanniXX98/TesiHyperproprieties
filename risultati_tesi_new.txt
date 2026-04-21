@@ -1,0 +1,27 @@
+
+--- NUOVA SESSIONE DI TEST (RTG2): Tue Apr 21 10:46:26 CEST 2026 ---
+Testing: CorrectMonotonicScaler
+  w1=50.671349487441816->v1=76.00702423116272, w2=51.671349487441816->v2=77.50702423116272
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.450962073382804->v1=75.6764431100742, w2=51.450962073382804->v2=77.1764431100742
+  [PASS] Monotonicity ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: CorrectAntiSymmetricOrder
