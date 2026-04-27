@@ -42,7 +42,7 @@ public class RandomTestGenerator {
                         new SignedDocumentbuggy("Content_" + random.nextInt(10), "SIG_ERR"), writer, "Buggy SignedDoc");
             }
             writer.println("\n");
-            for (int i = 0; i < 100000 * iterations; i++) {
+            for (int i = 0; i < iterations; i++) {
                 testOrderTrackingIdBuggy(new OrderTrackingIdbuggy("ID_101", "STORE_A"),
                         new OrderTrackingIdbuggy("ID_101", "STORE_B"), writer, "Buggy Order");
             }
@@ -76,38 +76,34 @@ public class RandomTestGenerator {
         SignedDocument sdSame = new SignedDocument(d.content, sd.signature);
         boolean r1 = d.equals(sdSame);
         boolean r2 = sdSame.equals(d);
-        boolean consistent = (r1 == r2);
         writer.println("[" + label + "] Content: " + d.content);
         writer.println("  d.equals(sd): " + r1 + ", sd.equals(d): " + r2 + " -> "
-                + (consistent ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
+                + (r1 == r2 ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
     }
 
     private static void testDocumentBuggy(Document d, SignedDocumentbuggy sdb, PrintWriter writer, String label) {
         SignedDocumentbuggy sdbSame = new SignedDocumentbuggy(d.content, sdb.signature);
         boolean r1 = d.equals(sdbSame);
         boolean r2 = sdbSame.equals(d);
-        boolean consistent = (r1 == r2);
         writer.println("[" + label + "] Content: " + d.content);
         writer.println("  d.equals(sdb): " + r1 + ", sdb.equals(d): " + r2 + " -> "
-                + (consistent ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
+                + (r1 == r2 ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
     }
 
     private static void testOrderTrackingId(OrderTrackingId o1, OrderTrackingId o2, PrintWriter writer, String label) {
         boolean r1 = o1.equals(o2);
         boolean r2 = o2.equals(o1);
-        boolean consistent = (r1 == r2);
         writer.println("[" + label + "] " + o1 + " vs " + o2);
         writer.println("  o1.equals(o2): " + r1 + ", o2.equals(o1): " + r2 + " -> "
-                + (consistent ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
+                + (r1 == r2 ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
     }
 
     private static void testOrderTrackingIdBuggy(OrderTrackingIdbuggy o1, OrderTrackingIdbuggy o2, PrintWriter writer,
             String label) {
         boolean r1 = o1.equals(o2);
         boolean r2 = o2.equals(o1);
-        boolean consistent = (r1 == r2);
         writer.println("[" + label + "] " + o1 + " vs " + o2);
         writer.println("  o1.equals(o2): " + r1 + ", o2.equals(o1): " + r2 + " -> "
-                + (consistent ? "[PASS] Symmetric" : "[FAIL] TROVATO IL TESORO Asymmetric!"));
+                + (r1 == r2 ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
     }
 }

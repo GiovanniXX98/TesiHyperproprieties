@@ -10,14 +10,14 @@ public class SignedDocument extends Document {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null)
+        if (o instanceof SignedDocument) {
+            SignedDocument sd = (SignedDocument) o;
+            return this.signature.equals(sd.signature) && this.content.equals(sd.content);
+        } else if (o instanceof Document) {
+            Document d = (Document) o;
+            return this.content.equals(d.content);
+        } else {
             return false;
-        // Se non è un SignedDocument, delega alla superclasse (Document)
-        // Questo garantisce simmetria con Document
-        if (!(o instanceof SignedDocument))
-            return super.equals(o);
-
-        SignedDocument sd = (SignedDocument) o;
-        return super.equals(o) && this.signature.equals(sd.signature);
+        }
     }
 }
