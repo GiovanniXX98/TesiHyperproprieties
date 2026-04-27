@@ -2,8 +2,6 @@
 /*
 /classinew/test_results.txt
 # Eccezioni: non ignorare queste
-!/classinew/tesi
-!/classinew/bin
-!/calssinew/run.sh
+!/clasinew
 !/.gitignore
 
