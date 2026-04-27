@@ -20,11 +20,14 @@ Assicurati di avere il JDK installato (versione 8 o superiore).
 
 1. **Compilazione:**
 // compilazioni classi 
-javac -d bin src/it/univr/tesi/domain/*.java src/it/univr/tesi/models/*.java 
-                src/it/univr/tesi/correct/*.java 
-                src/it/univr/tesi/buggy/*.java 
-                src/it/univr/tesi/Main.java 
-                src/it/univr/tesi/testing/*.java
+javac -d bin src/it/univr/tesi/domain/*.java \
+             src/it/univr/tesi/models/*.java \
+             src/it/univr/tesi/correct/*.java \
+             src/it/univr/tesi/buggy/*.java \
+             src/it/univr/tesi/next/correct/*.java \
+             src/it/univr/tesi/next/buggy/*.java \
+             src/it/univr/tesi/testing/*.java \
+             src/it/univr/tesi/Main.java
 
 2. **Esecuzione:**
  

@@ -25,3 +25,2715 @@ Testing: BuggySymmetricDistance
   R(1,2)=false, R(2,1)=true
   [FAIL] Symmetry violated!
 Testing: CorrectAntiSymmetricOrder
+
+--- NUOVA SESSIONE DI TEST (RTG2): Tue Apr 21 10:46:50 CEST 2026 ---
+Testing: CorrectMonotonicScaler
+  w1=50.883350838678936->v1=76.3250262580184, w2=51.883350838678936->v2=77.8250262580184
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.597020178559234->v1=74.39553026783885, w2=50.597020178559234->v2=75.89553026783885
+  [PASS] Monotonicity ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@37bba400, A+(B+C)=it.univr.tesi.domain.Document@179d3b25
+  [PASS] Associativity ok.
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5010be6, A+(B+C)=it.univr.tesi.domain.Document@685f4c2e
+  [PASS] Associativity ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@31221be2, f(f(d))=it.univr.tesi.domain.Document@377dca04
+  [PASS] Idempotence ok.
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@21b8d17c, f(f(d))=it.univr.tesi.domain.Document@6433a2
+  [FAIL] Idempotence violated!
+
+--- NUOVA SESSIONE DI TEST (RTG2): Tue Apr 21 10:47:12 CEST 2026 ---
+Testing: CorrectMonotonicScaler
+  w1=49.866623725399634->v1=74.79993558809946, w2=49.966623725399636->v2=74.94993558809945
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.32932096844795->v1=75.49398145267193, w2=50.42932096844795->v2=75.64398145267194
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.37064502143017->v1=75.55596753214526, w2=50.47064502143017->v2=75.70596753214525
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.86505752199381->v1=74.79758628299072, w2=49.96505752199381->v2=74.94758628299073
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.99050272990476->v1=74.98575409485714, w2=50.09050272990476->v2=75.13575409485715
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.60466548980755->v1=74.40699823471132, w2=49.70466548980755->v2=74.55699823471133
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.04017999370127->v1=75.06026999055192, w2=50.140179993701274->v2=75.21026999055191
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.398936330389624->v1=75.59840449558443, w2=50.498936330389625->v2=75.74840449558444
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.23120197574598->v1=75.34680296361897, w2=50.331201975745984->v2=75.49680296361898
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.79606609764812->v1=74.69409914647218, w2=49.896066097648124->v2=74.84409914647219
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.578308662226696->v1=74.36746299334004, w2=49.6783086622267->v2=74.51746299334005
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.15765693053454->v1=75.23648539580182, w2=50.257656930534544->v2=75.38648539580181
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.83769613861316->v1=74.75654420791975, w2=49.93769613861316->v2=74.90654420791975
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.53859858563109->v1=74.30789787844664, w2=49.638598585631094->v2=74.45789787844664
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.90539792507564->v1=74.85809688761346, w2=50.00539792507564->v2=75.00809688761346
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.308971730318056->v1=75.46345759547708, w2=50.40897173031806->v2=75.61345759547709
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.421756500647845->v1=75.63263475097176, w2=50.52175650064785->v2=75.78263475097177
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=50.47467886602539->v1=75.71201829903809, w2=50.574678866025394->v2=75.86201829903808
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.70423545222677->v1=74.55635317834015, w2=49.80423545222677->v2=74.70635317834015
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.995172892191384->v1=74.99275933828707, w2=50.095172892191385->v2=75.14275933828708
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.663679456475215->v1=74.49551918471282, w2=49.76367945647522->v2=74.64551918471282
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.45785938710077->v1=75.68678908065115, w2=50.55785938710077->v2=75.83678908065116
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.47529746926674->v1=75.71294620390012, w2=50.575297469266744->v2=75.86294620390012
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.05907000536517->v1=75.08860500804775, w2=50.15907000536517->v2=75.23860500804776
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.98001000816058->v1=74.97001501224088, w2=50.080010008160585->v2=75.12001501224088
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.473633400832746->v1=75.71045010124912, w2=50.57363340083275->v2=75.86045010124911
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.417369112674216->v1=75.62605366901133, w2=50.51736911267422->v2=75.77605366901133
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.334829836574684->v1=75.50224475486203, w2=50.434829836574686->v2=75.65224475486202
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.5491650585202->v1=74.3237475877803, w2=49.649165058520204->v2=74.47374758778031
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.36284852344969->v1=75.54427278517454, w2=50.46284852344969->v2=75.69427278517455
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=50.26233227225948->v1=75.39349840838922, w2=50.36233227225948->v2=75.54349840838921
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.794846636377144->v1=74.69226995456572, w2=49.894846636377146->v2=74.84226995456572
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.65824366791701->v1=74.48736550187552, w2=49.758243667917014->v2=74.63736550187552
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.508526920471844->v1=74.26279038070777, w2=49.608526920471846->v2=74.41279038070778
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.58844309168098->v1=74.38266463752147, w2=49.68844309168098->v2=74.53266463752146
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.87213145646485->v1=74.80819718469728, w2=49.97213145646485->v2=74.95819718469727
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.807944403060795->v1=74.7119166045912, w2=49.907944403060796->v2=74.86191660459119
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.878334503012596->v1=74.8175017545189, w2=49.9783345030126->v2=74.96750175451889
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.93817989860601->v1=74.90726984790902, w2=50.03817989860601->v2=75.05726984790901
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.962279173232815->v1=74.94341875984922, w2=50.06227917323282->v2=75.09341875984923
+  [PASS] Monotonicity ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,3)=true, R(1,3)=true
+  [PASS] Transitivity ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@37bba400, A+(B+C)=it.univr.tesi.domain.Document@179d3b25
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@254989ff, A+(B+C)=it.univr.tesi.domain.Document@5d099f62
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@37f8bb67, A+(B+C)=it.univr.tesi.domain.Document@49c2faae
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@20ad9418, A+(B+C)=it.univr.tesi.domain.Document@31cefde0
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@439f5b3d, A+(B+C)=it.univr.tesi.domain.Document@1d56ce6a
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5197848c, A+(B+C)=it.univr.tesi.domain.Document@17f052a3
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2e0fa5d3, A+(B+C)=it.univr.tesi.domain.Document@5010be6
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@685f4c2e, A+(B+C)=it.univr.tesi.domain.Document@7daf6ecc
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2e5d6d97, A+(B+C)=it.univr.tesi.domain.Document@238e0d81
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@31221be2, A+(B+C)=it.univr.tesi.domain.Document@377dca04
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@728938a9, A+(B+C)=it.univr.tesi.domain.Document@21b8d17c
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@6433a2, A+(B+C)=it.univr.tesi.domain.Document@5910e440
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@6267c3bb, A+(B+C)=it.univr.tesi.domain.Document@533ddba
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@246b179d, A+(B+C)=it.univr.tesi.domain.Document@7a07c5b4
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@26a1ab54, A+(B+C)=it.univr.tesi.domain.Document@3d646c37
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@41cf53f9, A+(B+C)=it.univr.tesi.domain.Document@5a10411
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2ef1e4fa, A+(B+C)=it.univr.tesi.domain.Document@306a30c7
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@b81eda8, A+(B+C)=it.univr.tesi.domain.Document@68de145
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@27fa135a, A+(B+C)=it.univr.tesi.domain.Document@46f7f36a
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@421faab1, A+(B+C)=it.univr.tesi.domain.Document@2b71fc7e
+  [PASS] Associativity ok.
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@7aec35a, A+(B+C)=it.univr.tesi.domain.Document@67424e82
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@42110406, A+(B+C)=it.univr.tesi.domain.Document@531d72ca
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@22d8cfe0, A+(B+C)=it.univr.tesi.domain.Document@579bb367
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@1de0aca6, A+(B+C)=it.univr.tesi.domain.Document@255316f2
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@41906a77, A+(B+C)=it.univr.tesi.domain.Document@4b9af9a9
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5387f9e0, A+(B+C)=it.univr.tesi.domain.Document@6e5e91e4
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2cdf8d8a, A+(B+C)=it.univr.tesi.domain.Document@30946e09
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5cb0d902, A+(B+C)=it.univr.tesi.domain.Document@46fbb2c1
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@1698c449, A+(B+C)=it.univr.tesi.domain.Document@5ef04b5
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5f4da5c3, A+(B+C)=it.univr.tesi.domain.Document@443b7951
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@14514713, A+(B+C)=it.univr.tesi.domain.Document@69663380
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5b37e0d2, A+(B+C)=it.univr.tesi.domain.Document@4459eb14
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5a2e4553, A+(B+C)=it.univr.tesi.domain.Document@28c97a5
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@6659c656, A+(B+C)=it.univr.tesi.domain.Document@6d5380c2
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@45ff54e6, A+(B+C)=it.univr.tesi.domain.Document@2328c243
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@bebdb06, A+(B+C)=it.univr.tesi.domain.Document@7a4f0f29
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@45283ce2, A+(B+C)=it.univr.tesi.domain.Document@2077d4de
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@7591083d, A+(B+C)=it.univr.tesi.domain.Document@77a567e1
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@736e9adb, A+(B+C)=it.univr.tesi.domain.Document@6d21714c
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@108c4c35, A+(B+C)=it.univr.tesi.domain.Document@4ccabbaa
+  [FAIL] Associativity violated!
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4629104a, f(f(d))=it.univr.tesi.domain.Document@27f8302d
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4d76f3f8, f(f(d))=it.univr.tesi.domain.Document@2d8e6db6
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@23ab930d, f(f(d))=it.univr.tesi.domain.Document@4534b60d
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@3fa77460, f(f(d))=it.univr.tesi.domain.Document@619a5dff
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1ed6993a, f(f(d))=it.univr.tesi.domain.Document@7e32c033
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@7ab2bfe1, f(f(d))=it.univr.tesi.domain.Document@497470ed
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@63c12fb0, f(f(d))=it.univr.tesi.domain.Document@b1a58a3
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@6438a396, f(f(d))=it.univr.tesi.domain.Document@e2144e4
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@6477463f, f(f(d))=it.univr.tesi.domain.Document@3d71d552
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1cf4f579, f(f(d))=it.univr.tesi.domain.Document@18769467
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@46ee7fe8, f(f(d))=it.univr.tesi.domain.Document@7506e922
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4ee285c6, f(f(d))=it.univr.tesi.domain.Document@621be5d1
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@573fd745, f(f(d))=it.univr.tesi.domain.Document@15327b79
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4f2410ac, f(f(d))=it.univr.tesi.domain.Document@722c41f4
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@5b80350b, f(f(d))=it.univr.tesi.domain.Document@5d6f64b1
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@32a1bec0, f(f(d))=it.univr.tesi.domain.Document@22927a81
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@78e03bb5, f(f(d))=it.univr.tesi.domain.Document@5e8c92f4
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@61e4705b, f(f(d))=it.univr.tesi.domain.Document@50134894
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@2957fcb0, f(f(d))=it.univr.tesi.domain.Document@1376c05c
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@51521cc1, f(f(d))=it.univr.tesi.domain.Document@1b4fb997
+  [PASS] Idempotence ok.
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@28ba21f3, f(f(d))=it.univr.tesi.domain.Document@694f9431
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@f2a0b8e, f(f(d))=it.univr.tesi.domain.Document@593634ad
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@20fa23c1, f(f(d))=it.univr.tesi.domain.Document@3581c5f3
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@6aa8ceb6, f(f(d))=it.univr.tesi.domain.Document@2530c12
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@73c6c3b2, f(f(d))=it.univr.tesi.domain.Document@48533e64
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@64a294a6, f(f(d))=it.univr.tesi.domain.Document@7e0b37bc
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@3b95a09c, f(f(d))=it.univr.tesi.domain.Document@6ae40994
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1a93a7ca, f(f(d))=it.univr.tesi.domain.Document@3d82c5f3
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@2b05039f, f(f(d))=it.univr.tesi.domain.Document@61e717c2
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@66cd51c3, f(f(d))=it.univr.tesi.domain.Document@4dcbadb4
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4e515669, f(f(d))=it.univr.tesi.domain.Document@17d10166
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1b9e1916, f(f(d))=it.univr.tesi.domain.Document@ba8a1dc
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4f8e5cde, f(f(d))=it.univr.tesi.domain.Document@504bae78
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@3b764bce, f(f(d))=it.univr.tesi.domain.Document@759ebb3d
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@484b61fc, f(f(d))=it.univr.tesi.domain.Document@45fe3ee3
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4cdf35a9, f(f(d))=it.univr.tesi.domain.Document@4c98385c
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@5fcfe4b2, f(f(d))=it.univr.tesi.domain.Document@6bf2d08e
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@5eb5c224, f(f(d))=it.univr.tesi.domain.Document@53e25b76
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@73a8dfcc, f(f(d))=it.univr.tesi.domain.Document@ea30797
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@7e774085, f(f(d))=it.univr.tesi.domain.Document@3f8f9dd6
+  [FAIL] Idempotence violated!
+
+--- NUOVA SESSIONE DI TEST (RTG2): Tue Apr 21 10:47:45 CEST 2026 ---
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: CorrectMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=75.15
+  [PASS] Monotonicity ok.
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: BuggyMonotonicScaler
+  w1=49.9->v1=74.85, w2=50.1->v2=60.12
+  [FAIL] Monotonicity violated!
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: CorrectDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038143, r2=-261038145
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038140
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038144, r2=-261038140
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038137
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038142
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038136, r2=-261038145
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038143
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038144
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038137, r2=-261038142
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038144, r2=-261038145
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038144, r2=-261038141
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038138, r2=-261038145
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038142, r2=-261038145
+  [FAIL] Determinism violated!
+Testing: BuggyDeterministicHasher
+  r1=-261038145, r2=-261038145
+  [PASS] Determinism ok.
+Testing: BuggyDeterministicHasher
+  r1=-261038138, r2=-261038145
+  [FAIL] Determinism violated!
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: CorrectInjectiveEncoder
+  o1->r1=TrackingId(TRK-1-A), o2->r2=TrackingId(TRK-11-B)
+  [PASS] Injectivity ok.
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: BuggyInjectiveEncoder
+  o1->r1=TrackingId(TRK-1), o2->r2=TrackingId(TRK-1)
+  [FAIL] Injectivity violated (Collision)!
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: CorrectSymmetricDistance
+  R(1,2)=true, R(2,1)=true
+  [PASS] Symmetry ok.
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: BuggySymmetricDistance
+  R(1,2)=false, R(2,1)=true
+  [FAIL] Symmetry violated!
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: CorrectAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=false
+  [PASS] Anti-symmetry ok.
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: BuggyAntiSymmetricOrder
+  R(1,2)=true, R(2,1)=true
+  [FAIL] Anti-symmetry violated!
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: CorrectAsymmetricPrecedence
+  R(1,1)=false
+  [PASS] Asymmetry ok.
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: BuggyAsymmetricPrecedence
+  R(1,1)=true
+  [FAIL] Asymmetry violated (R(a,a) is true)!
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: CorrectTransitiveDependency
+  R(1,2)=true, R(2,1)=false, R(1,1)=false
+  [PASS] Transitivity ok.
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: BuggyTransitiveDependency
+  R(1,2)=true, R(2,1)=true, R(1,1)=false
+  [FAIL] Transitivity violated!
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: CorrectTotalComparison
+  R(p,p)=true
+  [PASS] Totality ok.
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: BuggyTotalComparison
+  R(p,p)=false
+  [FAIL] Totality violated (R(a,a) is false)!
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@37bba400, A+(B+C)=it.univr.tesi.domain.Document@179d3b25
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@254989ff, A+(B+C)=it.univr.tesi.domain.Document@5d099f62
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@37f8bb67, A+(B+C)=it.univr.tesi.domain.Document@49c2faae
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@20ad9418, A+(B+C)=it.univr.tesi.domain.Document@31cefde0
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@439f5b3d, A+(B+C)=it.univr.tesi.domain.Document@1d56ce6a
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5197848c, A+(B+C)=it.univr.tesi.domain.Document@17f052a3
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2e0fa5d3, A+(B+C)=it.univr.tesi.domain.Document@5010be6
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@685f4c2e, A+(B+C)=it.univr.tesi.domain.Document@7daf6ecc
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2e5d6d97, A+(B+C)=it.univr.tesi.domain.Document@238e0d81
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@31221be2, A+(B+C)=it.univr.tesi.domain.Document@377dca04
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@728938a9, A+(B+C)=it.univr.tesi.domain.Document@21b8d17c
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@6433a2, A+(B+C)=it.univr.tesi.domain.Document@5910e440
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@6267c3bb, A+(B+C)=it.univr.tesi.domain.Document@533ddba
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@246b179d, A+(B+C)=it.univr.tesi.domain.Document@7a07c5b4
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@26a1ab54, A+(B+C)=it.univr.tesi.domain.Document@3d646c37
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@41cf53f9, A+(B+C)=it.univr.tesi.domain.Document@5a10411
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2ef1e4fa, A+(B+C)=it.univr.tesi.domain.Document@306a30c7
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@b81eda8, A+(B+C)=it.univr.tesi.domain.Document@68de145
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@27fa135a, A+(B+C)=it.univr.tesi.domain.Document@46f7f36a
+  [PASS] Associativity ok.
+Testing: CorrectAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@421faab1, A+(B+C)=it.univr.tesi.domain.Document@2b71fc7e
+  [PASS] Associativity ok.
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@7aec35a, A+(B+C)=it.univr.tesi.domain.Document@67424e82
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@42110406, A+(B+C)=it.univr.tesi.domain.Document@531d72ca
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@22d8cfe0, A+(B+C)=it.univr.tesi.domain.Document@579bb367
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@1de0aca6, A+(B+C)=it.univr.tesi.domain.Document@255316f2
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@41906a77, A+(B+C)=it.univr.tesi.domain.Document@4b9af9a9
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5387f9e0, A+(B+C)=it.univr.tesi.domain.Document@6e5e91e4
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@2cdf8d8a, A+(B+C)=it.univr.tesi.domain.Document@30946e09
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5cb0d902, A+(B+C)=it.univr.tesi.domain.Document@46fbb2c1
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@1698c449, A+(B+C)=it.univr.tesi.domain.Document@5ef04b5
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5f4da5c3, A+(B+C)=it.univr.tesi.domain.Document@443b7951
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@14514713, A+(B+C)=it.univr.tesi.domain.Document@69663380
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5b37e0d2, A+(B+C)=it.univr.tesi.domain.Document@4459eb14
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@5a2e4553, A+(B+C)=it.univr.tesi.domain.Document@28c97a5
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@6659c656, A+(B+C)=it.univr.tesi.domain.Document@6d5380c2
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@45ff54e6, A+(B+C)=it.univr.tesi.domain.Document@2328c243
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@bebdb06, A+(B+C)=it.univr.tesi.domain.Document@7a4f0f29
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@45283ce2, A+(B+C)=it.univr.tesi.domain.Document@2077d4de
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@7591083d, A+(B+C)=it.univr.tesi.domain.Document@77a567e1
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@736e9adb, A+(B+C)=it.univr.tesi.domain.Document@6d21714c
+  [FAIL] Associativity violated!
+Testing: BuggyAssociativeMerger
+  (A+B)+C=it.univr.tesi.domain.Document@108c4c35, A+(B+C)=it.univr.tesi.domain.Document@4ccabbaa
+  [FAIL] Associativity violated!
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: CorrectHomomorphicFunction
+  f(x)=4.0, f(y)=9.0, f(x*y)=36.0
+  [PASS] Homomorphism ok.
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: BuggyHomomorphicFunction
+  f(x)=3.0, f(y)=4.0, f(x*y)=7.0
+  [FAIL] Homomorphism violated!
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4629104a, f(f(d))=it.univr.tesi.domain.Document@27f8302d
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4d76f3f8, f(f(d))=it.univr.tesi.domain.Document@2d8e6db6
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@23ab930d, f(f(d))=it.univr.tesi.domain.Document@4534b60d
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@3fa77460, f(f(d))=it.univr.tesi.domain.Document@619a5dff
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1ed6993a, f(f(d))=it.univr.tesi.domain.Document@7e32c033
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@7ab2bfe1, f(f(d))=it.univr.tesi.domain.Document@497470ed
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@63c12fb0, f(f(d))=it.univr.tesi.domain.Document@b1a58a3
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@6438a396, f(f(d))=it.univr.tesi.domain.Document@e2144e4
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@6477463f, f(f(d))=it.univr.tesi.domain.Document@3d71d552
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1cf4f579, f(f(d))=it.univr.tesi.domain.Document@18769467
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@46ee7fe8, f(f(d))=it.univr.tesi.domain.Document@7506e922
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4ee285c6, f(f(d))=it.univr.tesi.domain.Document@621be5d1
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@573fd745, f(f(d))=it.univr.tesi.domain.Document@15327b79
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4f2410ac, f(f(d))=it.univr.tesi.domain.Document@722c41f4
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@5b80350b, f(f(d))=it.univr.tesi.domain.Document@5d6f64b1
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@32a1bec0, f(f(d))=it.univr.tesi.domain.Document@22927a81
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@78e03bb5, f(f(d))=it.univr.tesi.domain.Document@5e8c92f4
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@61e4705b, f(f(d))=it.univr.tesi.domain.Document@50134894
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@2957fcb0, f(f(d))=it.univr.tesi.domain.Document@1376c05c
+  [PASS] Idempotence ok.
+Testing: CorrectIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@51521cc1, f(f(d))=it.univr.tesi.domain.Document@1b4fb997
+  [PASS] Idempotence ok.
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@28ba21f3, f(f(d))=it.univr.tesi.domain.Document@694f9431
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@f2a0b8e, f(f(d))=it.univr.tesi.domain.Document@593634ad
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@20fa23c1, f(f(d))=it.univr.tesi.domain.Document@3581c5f3
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@6aa8ceb6, f(f(d))=it.univr.tesi.domain.Document@2530c12
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@73c6c3b2, f(f(d))=it.univr.tesi.domain.Document@48533e64
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@64a294a6, f(f(d))=it.univr.tesi.domain.Document@7e0b37bc
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@3b95a09c, f(f(d))=it.univr.tesi.domain.Document@6ae40994
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1a93a7ca, f(f(d))=it.univr.tesi.domain.Document@3d82c5f3
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@2b05039f, f(f(d))=it.univr.tesi.domain.Document@61e717c2
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@66cd51c3, f(f(d))=it.univr.tesi.domain.Document@4dcbadb4
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4e515669, f(f(d))=it.univr.tesi.domain.Document@17d10166
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@1b9e1916, f(f(d))=it.univr.tesi.domain.Document@ba8a1dc
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4f8e5cde, f(f(d))=it.univr.tesi.domain.Document@504bae78
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@3b764bce, f(f(d))=it.univr.tesi.domain.Document@759ebb3d
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@484b61fc, f(f(d))=it.univr.tesi.domain.Document@45fe3ee3
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@4cdf35a9, f(f(d))=it.univr.tesi.domain.Document@4c98385c
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@5fcfe4b2, f(f(d))=it.univr.tesi.domain.Document@6bf2d08e
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@5eb5c224, f(f(d))=it.univr.tesi.domain.Document@53e25b76
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@73a8dfcc, f(f(d))=it.univr.tesi.domain.Document@ea30797
+  [FAIL] Idempotence violated!
+Testing: BuggyIdempotentCleaner
+  f(d)=it.univr.tesi.domain.Document@7e774085, f(f(d))=it.univr.tesi.domain.Document@3f8f9dd6
+  [FAIL] Idempotence violated!

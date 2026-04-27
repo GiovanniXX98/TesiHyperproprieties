@@ -37,7 +37,10 @@ public class RandomTestGenerator2 {
             };
 
             for (Object target : targets) {
-                runTest(target, writer);
+                // Eseguiamo più iterazioni per i casi randomici/sottili
+                for (int i = 0; i < 20; i++) {
+                    runTest(target, writer);
+                }
             }
         } catch (IOException e) {
             System.err.println("Errore scrittura file: " + e.getMessage());
@@ -68,8 +71,8 @@ public class RandomTestGenerator2 {
     private static void testFunzione(Funzione f, PrintWriter writer) {
         String name = f.getName();
         if (name.contains("Monotonic")) {
-            double w1 = 49.0 + random.nextDouble() * 2;
-            double w2 = w1 + 1.0;
+            double w1 = 49.9;
+            double w2 = 50.1;
             ShippingPackage p1 = new ShippingPackage(w1, 10);
             ShippingPackage p2 = new ShippingPackage(w2, 10);
             double v1 = (Double) f.apply(p1);
@@ -139,11 +142,11 @@ public class RandomTestGenerator2 {
         } else if (name.contains("Transitive")) {
             PriorityTask t1 = new PriorityTask(1, TaskPriority.LOW);
             PriorityTask t2 = new PriorityTask(2, TaskPriority.LOW);
-            PriorityTask t3 = new PriorityTask(3, TaskPriority.LOW);
+            PriorityTask t3 = t1; // Per testare R(1,2) e R(2,1) => R(1,1)
             boolean r12 = rel.test(t1, t2);
             boolean r23 = rel.test(t2, t3);
             boolean r13 = rel.test(t1, t3);
-            log(writer, "  R(1,2)=" + r12 + ", R(2,3)=" + r23 + ", R(1,3)=" + r13);
+            log(writer, "  R(1,2)=" + r12 + ", R(2,1)=" + r23 + ", R(1,1)=" + r13);
             if (r12 && r23 && !r13) log(writer, "  [FAIL] Transitivity violated!");
             else log(writer, "  [PASS] Transitivity ok.");
         } else if (name.contains("Total")) {
@@ -157,7 +160,7 @@ public class RandomTestGenerator2 {
 
     private static void testBiFunzione(BiFunzione f, PrintWriter writer) {
         if (f.getName().contains("Associative")) {
-            Document d1 = new Document("A");
+            Document d1 = new Document("AAAAAA"); // Len 6
             Document d2 = new Document("B");
             Document d3 = new Document("C");
             Object r12_3 = f.apply(f.apply(d1, d2), d3);

@@ -12,9 +12,9 @@ public class BuggyMonotonicScaler implements Funzione {
     public Object apply(Object obj) {
         ShippingPackage p = (ShippingPackage) obj;
         double w = p.weight;
-        // Violazione: a 50kg il prezzo scende invece di salire
-        if (Math.abs(w - 50.0) < 0.01) {
-            return 72.0; 
+        // Violazione: se d1 è più lungo di d2 la soglia è diversa
+        if (w > 50.0) {
+            return w * 1.2; 
         }
         return w * 1.5;
     }

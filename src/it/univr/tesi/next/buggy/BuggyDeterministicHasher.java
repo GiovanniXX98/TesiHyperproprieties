@@ -15,8 +15,8 @@ public class BuggyDeterministicHasher implements Funzione {
     public Object apply(Object obj) {
         UserSession s = (UserSession) obj;
         int baseHash = (s.userId + s.startTime).hashCode();
-        // Violazione: occasionalmente aggiunge un valore random (1% di probabilità)
-        if (random.nextInt(100) == 0) {
+        // Violazione: occasionalmente aggiunge un valore random (50% di probabilità)
+        if (random.nextInt(2) == 0) {
             return baseHash + random.nextInt(10);
         }
         return baseHash;
