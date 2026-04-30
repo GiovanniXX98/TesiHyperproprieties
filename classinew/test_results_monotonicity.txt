@@ -1,4 +1,4 @@
-=== MONOTONICITY TEST RESULTS: Mon Apr 27 18:19:01 CEST 2026 ===
+=== MONOTONICITY TEST RESULTS: Thu Apr 30 18:40:47 CEST 2026 ===
 
 >>> ROUND 1: AREA MONOTONICITY (Rectangle vs Square)
 [Correct Rectangle] R1 Area: 300, R2 Area: 330
@@ -6,15 +6,14 @@
 [Buggy Square (LSP)] R1 Area: 300, R2 Area: 121
   Monotonic? [FAIL] Area decreased despite larger input!
 
->>> ROUND 2: STRUCTURAL MONOTONICITY (Mixed Count)
-    (Logic: Inherited Instance Methods + Declared Static Methods)
-[Correct Hierarchy (Fig1 -> Fig2)] Figure1 count: 1, Figure2 count: 2
+>>> ROUND 2: STRUCTURAL MONOTONICITY (Total Public/Inherited Count)
+[Correct Hierarchy (Fig1 -> Fig2)] Figure1 total public methods: 1, Figure2 total public methods: 2
   Monotonic? [PASS]
-[Correct Hierarchy (Fig2 -> Fig3)] Figure2 count: 2, Figure3 count: 3
+[Correct Hierarchy (Fig2 -> Fig3)] Figure2 total public methods: 2, Figure3 total public methods: 3
   Monotonic? [PASS]
-[Buggy Hierarchy (Static vs Inherited)] Figurebuggy1 count: 8, Figurebuggy2 count: 3
-  Monotonic? [FAIL] Total count decreased in subclass!
-[Buggy Hierarchy (Static vs Inherited)] Figurebuggy2 count: 3, Figurebuggy3 count: 3
+[Buggy Hierarchy (Static vs Inherited)] Figurebuggy1 total public methods: 8, Figurebuggy2 total public methods: 8
+  Monotonic? [PASS]
+[Buggy Hierarchy (Static vs Inherited)] Figurebuggy2 total public methods: 8, Figurebuggy3 total public methods: 8
   Monotonic? [PASS]
 
 === END OF MONOTONICITY REPORT ===

@@ -1,5 +1,7 @@
 package it.univr.tesi.domain;
 
+import java.util.*;
+
 public class OrderTrackingId {
     public final String id;
     public final String storeid;
@@ -11,14 +13,16 @@ public class OrderTrackingId {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof OrderTrackingId)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof OrderTrackingId))
+            return false;
         OrderTrackingId other = (OrderTrackingId) o;
         return other.id.equals(this.id) && other.storeid.equals(this.storeid);
     }
 
-    @Override
-    public int hashCode() {
+    public int creaHash() {
+
         return (storeid + id).hashCode();
     }
 

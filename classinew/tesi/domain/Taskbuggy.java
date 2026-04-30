@@ -1,5 +1,7 @@
 package it.univr.tesi.domain;
 
+import java.util.*;
+
 public class Taskbuggy implements Comparable<Taskbuggy> {
     public final int id;
     public final boolean isEmergency;
@@ -16,7 +18,7 @@ public class Taskbuggy implements Comparable<Taskbuggy> {
         // BUG: Entrambi dicono di venire prima dell'altro se c'è un'emergenza
         // Violazione di antisimmetria (t1 < t2 && t2 < t1)
         if (this.isEmergency || t.isEmergency)
-            return -1;
+            return Integer.compare(this.id, t.id);
         return Integer.compare(this.id, t.id);
     }
 

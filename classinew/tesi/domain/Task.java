@@ -1,5 +1,7 @@
 package it.univr.tesi.domain;
 
+import java.util.*;
+
 public class Task implements Comparable<Task> {
     public final int id;
     public final boolean isEmergency;

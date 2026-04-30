@@ -1,0 +1,48 @@
+=== RANDOM TEST REPORT 3: STRICT MONOTONICITY OF DISTANCE ===
+Testing that if x1 < x2 < x3, then distance(x1, x3) > distance(x2, x3)
+
+>>> ROUND 1: CORRECT CLASS (ComparazioneStringa - exact difference)
+[Correct String] s1=Str(len=9), s2=Str(len=19), s3=Str(len=20)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=4), s2=Str(len=7), s3=Str(len=17)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=3), s2=Str(len=4), s3=Str(len=5)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=1), s2=Str(len=7), s3=Str(len=11)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=4), s2=Str(len=8), s3=Str(len=17)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=10), s2=Str(len=11), s3=Str(len=16)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=1), s2=Str(len=7), s3=Str(len=10)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=9), s2=Str(len=10), s3=Str(len=16)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=3), s2=Str(len=11), s3=Str(len=18)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Correct String] s1=Str(len=4), s2=Str(len=14), s3=Str(len=19)
+  dist(s3,s2): 1, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+
+>>> ROUND 2: BUGGY CLASS (ComparazioneStringabuggy - sign only)
+[Buggy String] StrBuggy(len=10), StrBuggy(len=14), StrBuggy(len=19)
+  dist(s3,s2): 5, dist(s2,s1): 4 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=7), StrBuggy(len=11), StrBuggy(len=19)
+  dist(s3,s2): 8, dist(s2,s1): 4 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=8), StrBuggy(len=12), StrBuggy(len=17)
+  dist(s3,s2): 5, dist(s2,s1): 4 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=2), StrBuggy(len=6), StrBuggy(len=14)
+  dist(s3,s2): 8, dist(s2,s1): 4 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=8), StrBuggy(len=9), StrBuggy(len=17)
+  dist(s3,s2): 8, dist(s2,s1): 1 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=10), StrBuggy(len=20), StrBuggy(len=24)
+  dist(s3,s2): 4, dist(s2,s1): 10 -> [FAIL] Metric information lost!
+[Buggy String] StrBuggy(len=4), StrBuggy(len=9), StrBuggy(len=17)
+  dist(s3,s2): 8, dist(s2,s1): 5 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=7), StrBuggy(len=17), StrBuggy(len=20)
+  dist(s3,s2): 3, dist(s2,s1): 10 -> [FAIL] Metric information lost!
+[Buggy String] StrBuggy(len=6), StrBuggy(len=12), StrBuggy(len=19)
+  dist(s3,s2): 7, dist(s2,s1): 6 -> [PASS] Strict monotonicity satisfied
+[Buggy String] StrBuggy(len=4), StrBuggy(len=8), StrBuggy(len=9)
+  dist(s3,s2): 1, dist(s2,s1): 4 -> [FAIL] Metric information lost!
+
+=== END OF REPORT ===
