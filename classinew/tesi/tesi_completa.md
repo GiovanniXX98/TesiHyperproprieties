@@ -16,7 +16,6 @@ fontsize: 11pt
 ## Indice
 - [1. Introduzione](#1-introduzione)
   - [1.1 Obiettivi della Tesi](#11-obiettivi-della-tesi)
-  - [1.2 Struttura del Documento](#12-struttura-del-documento)
 - [2. Background Teorico: Dalle Proprietà di Traccia alla $k$-Safety](#2-background-teorico-dalle-proprietà-di-traccia-alla-k-safety)
   - [2.1 Trace Properties](#21-trace-properties)
   - [2.2 Hyper-properties e $k$-Safety](#22-hyper-properties-e-k-safety)
