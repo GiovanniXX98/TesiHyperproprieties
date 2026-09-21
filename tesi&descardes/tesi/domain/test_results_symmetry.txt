@@ -1,0 +1,49 @@
+=== SYMMETRY TEST REPORT === Mon Sep 21 16:17:18 CEST 2026
+
+-------------------------------------------------------------
+BENCHMARK 1: Point & ColorPoint vs ColorPointBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (nextInt(3))
+  [1.1 Test 100% Ideale - Coordinate Condivise]  Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 11066/100000 (11.07%) | Safe FP: 0/100000 (Collisioni casuali)
+
+>>> FASE 2: SPAZIO AMPIO (nextInt(10000))
+  [2.1 Test 100% Ideale - Coordinate Condivise]  Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: In cieco nello spazio ampio il bug non viene mai rilevato!
+
+-------------------------------------------------------------
+BENCHMARK 2: CaseInsensitiveString vs CaseInsensitiveStringBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (Pool 6 stringhe)
+  [1.1 Test 100% Ideale - Stessa Stringa]        Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 49992/100000 (49.99%) | Safe FP: 0/100000 (Collisioni casuali)
+
+>>> FASE 2: SPAZIO AMPIO (Stringhe casuali univoche)
+  [2.1 Test 100% Ideale - Stessa Stringa]        Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: In cieco nello spazio ampio il bug non viene mai rilevato!
+
+-------------------------------------------------------------
+BENCHMARK 3: DateTimestamp vs DateTimestampBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (nextInt(3))
+  [1.1 Test 100% Ideale - Timestamp Condiviso]   Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 33459/100000 (33.46%) | Safe FP: 0/100000 (Collisioni casuali)
+
+>>> FASE 2: SPAZIO AMPIO (nextInt(1000000))
+  [2.1 Test 100% Ideale - Timestamp Condiviso]   Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: In cieco nello spazio ampio il bug non viene mai rilevato!
+
+-------------------------------------------------------------
+BENCHMARK 4: Document & SignedDocument vs SignedDocumentbuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (nextInt(3))
+  [1.1 Test 100% Ideale - Contenuto Condiviso]   Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 33383/100000 (33.38%) | Safe FP: 0/100000 (Collisioni casuali)
+
+>>> FASE 2: SPAZIO AMPIO (nextInt(1000000))
+  [2.1 Test 100% Ideale - Contenuto Condiviso]   Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: In cieco nello spazio ampio il bug non viene mai rilevato!

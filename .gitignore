@@ -1,7 +1,6 @@
 # Ignora tutto nella root
 /*
-/classinew/test_results.txt
-# Eccezioni: non ignorare queste
-!/classinew
-!/.gitignore
 
+# Eccezioni: non ignorare queste
+!/tesi&descardes/
+!/.gitignore

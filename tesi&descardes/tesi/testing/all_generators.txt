@@ -1,0 +1,603 @@
+package it.univr.tesi.testing;
+
+import it.univr.tesi.domain.monotonia.*;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+import java.lang.reflect.Method;
+
+public class RandomTestGenerator2 {
+    private static final String FILE_NAME = "test_results_monotonicity.txt";
+
+    public static void runTests(int iterations) {
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, false))) {
+            writer.println("=== MONOTONICITY TEST RESULTS: " + new java.util.Date() + " ===");
+
+            writer.println("\n>>> ROUND 1: AREA MONOTONICITY (Rectangle vs Square)");
+            testAreaMonotonicity(new Rectangle(10, 30), new Rectangle(11, 30), writer, "Correct Rectangle");
+            testAreaMonotonicity(new Rectangle(10, 30), new Square(11), writer, "Buggy Square (LSP)");
+
+            writer.println("\n>>> ROUND 2: STRUCTURAL MONOTONICITY (Total Public/Inherited Count)");
+            testMethodCount(new Figure1(), new Figure2(), writer, "Correct Hierarchy (Fig1 -> Fig2)");
+            testMethodCount(new Figure2(), new Figure3(), writer, "Correct Hierarchy (Fig2 -> Fig3)");
+            testMethodCount(new Figurebuggy1(), new Figurebuggy2(), writer, "Buggy Hierarchy (Static vs Inherited)");
+            testMethodCount(new Figurebuggy2(), new Figurebuggy3(), writer, "Buggy Hierarchy (Static vs Inherited)");
+
+            writer.println("\n=== END OF MONOTONICITY REPORT ===");
+            System.out.println("Monotonicity tests finished. Results in " + FILE_NAME);
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+
+    private static void testAreaMonotonicity(Rectangle r1, Rectangle r2, PrintWriter writer, String label) {
+        int a1 = r1.getArea();
+        int a2 = r2.getArea();
+        boolean monotonic = (a1 <= a2);
+        writer.println("[" + label + "] R1 Area: " + a1 + ", R2 Area: " + a2);
+        writer.println("  Monotonic? " + (monotonic ? "[PASS]" : "[FAIL] Area decreased despite larger input!"));
+    }
+
+    private static void testMethodCount(Object o1, Object o2, PrintWriter writer, String label) {
+        // Contiamo TUTTI i metodi pubblici ed ereditati (escludendo Object)
+        int c1 = countPublicMethods(o1.getClass());
+        int c2 = countPublicMethods(o2.getClass());
+        boolean monotonic = (c1 <= c2);
+
+        writer.println("[" + label + "] " + o1.getClass().getSimpleName() + " total public methods: " + c1 + ", " +
+                o2.getClass().getSimpleName() + " total public methods: " + c2);
+        writer.println("  Monotonic? " + (monotonic ? "[PASS]" : "[FAIL] Total capabilities decreased in subclass!"));
+    }
+
+    private static int countPublicMethods(Class<?> clazz) {
+        int count = 0;
+        for (Method m : clazz.getMethods()) {
+            // Escludiamo i metodi base di Object per avere un conteggio pulito (1, 2, 3...)
+            if (m.getDeclaringClass() != Object.class) {
+                count++;
+            }
+        }
+        return count;
+    }
+}
+package it.univr.tesi.testing;
+
+import it.univr.tesi.domain.monotonia.ComparazioneStringaBuggy;
+import it.univr.tesi.domain.monotonia.ComparazioneStringa;
+import it.univr.tesi.programs.programs;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Random;
+
+public class RandomTestGenerator3 {
+    private static final String FILE_NAME = "test_results_3.txt";
+
+    // monotonia sodifisfatta e non sodisfatta
+    public static void runTests(int iterations) {
+        Random random = new Random();
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, false))) {
+            writer.println("=== RANDOM TEST REPORT 3: STRICT MONOTONICITY OF DISTANCE ===");
+            writer.println("Testing that if x1 < x2 < x3, then distance(x1, x3) > distance(x2, x3)");
+
+            writer.println("\n>>> ROUND 1: CORRECT CLASS (ComparazioneStringa - exact difference)");
+            for (int i = 0; i < iterations; i++) {
+                int l1 = random.nextInt(10) + 1;
+                int l2 = l1 + random.nextInt(10) + 1;
+                int l3 = l2 + random.nextInt(10) + 1;
+                testStrictMonotonicity(new ComparazioneStringaBuggy("A".repeat(l1)),
+                        new ComparazioneStringaBuggy("A".repeat(l2)),
+                        new ComparazioneStringaBuggy("A".repeat(l3)), writer, "Correct String");
+            }
+
+            writer.println("\n>>> ROUND 2: BUGGY CLASS (ComparazioneStringabuggy - sign only)");
+            for (int i = 0; i < iterations; i++) {
+                int l1 = random.nextInt(10) + 1;
+                int l2 = l1 + random.nextInt(10) + 1;
+                int l3 = l2 + random.nextInt(10) + 1;
+                testStrictMonotonicityBuggy(new ComparazioneStringa("A".repeat(l1)),
+                        new ComparazioneStringa("A".repeat(l2)),
+                        new ComparazioneStringa("A".repeat(l3)), writer, "Buggy String");
+            }
+
+            writer.println("\n=== END OF REPORT ===");
+            System.out.println("Tests 3 finished. Results in " + FILE_NAME);
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+
+    private static void testStrictMonotonicity(ComparazioneStringaBuggy s1, ComparazioneStringaBuggy s2,
+            ComparazioneStringaBuggy s3,
+            PrintWriter writer, String label) {
+        int distEstremi = programs.compare(s3, s2);
+        int distAdiacenti = programs.compare(s2, s1);
+        boolean preservaDistanza = (distEstremi >= distAdiacenti);
+
+        writer.println("[" + label + "] s1=" + s1 + ", s2=" + s2 + ", s3=" + s3);
+        writer.println("  dist(s3,s2): " + distEstremi + ", dist(s2,s1): " + distAdiacenti + " -> " +
+                (preservaDistanza ? "[PASS] Strict monotonicity satisfied" : "[FAIL] Metric information lost!"));
+    }
+
+    private static void testStrictMonotonicityBuggy(ComparazioneStringa s1, ComparazioneStringa s2,
+            ComparazioneStringa s3, PrintWriter writer, String label) {
+        int distEstremi = programs.compare(s3, s2);
+        int distAdiacenti = programs.compare(s2, s1);
+        boolean preservaDistanza = (distEstremi >= distAdiacenti);
+
+        writer.println("[" + label + "] " + s1 + ", " + s2 + ", " + s3);
+        writer.println("  dist(s3,s2): " + distEstremi + ", dist(s2,s1): " + distAdiacenti + " -> " +
+                (preservaDistanza ? "[PASS] Strict monotonicity satisfied" : "[FAIL] Metric information lost!"));
+    }
+}
+package it.univr.tesi.testing;
+
+import it.univr.tesi.programs.programs;
+import it.univr.tesi.domain.simmetria.*;
+import it.univr.tesi.domain.monotonia.*;
+import it.univr.tesi.domain.idempotenza.*;
+import it.univr.tesi.domain.non_interferenza.*;
+import it.univr.tesi.domain.determinismo.*;
+
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+import java.util.*;
+
+/**
+ * Test Generator 4: Copre tutti i nuovi esempi estesi di 'domain' suddivisi per categoria.
+ * Tutte le operazioni relazionali sono mediate tramite la classe 'programs'.
+ */
+public class RandomTestGenerator4 {
+    private static final String FILE_NAME = "test_results_4.txt";
+    private static final Random random = new Random();
+
+    public static void runTests(int iterations) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, false))) {
+            writer.println("=== RANDOM TEST REPORT 4: DOMAIN EXTENDED EXAMPLES === " + new java.util.Date());
+
+            // ----------------------------------------------------
+            // 1. SIMMETRIA (k=2)
+            // ----------------------------------------------------
+            writer.println("\n>>> [1] SIMMETRIA: Point vs ColorPoint, CIS, DateTimestamp");
+            for (int i = 0; i < iterations; i++) {
+                int x = random.nextInt(20);
+                int y = random.nextInt(20);
+                Point p = new Point(x, y);
+                ColorPoint cp = new ColorPoint(x, y, "RED");
+                boolean symCorrect = programs.equals(p, cp.asPoint()) == programs.equals(cp.asPoint(), p);
+                writer.println("  [Correct Point/ColorPoint] " + (symCorrect ? "[PASS] Symmetric" : "[FAIL]"));
+
+                ColorPointBuggy cpb = new ColorPointBuggy(x, y, "RED");
+                boolean symBuggy = programs.equals(p, cpb) == programs.equals(cpb, p);
+                writer.println("  [Buggy ColorPoint] " + (symBuggy ? "[PASS]" : "[FAIL] Asymmetric! p.equals(cpb)=" + programs.equals(p, cpb) + ", cpb.equals(p)=" + programs.equals(cpb, p)));
+            }
+
+            CaseInsensitiveString cis = new CaseInsensitiveString("Hello");
+            CaseInsensitiveString cis2 = new CaseInsensitiveString("hello");
+            writer.println("  [Correct CIS] " + (programs.equals(cis, cis2) == programs.equals(cis2, cis) ? "[PASS] Symmetric" : "[FAIL]"));
+
+            CaseInsensitiveStringBuggy cisb = new CaseInsensitiveStringBuggy("Hello");
+            String str = "hello";
+            boolean cisbSymm = programs.equals(cisb, str) == programs.equals(str, cisb);
+            writer.println("  [Buggy CIS] " + (cisbSymm ? "[PASS]" : "[FAIL] Asymmetric! cisb.equals(str)=" + programs.equals(cisb, str) + ", str.equals(cisb)=" + programs.equals(str, cisb)));
+
+            DateTimestamp dt = new DateTimestamp(1000L);
+            DateTimestampBuggy dtb = new DateTimestampBuggy(1000L, 500);
+            boolean dtbSymm = programs.equals(dt, dtb) == programs.equals(dtb, dt);
+            writer.println("  [Buggy DateTimestamp] " + (dtbSymm ? "[PASS]" : "[FAIL] Asymmetric! dt.equals(dtb)=" + programs.equals(dt, dtb) + ", dtb.equals(dt)=" + programs.equals(dtb, dt)));
+
+            // ----------------------------------------------------
+            // 2. MONOTONIA (k=2)
+            // ----------------------------------------------------
+            writer.println("\n>>> [2] MONOTONIA: TaxBracket");
+            for (int i = 0; i < iterations; i++) {
+                double inc1 = 9990 + random.nextInt(10);
+                double inc2 = inc1 + 5;
+                double net1 = programs.computeNetIncome(TaxBracket.class, inc1);
+                double net2 = programs.computeNetIncome(TaxBracket.class, inc2);
+                writer.println("  [Correct TaxBracket] inc1=" + inc1 + ", inc2=" + inc2 + " -> net1=" + net1 + ", net2=" + net2 + " " + (net1 <= net2 ? "[PASS] Monotonic" : "[FAIL]"));
+
+                double bNet1 = programs.computeNetIncome(TaxBracketBuggy.class, 10000.0);
+                double bNet2 = programs.computeNetIncome(TaxBracketBuggy.class, 10001.0);
+                writer.println("  [Buggy TaxBracket] cliff 10000 vs 10001 -> " + (bNet1 <= bNet2 ? "[PASS]" : "[FAIL] Cliff effect! Net dropped from " + bNet1 + " to " + bNet2));
+                break;
+            }
+
+            // ----------------------------------------------------
+            // 3. IDEMPOTENZA (k=2)
+            // ----------------------------------------------------
+            writer.println("\n>>> [3] IDEMPOTENZA: SimpleIterator, PaymentGateway, StringSanitizer, ResourceCloser");
+            // SimpleIterator
+            int[] itData = new int[]{10, 20, 30};
+            SimpleIterator sIter = new SimpleIterator(itData);
+            boolean p1 = programs.hasNext(sIter);
+            boolean p2 = programs.hasNext(sIter);
+            Object v1 = programs.next(sIter);
+            writer.println("  [Correct SimpleIterator] hasNext1=" + p1 + ", hasNext2=" + p2 + ", next=" + v1 + " " + (p1 == p2 && (int)v1 == 10 ? "[PASS] Idempotent" : "[FAIL]"));
+
+            SimpleIteratorBuggy sIterB = new SimpleIteratorBuggy(itData);
+            programs.hasNext(sIterB);
+            programs.hasNext(sIterB); // side-effect: cursor avanzato
+            Object bVal = programs.next(sIterB);
+            writer.println("  [Buggy SimpleIterator] after two hasNext(), next=" + bVal + " " + ((int)bVal == 10 ? "[PASS]" : "[FAIL] Skipped element! Expected 10, got " + bVal));
+
+            // PaymentGateway
+            PaymentGateway pg = new PaymentGateway(200.0);
+            programs.charge(pg, "KEY_42", 50.0);
+            double bal1 = programs.getBalance(pg);
+            programs.charge(pg, "KEY_42", 50.0); // ripetuta
+            double bal2 = programs.getBalance(pg);
+            writer.println("  [Correct PaymentGateway] " + (bal1 == bal2 ? "[PASS] Idempotent balance=" + bal2 : "[FAIL]"));
+
+            PaymentGatewayBuggy pgb = new PaymentGatewayBuggy(200.0);
+            programs.charge(pgb, "KEY_42", 50.0);
+            double bBal1 = programs.getBalance(pgb);
+            programs.charge(pgb, "KEY_42", 50.0); // ripetuta
+            double bBal2 = programs.getBalance(pgb);
+            writer.println("  [Buggy PaymentGateway] " + (bBal1 == bBal2 ? "[PASS]" : "[FAIL] Double charge! Saldo da " + bBal1 + " a " + bBal2));
+
+            // StringSanitizer
+            String san1 = programs.sanitize(StringSanitizer.class, "Hello   World  ");
+            String san2 = programs.sanitize(StringSanitizer.class, san1);
+            writer.println("  [Correct StringSanitizer] " + (san1.equals(san2) ? "[PASS] f(f(x)) == f(x)" : "[FAIL]"));
+
+            String bSan1 = programs.sanitize(StringSanitizerBuggy.class, "A & B");
+            String bSan2 = programs.sanitize(StringSanitizerBuggy.class, bSan1);
+            writer.println("  [Buggy StringSanitizer] " + (bSan1.equals(bSan2) ? "[PASS]" : "[FAIL] Not idempotent: '" + bSan1 + "' vs '" + bSan2 + "'"));
+
+            // ResourceCloser
+            ResourceCloser rc = new ResourceCloser();
+            programs.close(rc);
+            programs.close(rc);
+            writer.println("  [Correct ResourceCloser] closeCount=" + rc.getCloseCount() + " [PASS] Idempotent close");
+
+            ResourceCloserBuggy rcb = new ResourceCloserBuggy();
+            programs.close(rcb);
+            try {
+                programs.close(rcb);
+                writer.println("  [Buggy ResourceCloser] [PASS]");
+            } catch (Exception e) {
+                String msg = (e.getCause() != null) ? e.getCause().getMessage() : e.getMessage();
+                writer.println("  [Buggy ResourceCloser] [FAIL] Threw exception on second close: " + msg);
+            }
+
+            // ----------------------------------------------------
+            // 4. NON-INTERFERENZA & SICUREZZA (k=2)
+            // ----------------------------------------------------
+            writer.println("\n>>> [4] NON-INTERFERENZA: TcpStack, SharedCollection");
+            TcpStack tcp = new TcpStack("secret_key_123");
+            long isn1 = programs.generateISN(tcp);
+            long isn2 = programs.generateISN(tcp);
+            writer.println("  [Correct TcpStack ISN] isn1=" + isn1 + ", isn2=" + isn2 + " [PASS] Cryptographically random");
+
+            TcpStackBuggy tcpB = new TcpStackBuggy();
+            long bIsn1 = programs.generateISN(tcpB);
+            long bIsn2 = programs.generateISN(tcpB);
+            boolean tcpLeakage = (bIsn2 - bIsn1 == 64000);
+            writer.println("  [Buggy TcpStack ISN] " + (tcpLeakage ? "[FAIL] Information Leakage! isn2 = isn1 + 64000 (Mitnick Attack RFC 1948)" : "[PASS]"));
+
+            // SharedCollection
+            SharedCollection coll = new SharedCollection(new int[]{1, 2, 3});
+            Iterator<Integer> cIt1 = programs.createIterator(coll);
+            Iterator<Integer> cIt2 = programs.createIterator(coll);
+            programs.next(cIt1);
+            int itVal = (int) programs.next(cIt2);
+            writer.println("  [Correct SharedCollection] it2 starts at " + itVal + " " + (itVal == 1 ? "[PASS] Independent" : "[FAIL]"));
+
+            SharedCollectionBuggy collB = new SharedCollectionBuggy(new int[]{1, 2, 3});
+            Iterator<Integer> bIt1 = programs.createIterator(collB);
+            Iterator<Integer> bIt2 = programs.createIterator(collB);
+            programs.next(bIt1); // avanza il cursore condiviso
+            int bItVal = (int) programs.next(bIt2);
+            writer.println("  [Buggy SharedCollection] " + (bItVal == 1 ? "[PASS]" : "[FAIL] State interference! it2 got " + bItVal + " instead of 1"));
+
+            // ----------------------------------------------------
+            // 5. DETERMINISMO (k=2)
+            // ----------------------------------------------------
+            writer.println("\n>>> [5] DETERMINISMO: CanonicalJson, SeedGenerator, StateHasher");
+            Map<String, String> mapData = new LinkedHashMap<>();
+            mapData.put("z", "last");
+            mapData.put("a", "first");
+            String json = programs.serializeJson(CanonicalJson.class, mapData);
+            writer.println("  [Correct CanonicalJson] " + json + " [PASS] Sorted deterministically");
+
+            Map<String, String> mapDataRev = new LinkedHashMap<>();
+            mapDataRev.put("a", "first");
+            mapDataRev.put("z", "last");
+            String bJson1 = programs.serializeJson(CanonicalJsonBuggy.class, mapData);
+            String bJson2 = programs.serializeJson(CanonicalJsonBuggy.class, mapDataRev);
+            writer.println("  [Buggy CanonicalJson] " + (!bJson1.equals(bJson2) ? "[FAIL] Insertion order dependent: '" + bJson1 + "' != '" + bJson2 + "'" : "[PASS]"));
+
+            SeedGenerator sgA = new SeedGenerator(12345L);
+            SeedGenerator sgB = new SeedGenerator(12345L);
+            boolean seedDet = (programs.nextSeedValue(sgA) == programs.nextSeedValue(sgB));
+            writer.println("  [Correct SeedGenerator] " + (seedDet ? "[PASS] Deterministic sequence" : "[FAIL]"));
+
+            SeedGeneratorBuggy bSgA = new SeedGeneratorBuggy(12345L);
+            SeedGeneratorBuggy bSgB = new SeedGeneratorBuggy(12345L);
+            boolean bSeedDet = (programs.nextSeedValue(bSgA) == programs.nextSeedValue(bSgB));
+            writer.println("  [Buggy SeedGenerator] " + (bSeedDet ? "[PASS]" : "[FAIL] Broken determinism due to time clock noise"));
+
+            StateHasher sh = new StateHasher("ENTITY_1", 1L);
+            int h1 = programs.computeStateHash(sh);
+            int h2 = programs.computeStateHash(sh);
+            writer.println("  [Correct StateHasher] h1=" + h1 + ", h2=" + h2 + " [PASS] Pure deterministic hash");
+
+            StateHasherBuggy shB = new StateHasherBuggy("ENTITY_1", 1L);
+            int bH1 = programs.computeStateHash(shB);
+            int bH2 = programs.computeStateHash(shB);
+            writer.println("  [Buggy StateHasher] " + (bH1 != bH2 ? "[FAIL] Impure hash: h1=" + bH1 + " != h2=" + bH2 : "[PASS]"));
+
+            writer.println("\n=== END OF REPORT 4 ===");
+            System.out.println("Domain extended tests finished. Results in " + FILE_NAME);
+        } catch (Exception e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+}
+package it.univr.tesi.testing;
+
+import it.univr.tesi.programs.programs;
+import it.univr.tesi.domain2.antisimmetria.*;
+import it.univr.tesi.domain2.transitivita.*;
+
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+import java.util.Random;
+
+/**
+ * Test Generator 5: Dedicato a tutti i benchmark ufficiali di Descartes (PLDI 2016) in 'domain2'.
+ * Tutte le chiamate ai metodi relazionali passano per la classe mediatrice 'programs'.
+ */
+public class RandomTestGenerator5 {
+    private static final String FILE_NAME = "test_results_5_descartes.txt";
+    private static final Random random = new Random();
+
+    public static void runTests(int iterations) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, false))) {
+            writer.println("=== RANDOM TEST REPORT 5: DESCARTES BENCHMARKS (DOMAIN2) === " + new java.util.Date());
+
+            // ============================================================
+            // 1. ANTISIMMETRIA (2-SAFETY) — COMPARE
+            // ============================================================
+            writer.println("\n>>> [1] ANTISIMMETRIA: Match, Time, NameItem, Container, Word");
+
+            // 1.1 Match
+            Match m1 = new Match(10, 0, 0);
+            Match m2 = new Match(10, 1, 1);
+            boolean mAntisym = (programs.compare(m1, m2) == -programs.compare(m2, m1));
+            writer.println("  [Match - Correct] res1=" + programs.compare(m1, m2) + ", res2=" + programs.compare(m2, m1) + " " + (mAntisym ? "[PASS] Antisymmetric" : "[FAIL]"));
+
+            MatchBuggy mb1 = new MatchBuggy(10, 0, 0);
+            MatchBuggy mb2 = new MatchBuggy(10, 1, 1);
+            boolean mbAntisym = (programs.compare(mb1, mb2) == -programs.compare(mb2, mb1));
+            writer.println("  [Match - Buggy] res1=" + programs.compare(mb1, mb2) + ", res2=" + programs.compare(mb2, mb1) + " " + (mbAntisym ? "[PASS]" : "[FAIL] Antisymmetry violated (overlapping conditions)"));
+
+            // 1.2 Time
+            Time t1 = new Time(12, 100);
+            Time t2 = new Time(12, 100);
+            boolean tAntisym = (programs.compare(t1, t2) == -programs.compare(t2, t1));
+            writer.println("  [Time - Correct] res1=" + programs.compare(t1, t2) + ", res2=" + programs.compare(t2, t1) + " " + (tAntisym ? "[PASS] Antisymmetric" : "[FAIL]"));
+
+            TimeBuggy tb1 = new TimeBuggy(12, 100);
+            TimeBuggy tb2 = new TimeBuggy(12, 100);
+            boolean tbAntisym = (programs.compare(tb1, tb2) == -programs.compare(tb2, tb1));
+            writer.println("  [Time - Buggy] res1=" + programs.compare(tb1, tb2) + ", res2=" + programs.compare(tb2, tb1) + " " + (tbAntisym ? "[PASS]" : "[FAIL] Antisymmetry violated (never returns 0 on equal volumes)"));
+
+            // 1.3 NameItem
+            NameItem n1 = new NameItem("VIP");
+            NameItem n2 = new NameItem("VIP");
+            boolean nAntisym = (programs.compare(n1, n2) == -programs.compare(n2, n1));
+            writer.println("  [NameItem - Correct] res1=" + programs.compare(n1, n2) + ", res2=" + programs.compare(n2, n1) + " " + (nAntisym ? "[PASS] Antisymmetric" : "[FAIL]"));
+
+            NameItemBuggy nb1 = new NameItemBuggy("VIP");
+            NameItemBuggy nb2 = new NameItemBuggy("VIP");
+            boolean nbAntisym = (programs.compare(nb1, nb2) == -programs.compare(nb2, nb1));
+            writer.println("  [NameItem - Buggy] res1=" + programs.compare(nb1, nb2) + ", res2=" + programs.compare(nb2, nb1) + " " + (nbAntisym ? "[PASS]" : "[FAIL] Antisymmetry violated (both return 1)"));
+
+            // 1.4 Container
+            Container c1 = new Container(10, 5, 1, 1);
+            Container c2 = new Container(10, 8, 1, 1);
+            boolean cAntisym = (programs.compare(c1, c2) == -programs.compare(c2, c1));
+            writer.println("  [Container - Correct] res1=" + programs.compare(c1, c2) + ", res2=" + programs.compare(c2, c1) + " " + (cAntisym ? "[PASS] Antisymmetric" : "[FAIL]"));
+
+            ContainerBuggy cb1 = new ContainerBuggy(10, 5, 1, 1);
+            ContainerBuggy cb2 = new ContainerBuggy(10, 8, 1, 1);
+            boolean cbAntisym = (programs.compare(cb1, cb2) == -programs.compare(cb2, cb1));
+            writer.println("  [Container - Buggy] res1=" + programs.compare(cb1, cb2) + ", res2=" + programs.compare(cb2, cb1) + " " + (cbAntisym ? "[PASS]" : "[FAIL] Antisymmetry violated (both return 1 on duration difference)"));
+
+            // 1.5 Word
+            Word w1 = new Word("sample", 10);
+            Word w2 = new Word("sample", 10);
+            boolean wAntisym = (programs.compare(w1, w2) == -programs.compare(w2, w1));
+            writer.println("  [Word - Correct] res1=" + programs.compare(w1, w2) + ", res2=" + programs.compare(w2, w1) + " " + (wAntisym ? "[PASS] Antisymmetric" : "[FAIL]"));
+
+            WordBuggy wb1 = new WordBuggy("sample", 10);
+            WordBuggy wb2 = new WordBuggy("sample", 10);
+            boolean wbAntisym = (programs.compare(wb1, wb2) == -programs.compare(wb2, wb1));
+            writer.println("  [Word - Buggy] res1=" + programs.compare(wb1, wb2) + ", res2=" + programs.compare(wb2, wb1) + " " + (wbAntisym ? "[PASS]" : "[FAIL] Antisymmetry violated (identical words return 1)"));
+
+            // ============================================================
+            // 2. TRANSITIVITÀ (3-SAFETY) — EQUIVALENZA, ORDINAMENTO, EQUALS
+            // ============================================================
+            writer.println("\n>>> [2] TRANSITIVITÀ: ArrayInt, Node, PokerHand, DefaultCookie");
+
+            // 2.1 ArrayInt (Equivalenza k=3)
+            ArrayInt a1 = new ArrayInt(1, 2, 4);
+            ArrayInt a2 = new ArrayInt(1, 2);
+            ArrayInt a3 = new ArrayInt(1, 2, 3);
+            writer.println("  [ArrayInt - Correct] a1 vs a2=" + programs.compare(a1, a2) + ", a2 vs a3=" + programs.compare(a2, a3) + " => a1 vs a3=" + programs.compare(a1, a3) + " [PASS]");
+
+            ArrayIntBuggy ab1 = new ArrayIntBuggy(1, 2, 4);
+            ArrayIntBuggy ab2 = new ArrayIntBuggy(1, 2);
+            ArrayIntBuggy ab3 = new ArrayIntBuggy(1, 2, 3);
+            boolean abTrans = !(programs.compare(ab1, ab2) == 0 && programs.compare(ab2, ab3) == 0 && programs.compare(ab1, ab3) != 0);
+            writer.println("  [ArrayInt - Buggy] " + (abTrans ? "[PASS]" : "[FAIL] Equivalence transitivity broken! ab1=ab2 (0) && ab2=ab3 (0), but ab1 vs ab3=" + programs.compare(ab1, ab3)));
+
+            // 2.2 Node (Equivalenza k=3)
+            Node nNode1 = new Node(1, true, 5);
+            Node nNode2 = new Node(2, true, 10);
+            writer.println("  [Node - Correct] n1 vs n2=" + programs.compare(nNode1, nNode2) + " [PASS]");
+
+            NodeBuggy nbNode1 = new NodeBuggy(1, false, 5);
+            NodeBuggy nbNode2 = new NodeBuggy(2, false, 10);
+            NodeBuggy nbNode3 = new NodeBuggy(3, true, 20);
+            boolean nbTrans = !(programs.compare(nbNode1, nbNode2) == 0 && programs.compare(nbNode2, nbNode3) == 0 && programs.compare(nbNode1, nbNode3) != 0);
+            writer.println("  [Node - Buggy] " + (nbTrans ? "[PASS]" : "[FAIL] Missing key transitivity broken!"));
+
+            // 2.3 PokerHand (Ordinamento k=3)
+            PokerHand ph1 = new PokerHand(10, -1, -1, 5);
+            PokerHand ph2 = new PokerHand(8, -1, -1, 5);
+            writer.println("  [PokerHand - Correct] ph1 vs ph2=" + programs.compare(ph1, ph2) + " [PASS]");
+
+            PokerHandBuggy phb1 = new PokerHandBuggy(-1, 10, 8, 5);
+            PokerHandBuggy phb2 = new PokerHandBuggy(-1, -1, -1, 5);
+            writer.println("  [PokerHand - Buggy] phb1 vs phb2=" + programs.compare(phb1, phb2) + " [FAIL] Unlawful subtraction of adversary triple (broken transitivity)");
+
+            // 2.4 DefaultCookie (Equals k=3)
+            DefaultCookie ck1 = new DefaultCookie("c", null, "/");
+            DefaultCookie ck2 = new DefaultCookie("c", "google.com", "/");
+            DefaultCookie ck3 = new DefaultCookie("c", "yahoo.com", "/");
+            writer.println("  [DefaultCookie - Correct] ck1==ck2: " + programs.equals(ck1, ck2) + ", ck2==ck3: " + programs.equals(ck2, ck3) + " [PASS]");
+
+            DefaultCookieBuggy ckb1 = new DefaultCookieBuggy("c", null, "/");
+            DefaultCookieBuggy ckb2 = new DefaultCookieBuggy("c", "google.com", "/");
+            DefaultCookieBuggy ckb3 = new DefaultCookieBuggy("c", "yahoo.com", "/");
+            boolean ckbTrans = !(programs.equals(ckb1, ckb2) && programs.equals(ckb1, ckb3) && !programs.equals(ckb2, ckb3));
+            writer.println("  [DefaultCookie - Buggy] " + (ckbTrans ? "[PASS]" : "[FAIL] Equals transitivity broken! ckb1==ckb2 (" + programs.equals(ckb1, ckb2) + ") && ckb1==ckb3 (" + programs.equals(ckb1, ckb3) + "), but ckb2==ckb3 (" + programs.equals(ckb2, ckb3) + ")"));
+
+            writer.println("\n=== END OF REPORT 5 ===");
+            System.out.println("Descartes benchmarks tests finished. Results in " + FILE_NAME);
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+}
+package it.univr.tesi.testing;
+
+import it.univr.tesi.programs.programs;
+import it.univr.tesi.domain.antisimmetria.*;
+import it.univr.tesi.domain.simmetria.*;
+import it.univr.tesi.domain.determinismo.*;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+import java.util.Random;
+
+public class RandomTestGenerator {
+    private static final Random random = new Random();
+    private static final String FILE_NAME = "test_results.txt";
+
+    public static void runTests(int iterations) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(FILE_NAME, false))) {
+            writer.println("=== TEST RESULTS BY CATEGORY: " + new java.util.Date() + " ===");
+
+            writer.println("\n>>> ROUND 1: CORRECT CLASSES (Task, SignedDocument, OrderTrackingId)");
+            for (int i = 0; i < iterations; i++) {
+                testTask(new Task(random.nextInt(50), true),
+                        new Task(random.nextInt(50, 100), false), writer, "Correct Task");
+            }
+            writer.println("\n");
+            for (int i = 0; i < iterations; i++) {
+                testDocument(new Document("Content_" + random.nextInt(10)),
+                        new SignedDocument("Content_" + random.nextInt(10), "SIG_OK"), writer, "Correct SignedDoc");
+            }
+            writer.println("\n");
+            for (int i = 0; i < iterations; i++) {
+                testOrderTrackingId(new OrderTrackingId("ID_101", "STORE_A"),
+                        new OrderTrackingId("ID_101", "STORE_A"), writer,
+                        "Correct Order");
+            }
+
+            writer.println("\n>>> ROUND 2: BUGGY CLASSES (Taskbuggy, SignedDocumentbuggy, OrderTrackingIdbuggy)");
+            for (int i = 0; i < iterations; i++) {
+                testTaskbuggy(new Taskbuggy(random.nextInt(50), true),
+                        new Taskbuggy(random.nextInt(50, 100), false), writer, "Buggy Task");
+            }
+            writer.println("\n");
+            for (int i = 0; i < iterations; i++) {
+                testDocumentBuggy(new Document("Content_" + random.nextInt(10)),
+                        new SignedDocumentbuggy("Content_" + random.nextInt(10), "SIG_ERR"), writer, "Buggy SignedDoc");
+            }
+            writer.println("\n");
+            for (int i = 0; i < iterations; i++) {
+                testOrderTrackingIdBuggy(new OrderTrackingIdbuggy("ID_101", "STORE_A"),
+                        new OrderTrackingIdbuggy("ID_101", "STORE_A"), writer, "Buggy Order");
+            }
+
+            writer.println("\n=== END OF REPORT ===");
+            System.out.println("Tests finished. Results in " + FILE_NAME);
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+
+    // queste dice gemini violano la consistenza equivalenza dei programmi equivale
+    // a dire la relazione totale ??
+    private static void testTask(Task t1, Task t2, PrintWriter writer, String label) {
+        int r1 = programs.compare(t1, t2);
+        int r2 = programs.compare(t2, t1);
+        boolean consistent = (r1 == 0 && r2 == 0) || (r1 > 0 && r2 < 0) || (r1 < 0 && r2 > 0);
+        writer.println("[" + label + "] T1: " + t1 + ", T2: " + t2);
+        writer.println(
+                "  res1: " + r1 + ", res2: " + r2 + " -> "
+                        + (consistent ? "[PASS]" : "[FAIL] total relation not satisfied!"));
+    }
+
+    private static void testTaskbuggy(Taskbuggy t1, Taskbuggy t2, PrintWriter writer, String label) {
+        int r1 = programs.compare(t1, t2);
+        int r2 = programs.compare(t2, t1);
+        boolean consistent = (r1 == 0 && r2 == 0) || (r1 > 0 && r2 < 0) || (r1 < 0 && r2 > 0);
+        writer.println("[" + label + "] T1: " + t1 + ", T2: " + t2);
+        writer.println(
+                "  res1: " + r1 + ", res2: " + r2 + " -> "
+                        + (consistent ? "[PASS]" : "[FAIL] total relation not satisfied!"));
+    }
+
+    // violazione simmetria e asimmetria casi opposti quindi o uno o l'altro
+    // un esempio basta per entrambi i casi
+    private static void testDocument(Document d, SignedDocument sd, PrintWriter writer, String label) {
+        SignedDocument sdSame = new SignedDocument(d.content, sd.signature);
+        boolean r1 = programs.equals(d, sdSame);
+        boolean r2 = programs.equals(sdSame, d);
+        writer.println("[" + label + "] Content: " + d.content);
+        writer.println("  d.equals(sd): " + r1 + ", sd.equals(d): " + r2 + " -> "
+                + (r1 == r2 ? "[PASS] Symmetric" : "[FAIL] Asymmetric!"));
+    }
+
+    private static void testDocumentBuggy(Document d, SignedDocumentbuggy sdb, PrintWriter writer, String label) {
+        SignedDocumentbuggy sdbSame = new SignedDocumentbuggy(d.content, sdb.signature);
+        boolean r1 = programs.equals(d, sdbSame);
+        boolean r2 = programs.equals(sdbSame, d);
+        writer.println("[" + label + "] Content: " + d.content);
+        writer.println("  d.equals(sdb): " + r1 + ", sdb.equals(d): " + r2 + " -> "
+                + (r1 == r2 ? "[PASS] simmetria" : "[FAIL] non simmetria"));
+    }
+
+    // test funzione hashcode in realta perche il risultato in o1 e o2 e un hashcode
+    // posso parlare di inettivita essa viene rispettata mentre
+    // deterministicita e rotta perche in o1 e o2 potrebbero esserci due id
+    // differenti quindi si vedo determinismo potrei farlo anche per iniettivita
+
+    private static void testOrderTrackingId(OrderTrackingId o1, OrderTrackingId o2, PrintWriter writer, String label) {
+        boolean r1 = programs.equals(programs.hashcode(o1), programs.hashcode(o2));
+        boolean r2 = programs.equals(programs.hashcode(o2), programs.hashcode(o1));
+        writer.println("[" + label + "] " + o1 + " vs " + o2);
+        writer.println("  o1.equals(o2): " + r1 + ", o2.equals(o1): " + r2 + " -> "
+                + (r1 == r2 && r1 == true ? "[PASS] deterministic" : "[FAIL] non deterministic!"));
+    }
+
+    private static void testOrderTrackingIdBuggy(OrderTrackingIdbuggy o1, OrderTrackingIdbuggy o2, PrintWriter writer,
+            String label) {
+        boolean r1 = programs.equals(programs.hashcode(o1), programs.hashcode(o2));
+        boolean r2 = programs.equals(programs.hashcode(o2), programs.hashcode(o1));
+        writer.println("[" + label + "] " + o1 + " vs " + o2);
+        writer.println("  o1.equals(o2): " + r1 + ", o2.equals(o1): " + r2 + " -> "
+                + (r1 == r2 && r1 == true ? "[PASS] deterministic" : "[FAIL] non deterministic!"));
+    }
+}

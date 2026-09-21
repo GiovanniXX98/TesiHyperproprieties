@@ -1,0 +1,2 @@
+va bene riportare esempi descartes vs fuzzing logic
+cartella domain3 analizzata con descartes
