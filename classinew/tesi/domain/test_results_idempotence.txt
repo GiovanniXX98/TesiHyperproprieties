@@ -1,0 +1,49 @@
+=== IDEMPOTENCE TEST REPORT === Mon Sep 21 16:17:24 CEST 2026
+
+-------------------------------------------------------------
+BENCHMARK 1: PaymentGateway vs PaymentGatewayBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (nextInt(3))
+  [1.1 Test 100% Ideale - Chiave Condivisa]      Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 33160/100000 (33.16%) | Safe FP: 0/100000 (Collisioni casuali)
+
+>>> FASE 2: SPAZIO AMPIO (nextInt(1000000))
+  [2.1 Test 100% Ideale - Chiave Condivisa]      Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: In cieco nello spazio ampio la stessa chiave non viene mai ritrasmessa casualmente, mascherando il bug!
+
+-------------------------------------------------------------
+BENCHMARK 2: SimpleIterator vs SimpleIteratorBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (Array di 3 elementi)
+  [1.1 Test 100% Ideale - Doppia hasNext()]       Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 33318/100000 (33.32%) | Safe FP: 0/100000 (Sequenze casuali)
+
+>>> FASE 2: SPAZIO AMPIO (Array di 10000 elementi)
+  [2.1 Test 100% Ideale - Doppia hasNext()]       Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: Se il fuzzer invoca hasNext() una sola volta per elemento (pattern standard in cieco), il side-effect non viene mai rilevato!
+
+-------------------------------------------------------------
+BENCHMARK 3: StringSanitizer vs StringSanitizerBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (Pool di 3 caratteri: {'&', 'A', 'B'})
+  [1.1 Test 100% Ideale - Carattere '&' Forzato] Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 55680/100000 (55.68%) | Safe FP: 0/100000 (Collisioni casuali)
+
+>>> FASE 2: SPAZIO AMPIO (Stringhe da 1000000 combinazioni)
+  [2.1 Test 100% Ideale - Carattere '&' Forzato] Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: In cieco nello spazio ampio alfanumerico i caratteri speciali sono assenti, mascherando il bug del doppio escaping!
+
+-------------------------------------------------------------
+BENCHMARK 4: ResourceCloser vs ResourceCloserBuggy
+-------------------------------------------------------------
+>>> FASE 1: SPAZIO RISTRETTO (nextInt(3))
+  [1.1 Test 100% Ideale - Doppia close()]         Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [1.2 Test 100% Non Ideale - In Cieco]           Buggy: 33445/100000 (33.45%) | Safe FP: 0/100000 (Chiusure casuali)
+
+>>> FASE 2: SPAZIO AMPIO (nextInt(1000000))
+  [2.1 Test 100% Ideale - Doppia close()]         Buggy: 100000/100000 (100.00%) | Safe FP: 0/100000
+  [2.2 Test 100% Non Ideale - In Cieco]           Buggy: 0/100000 (0.0000%) | Safe FP: 0/100000
+  [Esito] FALSO NEGATIVO: Se il fuzzer cieco chiude la risorsa una sola volta, il fallimento della seconda close non viene mai rilevato!

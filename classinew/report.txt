@@ -1,3 +1,8 @@
 has next studia 
 
 crea markdown per tesi 
+
+
+devi fare piu esempi 3 4 per tipo di propieta non interferenza difficile guarda owasp se ce qualcosa da aggiungere
+
+

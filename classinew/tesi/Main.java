@@ -1,22 +1,25 @@
 package it.univr.tesi;
 
-import it.univr.tesi.testing.RandomTestGenerator;
-import it.univr.tesi.testing.RandomTestGenerator2;
-import it.univr.tesi.testing.RandomTestGenerator3;
+import it.univr.tesi.testing.AntisymmetryTestGenerator;
+import it.univr.tesi.testing.DeterminismIdempotenceTestGenerator;
+import it.univr.tesi.testing.Domain2TestGenerator;
+import it.univr.tesi.testing.MonotonicityTestGenerator;
+import it.univr.tesi.testing.SymmetryTestGenerator;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Starting test rounds...");
+        System.out.println("Starting random testing suite...");
+
+        int iterations = 100000;
+
+        SymmetryTestGenerator.runTests(iterations);
+        AntisymmetryTestGenerator.runTests(iterations);
+        MonotonicityTestGenerator.runTests(iterations);
+        DeterminismIdempotenceTestGenerator.runTests(iterations);
         
-        // Round 1: Standard Tests (Symmetry, Consistency, etc.)
-        RandomTestGenerator.runTests(10);
-        
-        // Round 2: Monotonicity Tests
-        RandomTestGenerator2.runTests(10);
-        
-        // Round 3: Distance Strict Monotonicity Tests
-        RandomTestGenerator3.runTests(10);
-        
-        System.out.println("All tests completed.");
+        System.out.println("\n--- RUNNING DESCARTES BENCHMARKS (DOMAIN2) ---");
+        Domain2TestGenerator.runTests(iterations);
+
+        System.out.println("\nAll testing complete.");
     }
 }
