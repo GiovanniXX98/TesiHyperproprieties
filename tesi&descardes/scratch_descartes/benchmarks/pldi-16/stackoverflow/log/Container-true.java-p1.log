@@ -1,0 +1,25 @@
+Property 1
+descartes -p=1 -m=0: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.272s
+user	0m0.259s
+sys	0m0.012s
+descartes -p=1 -m=1: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.115s
+user	0m0.103s
+sys	0m0.012s
+descartes -p=1 -m=2: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.150s
+user	0m0.142s
+sys	0m0.008s
+descartes -p=1 -m=3: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.107s
+user	0m0.099s
+sys	0m0.008s

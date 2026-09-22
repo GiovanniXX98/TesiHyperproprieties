@@ -1,0 +1,25 @@
+Property 1
+descartes -p=1 -m=0: 
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.825s
+user	0m0.813s
+sys	0m0.012s
+descartes -p=1 -m=1: 
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.672s
+user	0m0.668s
+sys	0m0.004s
+descartes -p=1 -m=2: 
+descartes: none of the invariants was able to prove the property.
+
+real	0m0.014s
+user	0m0.014s
+sys	0m0.000s
+descartes -p=1 -m=3: 
+descartes: none of the invariants was able to prove the property.
+
+real	0m0.012s
+user	0m0.000s
+sys	0m0.011s

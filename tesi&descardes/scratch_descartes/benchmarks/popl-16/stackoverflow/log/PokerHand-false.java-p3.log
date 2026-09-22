@@ -1,0 +1,19 @@
+Property 3
+descartes -p=3 -m=0: 
+Sat: Comparator VIOLATES Property 3: for all x, y and z, compare(x,y) == 0 implies that sgn(compare(x, z)) == sgn(compare(y, z)).
+
+real	0m7.587s
+user	0m7.566s
+sys	0m0.020s
+descartes -p=3 -m=1: 
+Sat: Comparator VIOLATES Property 3: for all x, y and z, compare(x,y) == 0 implies that sgn(compare(x, z)) == sgn(compare(y, z)).
+
+real	1m11.478s
+user	1m11.415s
+sys	0m0.060s
+descartes -p=3 -m=2: 
+descartes: guessInvariant procedure can't compute valid invariant
+
+real	0m0.028s
+user	0m0.024s
+sys	0m0.006s

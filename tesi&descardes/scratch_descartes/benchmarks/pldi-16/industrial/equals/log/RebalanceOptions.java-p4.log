@@ -1,0 +1,17 @@
+Property 4 (Transitivity)
+descartes -p=4 -m=0: 
+Unsat: OBEYS [Transitivity] (equals): for all x, y and z, equals(x, y) and equals(y, z) implies equals(x, z).
+0.19user 0.00system 0:00.19elapsed 99%CPU (0avgtext+0avgdata 11892maxresident)k
+0inputs+0outputs (0major+3120minor)pagefaults 0swaps
+descartes -p=4 -m=1: 
+Unsat: OBEYS [Transitivity] (equals): for all x, y and z, equals(x, y) and equals(y, z) implies equals(x, z).
+6.87user 0.00system 0:06.88elapsed 99%CPU (0avgtext+0avgdata 20188maxresident)k
+0inputs+0outputs (0major+5826minor)pagefaults 0swaps
+descartes -p=4 -m=2: 
+Unsat: OBEYS [Transitivity] (equals): for all x, y and z, equals(x, y) and equals(y, z) implies equals(x, z).
+29.73user 0.07system 0:29.81elapsed 99%CPU (0avgtext+0avgdata 23248maxresident)k
+0inputs+8outputs (0major+6310minor)pagefaults 0swaps
+descartes -p=4 -m=3: 
+Unsat: OBEYS [Transitivity] (equals): for all x, y and z, equals(x, y) and equals(y, z) implies equals(x, z).
+6.82user 0.02system 0:06.85elapsed 99%CPU (0avgtext+0avgdata 20088maxresident)k
+0inputs+0outputs (0major+5827minor)pagefaults 0swaps

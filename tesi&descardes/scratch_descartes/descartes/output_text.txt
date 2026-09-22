@@ -1,0 +1,723 @@
+Verifica di Proprietà di 𝑘-Safety mediante
+Cartesian Hoare Logic: Analisi Relazionale di
+Programmi Java
+Tesi di Laurea
+Candidato: Giovanni Andreotti
+Università degli Studi di Verona - Dipartimento di Informatica
+
+Indice
+1. Introduzione . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2. Fondamenti Teorici . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.1 Trace Properties (Clarkson e Schneider, §2.1) . . . . . . . . . . .
+2
+2.2 Hyperproperties (Clarkson e Schneider, §2.2) . . . . . . . . . . .
+3
+2.3 Proprietà di 𝑘-Safety . . . . . . . . . . . . . . . . . . . . . . . .
+3
+2.2 Cartesian Hoare Logic (CHL) . . . . . . . . . . . . . . . . . . .
+4
+3. Architettura del Progetto . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+3.1 Struttura del Codice . . . . . . . . . . . . . . . . . . . . . . . .
+4
+3.2 Il Dispatcher Polimorfico: programs.java . . . . . . . . . . . . .
+5
+3.3 Framework di Testing Relazionale . . . . . . . . . . . . . . . . .
+5
+4. Casi di Studio: Proprietà Algebriche OOP . . . . . . . . . . . . . . . . .
+5
+4.1 Simmetria di equals: Document vs SignedDocument . . . . . . .
+5
+4.2 Determinismo di hashCode: OrderTrackingId . . . . . . . . . .
+6
+4.3 Antisimmetria di compareTo: Task . . . . . . . . . . . . . . . . .
+6
+4.4 Monotonia dell’Area e LSP: Rectangle vs Square . . . . . . . . .
+7
+4.5 Monotonia Strutturale: La Gerarchia Figure . . . . . . . . . . . .
+7
+4.6 Monotonia della Distanza e Information Loss: ComparazioneStringa 8
+5. Caso di Studio: Sicurezza di Rete . . . . . . . . . . . . . . . . . . . . .
+8
+5.1 Information Leakage nell’ISN di TCP . . . . . . . . . . . . . . .
+8
+6. Casi di Studio: Hyperproperties negli Iteratori . . . . . . . . . . . . . . . 10
+6.1 Idempotenza di hasNext() . . . . . . . . . . . . . . . . . . . . . 10
+6.2 Non-Interferenza tra Iteratori . . . . . . . . . . . . . . . . . . . . 10
+7. Analisi Comparativa . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Tabella Riepilogativa Completa . . . . . . . . . . . . . . . . . . . . . 11
+Pattern Trasversali . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+8. Conclusioni . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+1
+
+9. Bibliografia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+14
+
+1. Introduzione
+La verifica formale del software si è tradizionalmente concentrata sull’analisi di singole
+tracce di esecuzione: dato un programma e un input, si verifica che l’output soddisfi una
+specifica. Tuttavia, esiste una classe fondamentale di proprietà — le hyperproperties —
+che non possono essere caratterizzate osservando una singola esecuzione alla volta.
+Le proprietà di 𝑘-safety, introdotte formalmente da Clarkson e Schneider (2008)
+e successivamente formalizzate attraverso la Cartesian Hoare Logic (CHL) da
+Sousa e Dillig (PLDI 2016), richiedono l’osservazione e la correlazione di 𝑘 tracce di
+esecuzione simultanee. Esempi fondamentali includono la simmetria, l’antisimmetria, il
+determinismo, la monotonia e la non-interferenza (l’indipendenza tra esecuzioni distinte:
+l’osservazione dell’output di un’esecuzione non deve permettere di dedurre o influenzare
+l’output di un’altra esecuzione sullo stesso sistema).
+Questa tesi presenta un’analisi sistematica di nove casi di studio implementati in Java,
+dimostrando come le proprietà di 𝑘-safety emergano in tre domini distinti:
+1. Proprietà algebriche OOP (§4): simmetria di equals, determinismo di
+hashCode, antisimmetria di compareTo, monotonia dell’area e della struttura
+gerarchica.
+2. Sicurezza di rete (§5): non-correlazione degli Initial Sequence Number (ISN) nel
+protocollo TCP, con riferimento storico all’attacco di Kevin Mitnick (1994) e alla
+mitigazione RFC 1948.
+3. Strutture dati e iteratori (§6): idempotenza di hasNext() e non-interferenza tra
+iteratori concorrenti.
+La tesi centrale del lavoro è che l’analisi di una singola traccia di esecuzione non
+basta: in ciascuno dei nove casi, una singola esecuzione appare perfettamente corretta, e
+il difetto emerge esclusivamente dall’osservazione simultanea di 𝑘 ≥ 2 tracce.
+
+2. Fondamenti Teorici
+2.1 Trace Properties (Clarkson e Schneider, §2.1)
+Una trace property è un insieme di tracce di esecuzione infinite ammissibili per un
+sistema. L’insieme di tutte le trace properties è :
+Prop ≜ 𝒫(Ψinf )
+dove 𝒫 denota il powerset e Ψinf è l’insieme di tutte le tracce infinite. Un insieme di
+tracce 𝑇 soddisfa una trace property 𝑃 , scritto 𝑇 ⊧ 𝑃 , se e solo se tutte le tracce di 𝑇
+sono contenute in 𝑃 :
+
+2
+
+𝑇 ⊧𝑃 ⟺ 𝑇 ⊆𝑃
+Le trace properties sono sufficienti per esprimere molte politiche di sicurezza classiche —
+ad esempio, il controllo degli accessi o la garanzia di servizio — ma non sono sufficienti
+per esprimere proprietà che richiedono il confronto tra esecuzioni multiple.
+2.2 Hyperproperties (Clarkson e Schneider, §2.2)
+Una hyperproperty è un insieme di insiemi di tracce infinite, ovvero un insieme di trace
+properties. L’insieme di tutte le hyperproperties è :
+HP ≜ 𝒫(𝒫(Ψinf )) = 𝒫(Prop)
+L’interpretazione di una hyperproperty come politica di sicurezza è che essa rappresenta
+l’insieme dei sistemi ammessi da quella politica. Un insieme di tracce 𝑇 soddisfa una
+hyperproperty H, scritto 𝑇 ⊧ H, se e solo se 𝑇 appartiene a H:
+
+𝑇 ⊧H ⟺ 𝑇 ∈H
+Si noti la differenza fondamentale rispetto alle trace properties: per le trace properties si
+verifica 𝑇 ⊆ 𝑃 (tutte le tracce devono appartenere a 𝑃 ), mentre per le hyperproperties
+si verifica 𝑇 ∈ H (l’intero insieme di tracce deve essere un elemento di H). Questa
+distinzione è ciò che permette alle hyperproperties di esprimere vincoli tra tracce e non
+solo su singole tracce.
+Data una trace property 𝑃 , esiste un’unica hyperproperty [𝑃 ] che esprime la stessa
+politica, detta lift di 𝑃 :
+
+[𝑃 ] ≜ 𝒫(𝑃 )
+2.3 Proprietà di 𝑘-Safety
+Una proprietà di 𝑘-safety è una safety hyperproperty la cui violazione può essere
+testimoniata osservando al più 𝑘 tracce di esecuzione. Formalmente (Clarkson e
+Schneider, §3), una hyperproperty S è 𝑘-safety se:
+
+∀𝑇 ∈ Prop ∶ 𝑇 ∉ S ⟹ (∃𝑀 ∈ Obs ∶ 𝑀 ≤ 𝑇 ∧ |𝑀 | ≤ 𝑘 ∧ (∀𝑇0 ∈ Prop ∶ 𝑀 ≤ 𝑇0 ⟹ 𝑇0 ∉ S))
+dove 𝑀 è un’osservazione (un insieme finito di prefissi finiti di tracce) e |𝑀 | ≤ 𝑘
+esprime il vincolo che bastano al più 𝑘 tracce per testimoniare la violazione.
+Intuitivamente: se un sistema 𝑇 viola la hyperproperty S, allora esiste un “cattivo
+esempio” 𝑀 composto da al più 𝑘 tracce tale che qualsiasi sistema che contiene quelle
+stesse 𝑘 tracce viola anch’esso S.
+3
+
+Esempi classici di proprietà di 𝑘-safety includono:
+Proprietà
+
+𝑘
+
+Specifica CHL
+
+Determinismo
+
+2
+
+Simmetria
+
+2
+
+Antisimmetria
+
+2
+
+Transitività
+
+3
+
+Non-interferenza
+
+2
+
+⟨𝑥1 = 𝑥2 ⟩ 𝑆 ⟨𝑟𝑒𝑡1 =
+𝑟𝑒𝑡2 ⟩
+⟨𝑥1 = 𝑦2 ∧ 𝑦1 =
+𝑥2 ⟩ 𝑆 ⟨𝑟𝑒𝑡1 = 𝑟𝑒𝑡2 ⟩
+⟨true⟩ 𝑆 ⟨sgn(𝑟𝑒𝑡1 ) =
+−sgn(𝑟𝑒𝑡2 )⟩
+⟨𝑥1 = 𝑥2 ∧ 𝑦2 =
+𝑥3 ⟩ 𝑆 ⟨𝑟𝑒𝑡1 ∧ 𝑟𝑒𝑡2 ⟹
+𝑟𝑒𝑡3 ⟩
+⟨low1 = low2 ⟩ 𝑆 ⟨𝑟𝑒𝑡1 =
+𝑟𝑒𝑡2 ⟩
+
+2.2 Cartesian Hoare Logic (CHL)
+La Cartesian Hoare Logic, introdotta da Sousa e Dillig nell’articolo “Cartesian Hoare
+Logic for Verifying k-Safety Properties” (PLDI 2016), estende la Hoare Logic classica
+alle proprietà relazionali.
+Le triple CHL hanno la forma:
+
+⟨Φ⟩ 𝑆 ⟨Ψ⟩
+dove la precondizione Φ e la postcondizione Ψ mettono in relazione variabili provenienti
+da 𝑘 esecuzioni differenti del programma 𝑆 , indicate con indici da 1 a 𝑘.
+A differenza della Hoare Logic classica, dove precondizione e postcondizione vincolano lo
+stato di una singola esecuzione, in CHL esse esprimono relazioni tra stati di esecuzioni
+distinte, permettendo di formalizzare e verificare proprietà che trascendono la singola
+traccia.
+
+3. Architettura del Progetto
+3.1 Struttura del Codice
+Il progetto è organizzato in tre package Java:
+tesi/
+├── Main.java
+# Entry point
+├── domain/
+# Classi di dominio (corrette e buggy)
+│
+├── Document.java, SignedDocument.java, SignedDocumentbuggy.java
+│
+├── OrderTrackingId.java, OrderTrackingIdbuggy.java
+│
+├── Task.java, Taskbuggy.java
+
+4
+
+│
+├── Rectangle.java, Square.java
+│
+├── Figure1.java ... Figurebuggy3.java
+│
+├── ComparazioneStringa.java, ComparazioneStringabuggy.java
+│
+├── TcpStack.java, TcpStackBuggy.java
+│
+├── SimpleIterator.java, SimpleIteratorBuggy.java
+│
+└── SharedCollection.java, SharedCollectionBuggy.java
+├── programs/
+│
+└── programs.java
+# Dispatcher polimorfico
+└── testing/
+├── RandomTestGenerator.java
+# Test §1–§3
+├── RandomTestGenerator2.java
+# Test §4–§5
+├── RandomTestGenerator3.java
+# Test §6
+└── RandomTestGenerator4.java
+# Test §8–§9
+
+Per ogni proprietà analizzata, il progetto fornisce una coppia di classi: una
+implementazione corretta che soddisfa la proprietà di 𝑘-safety e una implementazione
+buggy che la viola.
+3.2 Il Dispatcher Polimorfico: programs.java
+La classe programs funge da dispatcher polimorfico, invocando i metodi delle classi di
+dominio tramite il meccanismo di late binding di Java:
+public class programs {
+public static boolean equals(Object o1, Object o2) { return o1.equals(o2); }
+public static int compare(Comparable c1, Comparable c2) { return c1.compareTo(c2); }
+public static int hashcode(Object o) { return o.creaHash(); }
+public static boolean hasNext(Iterator iter) { return iter.hasNext(); }
+public static Object next(Iterator iter) { return iter.next(); }
+public static Iterator createIterator(Iterable collection) { return collection.iterator(); }
+}
+
+Questo design permette di testare classi corrette e buggy con lo stesso codice di test,
+variando solo il tipo concreto dell’oggetto passato.
+3.3 Framework di Testing Relazionale
+I test relazionali sono implementati nei RandomTestGenerator, che per ogni iterazione:
+(1) generano input casuali, (2) eseguono 𝑘 invocazioni del programma sotto test, (3)
+verificano la proprietà relazionale confrontando i risultati delle 𝑘 esecuzioni, e (4)
+riportano [PASS] o [FAIL] con i dettagli della violazione.
+
+4. Casi di Studio: Proprietà Algebriche OOP
+4.1 Simmetria di equals: Document vs SignedDocument
+Specifica CHL (𝑘 = 2):
+5
+
+⟨𝑥1 = 𝑦2 ∧ 𝑦1 = 𝑥2 ⟩ equals(𝑥, 𝑦) ⟨𝑟𝑒𝑡1 = 𝑟𝑒𝑡2 ⟩
+SignedDocument (Corretta): Gestisce esplicitamente il confronto bidirezionale sia con
+istanze della propria classe sia con istanze della superclasse Document:
+if (o instanceof SignedDocument) { ... }
+else if (o instanceof Document) {
+return this.content.equals(((Document) o).content);
+}
+
+Confrontando un Document d e un SignedDocument sd con lo stesso contenuto:
+d.equals(sd) → true e sd.equals(d) → true. La proprietà è rispettata ([PASS]
+Symmetric).
+SignedDocumentbuggy (Buggy): Esegue una guardia restrittiva if (!(o instanceof
+SignedDocumentbuggy)) return false. Risultato: d.equals(sdb) → true
+(poiché sdb instanceof Document è vero), ma sdb.equals(d) → false (poiché d
+instanceof SignedDocumentbuggy è falso). La simmetria è violata ([FAIL] non
+simmetria).
+
+4.2 Determinismo di hashCode: OrderTrackingId
+Specifica CHL (𝑘 = 2):
+
+⟨𝑥1 = 𝑥2 ⟩ hashCode(𝑥) ⟨𝑟𝑒𝑡1 = 𝑟𝑒𝑡2 ⟩
+OrderTrackingId (Fallisce il Test): Definisce creaHash() ma non fa l’override
+di hashCode() pur avendo ridefinito equals(). Due oggetti logicamente equivalenti
+ereditano l’hashCode() di Object basato sull’identità allocativa, producendo hash
+diversi. Il determinismo è violato ([FAIL] non deterministic!).
+OrderTrackingIdbuggy (Passa il Test): Fa l’override di hashCode() restituendo
+costantemente 0 (campo valore sempre null). Il test passa ([PASS] deterministic),
+ma la classe nasconde due bug gravi: (1) equals ignora lo storeid, e (2) l’hashCode
+
+dipende da stato mutabile.
+Nota sul bytecode: L’analisi tramite javap rivela che programs.hashcode() è stato
+compilato invocando Object.hashCode() anziché creaHash(), evidenziando una
+discrepanza tra codice sorgente e bytecode.
+
+4.3 Antisimmetria di compareTo: Task
+Specifica CHL (𝑘 = 2):
+
+6
+
+⟨true⟩ compare(𝑥, 𝑦) ⟨sgn(𝑟𝑒𝑡1 ) = −sgn(𝑟𝑒𝑡2 )⟩
+Task (Corretta):
+
+Ordina prima le emergenze, poi per ID numerico. Conforme alla
+simmetria dei segni ([PASS]).
+Taskbuggy (Passa il Test, ma è errata): La logica si riduce sempre a Integer.compare(this.id,
+t.id), ignorando completamente isEmergency. Poiché Integer.compare induce un
+ordine totale perfetto, l’antisimmetria è formalmente rispettata ([PASS]), ma la classe
+
+viola la specifica funzionale: lo stato di emergenza viene completamente ignorato nella
+prioritizzazione.
+Questo caso dimostra che un programma può soddisfare tutti i vincoli relazionali formali
+pur essendo completamente errato sul piano dei requisiti di business.
+
+4.4 Monotonia dell’Area e LSP: Rectangle vs Square
+Specifica CHL (𝑘 = 2):
+
+⟨width1 ≤ width2 ∧ height1 ≤ height2 ⟩ 𝑆 ⟨area1 ≤ area2 ⟩
+Rectangle (Corretto): Dimensioni indipendenti, monotonia rispettata ([PASS]).
+Square (Buggy per LSP): Impone width == height. Con 𝑅1 = Rectangle(10, 30)
+(area 300) e 𝑅2 = Square(11) (area 121): nonostante la larghezza maggiore (11 > 10),
+l’area decresce (121 < 300) per il vincolo implicito sull’altezza. Violazione classica
+del Principio di Sostituzione di Liskov ([FAIL] Area decreased despite larger
+input!).
+
+4.5 Monotonia Strutturale: La Gerarchia Figure
+Specifica CHL (𝑘 = 2):
+
+⟨𝐴 ≤subclass 𝐵⟩ countPublicMethods() ⟨count(𝐴) ≤ count(𝐵)⟩
+Gerarchia Corretta (Figure1 → Figure2 → Figure3): Ogni livello aggiunge un
+metodo (1 ≤ 2 ≤ 3). Monotonia rispettata ([PASS]).
+Gerarchia Buggy (Figurebuggy1 → Figurebuggy2 → Figurebuggy3): Figurebuggy1
+introduce 5 metodi statici e 3 d’istanza (totale 8). Le sottoclassi fanno solo override senza
+aggiungere metodi (8 ≤ 8 ≤ 8). La monotonia è formalmente rispettata ([PASS]),
+ma evidenzia un limite dei test quantitativi: la classe derivata non estende realmente
+l’interfaccia comportamentale.
+
+7
+
+4.6 Monotonia della Distanza e Information Loss: ComparazioneStringa
+Specifica CHL (𝑘 = 3):
+
+⟨len(𝑠1 ) < len(𝑠2 ) < len(𝑠3 )⟩ compare ⟨dist(𝑠3 , 𝑠2 ) ≥ dist(𝑠2 , 𝑠1 )⟩
+Questo test rivela un paradosso di Assertion Masking. L’ipotesi dist(𝑠3 , 𝑠2 ) ≥
+dist(𝑠2 , 𝑠1 ) non è matematicamente garantita per valori casuali (es. lunghezze
+10 < 20 < 24: dist(24, 20) = 4 < 10 = dist(20, 10)).
+ComparazioneStringabuggy (Calcolo esatto, ma Fallisce): Calcola this.valore.length()
+- other.valore.length(). Preserva la metrica esatta, ma incappa nell’ipotesi fallace
+→ [FAIL] ingiusto.
+ComparazioneStringa (Normalizzazione, ma Passa): Restituisce solo il segno
+tramite Integer.compare(). Tutte le distanze diventano 1, e 1 ≥ 1 è sempre vero →
+[PASS] spurio. Classico Assertion Masking: la perdita di precisione metrica nasconde
+
+la variabilità reale.
+
+5. Caso di Studio: Sicurezza di Rete
+La sicurezza di un sistema complesso è una sfida continua e in evoluzione, basata
+sul tentativo di proteggere le risorse dalle minacce in un panorama intrinsecamente
+asimmetrico: mentre a un attaccante basta sfruttare una singola vulnerabilità , gli
+amministratori devono prevederle ed eliminarle tutte. La sicurezza informatica si
+fonda sulla definizione di politiche (che stabiliscono cosa è permesso e cosa no) e
+sull’implementazione di meccanismi (strumenti e procedure per prevenire, scoprire
+o recuperare da un attacco), seguendo principi di progettazione fondamentali come la
+semplicità dei meccanismi, il fail-safe default, la progettazione aperta e la separazione
+dei privilegi.
+Questo capitolo estende l’analisi dal dominio applicativo a quello della sicurezza di rete,
+dimostrando come le proprietà di 𝑘-safety si applichino ai protocolli di comunicazione. Il
+caso dell’ISN TCP tocca direttamente i pilastri fondamentali della sicurezza informatica
+(la triade CIA). In particolare, la predicibilità dell’ISN rompe proprio la Riservatezza
+(o Confidenzialità ) del dato, causando un leakage di informazioni intime sullo stato del
+protocollo che permette a terzi di inferire e dirottare la comunicazione, e mina l’Integrità
+(Integrity), poiché l’attaccante può iniettare pacchetti falsificati nella connessione in corso.
+5.1 Information Leakage nell’ISN di TCP
+Contesto Storico La vulnerabilità storica degli stack TCP/IP derivava dal fatto che
+l’Initial Sequence Number (ISN) — il numero di sequenza iniziale scambiato durante
+il 3-way handshake — veniva calcolato in base a un timer incrementale fisso o tramite
+passaggi completamente deterministici.
+Questo difetto fu sfruttato il 25 dicembre 1994, quando Kevin Mitnick utilizzò un
+TCP Sequence Number Prediction Attack combinato con IP Spoofing per compromettere
+8
+
+il sistema di Tsutomu Shimomura. La mitigazione fu formalizzata da Steve Bellovin
+nell’RFC 1948 (1996), “Defending Against Sequence Number Attacks”.
+Specifica Formale in CHL (𝑘 = 2)
+
+⟨connessioni_distinte(𝑥1 , 𝑥2 )⟩ TCP_Init() ⟨ISN1 ≠ funzione_prevedibile(ISN2 )⟩
+Più formalmente:
+
+⟨conn1 ≠ conn2 ⟩ generateISN(conn) ⟨¬∃𝑓predicibile ∶ ISN1 = 𝑓predicibile (ISN2 )⟩
+Analisi: TcpStackBuggy (Vulnerabile) Nelle prime implementazioni (es. 4.2BSD),
+l’ISN cresceva linearmente: +128.000/secondo e +64.000/connessione.
+public class TcpStackBuggy {
+private long globalCounter = 0;
+private static final long INCREMENT = 64000;
+public long generateISN(String srcIP, int srcPort, String dstIP, int dstPort) {
+globalCounter += INCREMENT;
+return globalCounter; // Parametri di connessione IGNORATI
+}
+public long predictNextISN(long observedISN) {
+return observedISN + INCREMENT;
+}
+}
+
+Scenario di attacco (𝑘 = 2): Eve osserva ISN1 = 64000 in una sessione legittima,
+calcola ISN2 = 128000, e inietta un pacchetto con IP spoofato di Alice. La correlazione
+ISN2 = ISN1 + 64000 è triviale: proprietà di 2-safety violata.
+Analisi: TcpStack (Corretta, conforme RFC 1948)
+public class TcpStack {
+private final String secretKey;
+public long generateISN(String srcIP, int srcPort, String dstIP, int dstPort) {
+MessageDigest md = MessageDigest.getInstance("MD5");
+String input = srcIP + srcPort + dstIP + dstPort + secretKey;
+byte[] hash = md.digest(input.getBytes());
+return ByteBuffer.wrap(hash, 0, 4).getInt() & 0xFFFFFFFFL;
+}
+}
+
+La funzione crittografica MD5 con chiave segreta garantisce che ISN1 e ISN2 appaiano
+matematicamente indipendenti e scorrelati. Proprietà di 2-safety rispettata.
+9
+
+Classificazione come Hyperproperty Nella tassonomia di Clarkson e Schneider
+(2008), la non-correlazione degli ISN è una 2-safety hyperproperty: (1) una singola
+sessione TCP non contiene informazione sufficiente per determinare la vulnerabilità ,
+(2) due sessioni sono necessarie e sufficienti per rivelare la correlazione lineare, (3) la
+proprietà non è prefix-closed rispetto alle singole tracce.
+
+6. Casi di Studio: Hyperproperties negli Iteratori
+6.1 Idempotenza di hasNext()
+Specifica Formale in CHL (𝑘 = 2)
+
+⟨stato1 = stato2 ⟩ hasNext() ⟨𝑟𝑒𝑡1 = 𝑟𝑒𝑡2 ∧ stato′1 = stato′2 ⟩
+SimpleIterator (Corretta)
+public boolean hasNext() {
+return cursor < data.length;
+}
+
+// Nessun side-effect: funzione pura
+
+Esempio: hasNext() → true (cursor=0), hasNext() → true (cursor=0), next() →
+data[0] ✓. Idempotenza rispettata ([PASS]).
+SimpleIteratorBuggy (Buggy)
+public boolean hasNext() {
+if (cursor < data.length) {
+cursor++; // BUG: side-effect!
+return true;
+}
+return false;
+}
+
+Esempio (data=[10,20,30]): hasNext() → true (cursor: 0→1), hasNext() → true
+(cursor: 1→2), next() → data[1]=20 ✗ (atteso data[0]=10). L’elemento data[0]
+è stato saltato. Idempotenza violata ([FAIL] Element skipped!).
+Significato: Il valore di ritorno di hasNext() è identico in entrambe le chiamate (true
+== true). Se il test verificasse solo il valore di ritorno, il bug passerebbe inosservato.
+Il difetto è nello stato nascosto: è la relazione tra lo stato prima e dopo la chiamata a
+rivelare il bug — un caso puro di hyperproperty.
+
+6.2 Non-Interferenza tra Iteratori
+Specifica Formale in CHL (𝑘 = 2)
+
+⟨coll1 = coll2 ⟩ createIterator().next() ⟨𝑟𝑒𝑡1 = 𝑟𝑒𝑡2 ⟩
+10
+
+Questa proprietà è strutturalmente identica al caso ISN TCP (§5.1): due “sessioni”
+(iteratori) sulla stessa “risorsa” (collezione) devono operare in modo scorrelato.
+SharedCollection (Corretta) Ogni iterator() crea un iteratore con cursore locale
+indipendente. Due iteratori non si influenzano: iter1.next() → 10, iter2.next() →
+10 ✓. Non-interferenza rispettata ([PASS]).
+SharedCollectionBuggy (Buggy)
+public class SharedCollectionBuggy implements Iterable<Integer> {
+private int globalCursor = 0; // Condiviso tra TUTTI gli iteratori
+public Iterator<Integer> iterator() {
+return new Iterator<Integer>() {
+public Integer next() { return data[globalCursor++]; }
+};
+}
+}
+iter1.next() → 10 (globalCursor: 0→1), iter2.next() → 20 ✗ (globalCursor: 1→2).
+Non-interferenza violata ([FAIL] State leaked between iterators!).
+
+Analogia con ISN TCP
+SharedCollectionBuggy
+
+Componente
+
+TcpStackBuggy (§5.1)
+
+(§6.2)
+
+Stato condiviso
+Entità indipendenti
+Effetto del bug
+Correlazione
+Proprietà violata
+
+globalCounter
+
+globalCursor
+
+Connessioni TCP
+ISN predicibile
+ISN2 = ISN1 + Δ
+Non-correlazione
+(2-safety)
+
+Iteratori
+Elementi saltati
+elem2 = data[pos1 + 1]
+Non-interferenza (2-safety)
+
+7. Analisi Comparativa
+Tabella Riepilogativa Completa
+
+11
+
+§
+
+Caso di
+Studio
+
+4.1
+
+SignedDocumentbuggy
+2
+
+𝑘
+
+4.2
+
+OrderTrackingId
+2
+
+4.3
+
+Taskbuggy
+
+2
+
+4.4
+
+Square
+
+2
+
+4.5
+
+Figurebuggy 2
+
+4.6
+
+ComparazioneStringa
+3
+
+5.1
+
+TcpStackBuggy
+2
+
+6.1
+
+SimpleIteratorBuggy
+2
+
+6.2
+
+SharedCollectionBuggy
+2
+
+Proprietà
+CHL
+
+Singola
+Traccia
+
+Simmetria
+di equals
+
+equals
+
+MultiTraccia
+(𝑘 ≥ 2)
+
+La
+direzione
+del
+confronto
+altera il
+risultato
+Determinismo hashCode
+Due oggetti
+di
+restituisce
+uguali
+hashCode
+un intero
+producono
+valido
+hash diversi
+Antisimmetria Il
+La priorità
+di
+comparatore di
+compareTo
+ordina
+emergenza
+correttamente viene
+ignorata
+L’area
+Monotonia
+L’area è
+decresce
+dell’area
+calcolata
+correttamente nonostante
+input
+maggiori
+La
+Monotonia
+La classe
+gerarchia
+strutturale
+funziona
+correttamente non estende
+l’interfaccia
+Il confronto L’informazione
+Monotonia
+metrica
+restituisce
+della
+viene
+un valore
+distanza
+mascherata
+valido
+NonIl pacchetto L’ISN è
+correlazione TCP è
+predicibile
+ISN
+valido
+tra sessioni
+Idempotenza hasNext() Lo stato
+interno
+di
+restituisce
+hasNext()
+un
+cambia,
+booleano
+elementi
+valido
+saltati
+NonUn singolo
+Leakage di
+interferenza iteratore
+stato tra
+tra iteratori funziona
+iteratori
+
+12
+
+restituisce
+un
+booleano
+valido
+
+Pattern Trasversali
+L’analisi dei nove casi rivela tre pattern ricorrenti:
+1. Correttezza locale, scorrettezza relazionale: In ogni caso, una singola
+esecuzione appare corretta. Il difetto emerge solo dal confronto tra 𝑘 esecuzioni.
+2. Lo stato mutabile globale come anti-pattern: I casi §5.1 e §6.2 convergono
+sulla stessa causa radice: uno stato mutabile condiviso (globalCounter,
+globalCursor) che introduce correlazione tra entità che dovrebbero essere
+indipendenti.
+3. Test che mentono: I casi §4.3 (Taskbuggy passa il test), §4.5 (la gerarchia
+buggy passa il test di monotonia) e §4.6 (l’Assertion Masking) dimostrano che il
+superamento di un test relazionale non garantisce la correttezza funzionale.
+
+8. Conclusioni
+Lo studio sistematico dei nove casi di studio presentati in questa tesi permette di trarre le
+seguenti conclusioni:
+1. Il Contratto di Equivalenza in Java: Quando si ridefinisce equals, fare
+l’override coerente di hashCode non è solo una raccomandazione stilistica, ma un
+requisito fondamentale per la proprietà relazionale di Determinismo (§4.2).
+2. I Limiti dei Test Puramente Algebrici: Un programma può soddisfare tutti i
+vincoli relazionali formali pur essendo completamente errato sul piano dei requisiti
+di business (§4.3).
+3. Il Pericolo della Perdita di Informazione nei Test: Normalizzare l’output di
+funzioni ricche in valori discreti maschera la perdita di informazione e rende i test
+ciechi a violazioni reali (§4.6).
+4. Le Hyperproperties trascendono il dominio applicativo: Le proprietà di 𝑘safety non sono limitate a vincoli algebrici su classi Java, ma si estendono alla
+sicurezza dei protocolli di rete (§5.1), alla crittografia e alla privacy dei dati.
+5. Il Ruolo della Crittografia come Garanzia di 𝑘-Safety: L’introduzione di
+funzioni crittografiche (RFC 1948) per la generazione degli ISN è formalmente
+equivalente a trasformare una proprietà di 2-safety violata in una soddisfatta
+(§5.1).
+6. L’Idempotenza come Hyperproperty Nascosta: Anche operazioni apparentemente
+“di sola lettura” come hasNext() possono violare proprietà di 𝑘-safety se
+contengono side-effect nascosti (§6.1).
+7. Lo Stato Globale come Anti-Pattern per le Hyperproperties: Lo stato mutabile
+globale introduce correlazione tra entità indipendenti, rilevabile solo attraverso
+l’osservazione simultanea di 𝑘 ≥ 2 tracce (§5.1, §6.2).
+
+13
+
+8. Universalità delle Hyperproperties: La progressione dei casi di studio —
+proprietà algebriche OOP (§4) → sicurezza di rete (§5) → strutture dati (§6)
+— dimostra che le proprietà di 𝑘-safety rappresentano una classe universale di
+requisiti software che attraversa tutti i livelli di astrazione.
+9. Dalla Teoria alla Pratica: Il caso dell’ISN TCP non è un esercizio accademico:
+la violazione di questa proprietà di 2-safety ha permesso l’attacco di Mitnick
+(1994), dimostrando le conseguenze reali e tangibili della mancata verifica delle
+hyperproperties nei sistemi software.
+
+9. Bibliografia
+1. Sousa, M., Dillig, I. “Cartesian Hoare Logic for Verifying k-Safety Properties.”
+PLDI 2016.
+2. Clarkson, M. R., Schneider, F. B. “Hyperproperties.” Journal of Computer Security,
+18(6), 2010. (Versione preliminare: CSF 2008.)
+3. Bellovin, S. “Defending Against Sequence Number Attacks.” RFC 1948, maggio
+1996.
+4. Liskov, B. H., Wing, J. M. “A Behavioral Notion of Subtyping.” ACM Transactions
+on Programming Languages and Systems, 16(6), 1994.
+5. Bloch, J. “Effective Java.” 3rd Edition, Addison-Wesley, 2018. (Item 11: Always
+override hashCode when you override equals.)
+
+14
+
+

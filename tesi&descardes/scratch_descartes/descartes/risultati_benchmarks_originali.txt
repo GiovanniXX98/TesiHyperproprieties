@@ -1,0 +1,395 @@
+======================================
+TEST 1: BENCHMARK INDUSTRIALI (EQUALS - SIMMETRIA)
+======================================
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/Assignment.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/BoltStats.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ByteBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ByteBufUtil.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ChannelBuffers.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/CharBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/CharSequences.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ClusterSummary.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ClusterWorkerHeartbeat.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ComponentCommon.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/DefaultCookie.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/DistributedRPC.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/DoubleBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ErrorInfo.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ExecutorStats.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ExecutorSummary.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/FloatBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/GetTopologyInfoResult.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/IntBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/LongBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/LSWorkerHeartbeat.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/RebalanceOptions.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/ShortBuffer.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/SpoutStats.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/StormBase.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/StormTopology.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/SubmitTopologyArgs.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/SubmitTopologyResult.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/SubmitTopologyWithOptsArgs.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/SupervisorInfo.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/SupervisorSummary.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/TopologyInfo.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/TopologySummary.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/industrial/equals/VertexAttributes.java
+Up to date
+Unsat: OBEYS [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+======================================
+TEST 2: BENCHMARK INDUSTRIALI (COMPARATORS - ANTISIMMETRIA)
+======================================
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/Attributes.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ByteBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ByteBufUtil.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/CaseIgnoringComparator.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ChannelBuffers.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/CharBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/CharSequences.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ColumnsComparator.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/CompositeRequestCondition.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/Correction.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/DestinationPatternsMessageCondition.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/DoubleBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ElementComparator.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ExtendedBeanInfo.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/FloatBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/IncludeInfo.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/IntBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/LegacyCell.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/LongBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/MethodComparator.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/MimeType.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/NodeSortRecord.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/PatternsRequestCondition.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ProducesRequestCondition.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/PropertyComparator.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/ShortBuffer.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/UTF8SortedAsUnicodeComparator.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/industrial/comparators/VertexAttributes.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+======================================
+TEST 3: STACKOVERFLOW (EQUALS & COMPARATORS)
+======================================
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/ArrayInt-false.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/ArrayInt-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/CatBPos-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Chromosome-false.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Chromosome-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/ColItem-false.java
+Up to date
+Sat: VIOLATES [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/ColItem-true.java
+Up to date
+Sat: VIOLATES [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Contact-false.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Container-false-v1.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Container-false-v2.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Container-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/DataPoint-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/FileItem-false.java
+Up to date
+Sat: VIOLATES [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/FileItem-true.java
+Up to date
+Sat: VIOLATES [Symmetry] (equals): for any non-null reference values x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/IsoSprite-false-v1.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/IsoSprite-false-v2.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Match-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Match-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/NameComparator-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/NameComparator-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Node-false.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Node-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/NzbFile-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/NzbFile-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/PokerHand-false.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/PokerHand-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Solution-false.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Solution-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/TextPosition-false.java
+Up to date
+"../benchmarks/pldi-16/stackoverflow/TextPosition-false.java: (line 97, column 1):\nunexpected L (97,1) CloseCurly\nexpecting end of input"
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/TextPosition-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Time-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Time-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Word-false.java
+Up to date
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+Analizzo: ../benchmarks/pldi-16/stackoverflow/Word-true.java
+Up to date
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))

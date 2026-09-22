@@ -1,0 +1,27 @@
+Property 1
+descartes -p=1 -m=0: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m1.356s
+user	0m1.348s
+sys	0m0.008s
+descartes -p=1 -m=1: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m3.089s
+user	0m3.084s
+sys	0m0.004s
+descartes -p=1 -m=2: 
+descartes: src/Analysis/SelfComposition.hs:(92,2)-(107,54): Non-exhaustive patterns in case
+
+
+real	0m0.028s
+user	0m0.020s
+sys	0m0.008s
+descartes -p=1 -m=3: 
+descartes: src/Analysis/Product.hs:(104,2)-(119,59): Non-exhaustive patterns in case
+
+
+real	0m0.021s
+user	0m0.012s
+sys	0m0.008s

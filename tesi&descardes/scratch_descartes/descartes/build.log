@@ -1,0 +1,468 @@
+../../tesi/testing/RandomTestGenerator2.java:34: error: cannot find symbol
+    private static void testAreaMonotonicity(Rectangle r1, Rectangle r2, PrintWriter writer, String label) {
+                                             ^
+  symbol:   class Rectangle
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:34: error: cannot find symbol
+    private static void testAreaMonotonicity(Rectangle r1, Rectangle r2, PrintWriter writer, String label) {
+                                                           ^
+  symbol:   class Rectangle
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:3: error: package it.univr.tesi.domain.monotonia does not exist
+import it.univr.tesi.domain.monotonia.*;
+                           ^
+../../tesi/testing/RandomTestGenerator3.java:3: error: package it.univr.tesi.domain.monotonia does not exist
+import it.univr.tesi.domain.monotonia.ComparazioneStringaBuggy;
+                                     ^
+../../tesi/testing/RandomTestGenerator3.java:4: error: package it.univr.tesi.domain.monotonia does not exist
+import it.univr.tesi.domain.monotonia.ComparazioneStringa;
+                                     ^
+../../tesi/testing/RandomTestGenerator3.java:5: error: package it.univr.tesi.programs does not exist
+import it.univr.tesi.programs.programs;
+                             ^
+../../tesi/testing/RandomTestGenerator3.java:50: error: cannot find symbol
+    private static void testStrictMonotonicity(ComparazioneStringaBuggy s1, ComparazioneStringaBuggy s2,
+                                               ^
+  symbol:   class ComparazioneStringaBuggy
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:50: error: cannot find symbol
+    private static void testStrictMonotonicity(ComparazioneStringaBuggy s1, ComparazioneStringaBuggy s2,
+                                                                            ^
+  symbol:   class ComparazioneStringaBuggy
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:51: error: cannot find symbol
+            ComparazioneStringaBuggy s3,
+            ^
+  symbol:   class ComparazioneStringaBuggy
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:62: error: cannot find symbol
+    private static void testStrictMonotonicityBuggy(ComparazioneStringa s1, ComparazioneStringa s2,
+                                                    ^
+  symbol:   class ComparazioneStringa
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:62: error: cannot find symbol
+    private static void testStrictMonotonicityBuggy(ComparazioneStringa s1, ComparazioneStringa s2,
+                                                                            ^
+  symbol:   class ComparazioneStringa
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:63: error: cannot find symbol
+            ComparazioneStringa s3, PrintWriter writer, String label) {
+            ^
+  symbol:   class ComparazioneStringa
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator4.java:3: error: package it.univr.tesi.programs does not exist
+import it.univr.tesi.programs.programs;
+                             ^
+../../tesi/testing/RandomTestGenerator4.java:4: error: package it.univr.tesi.domain.simmetria does not exist
+import it.univr.tesi.domain.simmetria.*;
+                           ^
+../../tesi/testing/RandomTestGenerator4.java:5: error: package it.univr.tesi.domain.monotonia does not exist
+import it.univr.tesi.domain.monotonia.*;
+                           ^
+../../tesi/testing/RandomTestGenerator4.java:6: error: package it.univr.tesi.domain.idempotenza does not exist
+import it.univr.tesi.domain.idempotenza.*;
+                           ^
+../../tesi/testing/RandomTestGenerator4.java:7: error: package it.univr.tesi.domain.non_interferenza does not exist
+import it.univr.tesi.domain.non_interferenza.*;
+                           ^
+../../tesi/testing/RandomTestGenerator4.java:8: error: package it.univr.tesi.domain.determinismo does not exist
+import it.univr.tesi.domain.determinismo.*;
+                           ^
+../../tesi/testing/RandomTestGenerator5.java:3: error: package it.univr.tesi.programs does not exist
+import it.univr.tesi.programs.programs;
+                             ^
+../../tesi/testing/RandomTestGenerator5.java:4: error: package it.univr.tesi.domain2.antisimmetria does not exist
+import it.univr.tesi.domain2.antisimmetria.*;
+                            ^
+../../tesi/testing/RandomTestGenerator5.java:5: error: package it.univr.tesi.domain2.transitivita does not exist
+import it.univr.tesi.domain2.transitivita.*;
+                            ^
+../../tesi/testing/RandomTestGenerator.java:3: error: package it.univr.tesi.programs does not exist
+import it.univr.tesi.programs.programs;
+                             ^
+../../tesi/testing/RandomTestGenerator.java:62: error: cannot find symbol
+    private static void testTask(Task t1, Task t2, PrintWriter writer, String label) {
+                                 ^
+  symbol:   class Task
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:62: error: cannot find symbol
+    private static void testTask(Task t1, Task t2, PrintWriter writer, String label) {
+                                          ^
+  symbol:   class Task
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:72: error: cannot find symbol
+    private static void testTaskbuggy(Taskbuggy t1, Taskbuggy t2, PrintWriter writer, String label) {
+                                      ^
+  symbol:   class Taskbuggy
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:72: error: cannot find symbol
+    private static void testTaskbuggy(Taskbuggy t1, Taskbuggy t2, PrintWriter writer, String label) {
+                                                    ^
+  symbol:   class Taskbuggy
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:84: error: cannot find symbol
+    private static void testDocument(Document d, SignedDocument sd, PrintWriter writer, String label) {
+                                     ^
+  symbol:   class Document
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:84: error: cannot find symbol
+    private static void testDocument(Document d, SignedDocument sd, PrintWriter writer, String label) {
+                                                 ^
+  symbol:   class SignedDocument
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:93: error: cannot find symbol
+    private static void testDocumentBuggy(Document d, SignedDocumentbuggy sdb, PrintWriter writer, String label) {
+                                          ^
+  symbol:   class Document
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:93: error: cannot find symbol
+    private static void testDocumentBuggy(Document d, SignedDocumentbuggy sdb, PrintWriter writer, String label) {
+                                                      ^
+  symbol:   class SignedDocumentbuggy
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:107: error: cannot find symbol
+    private static void testOrderTrackingId(OrderTrackingId o1, OrderTrackingId o2, PrintWriter writer, String label) {
+                                            ^
+  symbol:   class OrderTrackingId
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:107: error: cannot find symbol
+    private static void testOrderTrackingId(OrderTrackingId o1, OrderTrackingId o2, PrintWriter writer, String label) {
+                                                                ^
+  symbol:   class OrderTrackingId
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:115: error: cannot find symbol
+    private static void testOrderTrackingIdBuggy(OrderTrackingIdbuggy o1, OrderTrackingIdbuggy o2, PrintWriter writer,
+                                                 ^
+  symbol:   class OrderTrackingIdbuggy
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:115: error: cannot find symbol
+    private static void testOrderTrackingIdBuggy(OrderTrackingIdbuggy o1, OrderTrackingIdbuggy o2, PrintWriter writer,
+                                                                          ^
+  symbol:   class OrderTrackingIdbuggy
+  location: class RandomTestGenerator
+../../tesi/testing/RandomTestGenerator.java:4: error: package it.univr.tesi.domain.antisimmetria does not exist
+import it.univr.tesi.domain.antisimmetria.*;
+                           ^
+../../tesi/testing/RandomTestGenerator.java:5: error: package it.univr.tesi.domain.simmetria does not exist
+import it.univr.tesi.domain.simmetria.*;
+                           ^
+../../tesi/testing/RandomTestGenerator.java:6: error: package it.univr.tesi.domain.determinismo does not exist
+import it.univr.tesi.domain.determinismo.*;
+                           ^
+../../tesi/testing/RandomTestGenerator2.java:18: error: cannot find symbol
+            testAreaMonotonicity(new Rectangle(10, 30), new Rectangle(11, 30), writer, "Correct Rectangle");
+                                     ^
+  symbol:   class Rectangle
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:18: error: cannot find symbol
+            testAreaMonotonicity(new Rectangle(10, 30), new Rectangle(11, 30), writer, "Correct Rectangle");
+                                                            ^
+  symbol:   class Rectangle
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:19: error: cannot find symbol
+            testAreaMonotonicity(new Rectangle(10, 30), new Square(11), writer, "Buggy Square (LSP)");
+                                     ^
+  symbol:   class Rectangle
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:19: error: cannot find symbol
+            testAreaMonotonicity(new Rectangle(10, 30), new Square(11), writer, "Buggy Square (LSP)");
+                                                            ^
+  symbol:   class Square
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:22: error: cannot find symbol
+            testMethodCount(new Figure1(), new Figure2(), writer, "Correct Hierarchy (Fig1 -> Fig2)");
+                                ^
+  symbol:   class Figure1
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:22: error: cannot find symbol
+            testMethodCount(new Figure1(), new Figure2(), writer, "Correct Hierarchy (Fig1 -> Fig2)");
+                                               ^
+  symbol:   class Figure2
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:23: error: cannot find symbol
+            testMethodCount(new Figure2(), new Figure3(), writer, "Correct Hierarchy (Fig2 -> Fig3)");
+                                ^
+  symbol:   class Figure2
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:23: error: cannot find symbol
+            testMethodCount(new Figure2(), new Figure3(), writer, "Correct Hierarchy (Fig2 -> Fig3)");
+                                               ^
+  symbol:   class Figure3
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:24: error: cannot find symbol
+            testMethodCount(new Figurebuggy1(), new Figurebuggy2(), writer, "Buggy Hierarchy (Static vs Inherited)");
+                                ^
+  symbol:   class Figurebuggy1
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:24: error: cannot find symbol
+            testMethodCount(new Figurebuggy1(), new Figurebuggy2(), writer, "Buggy Hierarchy (Static vs Inherited)");
+                                                    ^
+  symbol:   class Figurebuggy2
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:25: error: cannot find symbol
+            testMethodCount(new Figurebuggy2(), new Figurebuggy3(), writer, "Buggy Hierarchy (Static vs Inherited)");
+                                ^
+  symbol:   class Figurebuggy2
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator2.java:25: error: cannot find symbol
+            testMethodCount(new Figurebuggy2(), new Figurebuggy3(), writer, "Buggy Hierarchy (Static vs Inherited)");
+                                                    ^
+  symbol:   class Figurebuggy3
+  location: class RandomTestGenerator2
+../../tesi/testing/RandomTestGenerator3.java:28: error: cannot find symbol
+                testStrictMonotonicity(new ComparazioneStringaBuggy("A".repeat(l1)),
+                                           ^
+  symbol:   class ComparazioneStringaBuggy
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:29: error: cannot find symbol
+                        new ComparazioneStringaBuggy("A".repeat(l2)),
+                            ^
+  symbol:   class ComparazioneStringaBuggy
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:30: error: cannot find symbol
+                        new ComparazioneStringaBuggy("A".repeat(l3)), writer, "Correct String");
+                            ^
+  symbol:   class ComparazioneStringaBuggy
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:38: error: cannot find symbol
+                testStrictMonotonicityBuggy(new ComparazioneStringa("A".repeat(l1)),
+                                                ^
+  symbol:   class ComparazioneStringa
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:39: error: cannot find symbol
+                        new ComparazioneStringa("A".repeat(l2)),
+                            ^
+  symbol:   class ComparazioneStringa
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:40: error: cannot find symbol
+                        new ComparazioneStringa("A".repeat(l3)), writer, "Buggy String");
+                            ^
+  symbol:   class ComparazioneStringa
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:53: error: cannot find symbol
+        int distEstremi = programs.compare(s3, s2);
+                          ^
+  symbol:   variable programs
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:54: error: cannot find symbol
+        int distAdiacenti = programs.compare(s2, s1);
+                            ^
+  symbol:   variable programs
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:64: error: cannot find symbol
+        int distEstremi = programs.compare(s3, s2);
+                          ^
+  symbol:   variable programs
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator3.java:65: error: cannot find symbol
+        int distAdiacenti = programs.compare(s2, s1);
+                            ^
+  symbol:   variable programs
+  location: class RandomTestGenerator3
+../../tesi/testing/RandomTestGenerator4.java:34: error: cannot find symbol
+                Point p = new Point(x, y);
+                ^
+  symbol:   class Point
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:34: error: cannot find symbol
+                Point p = new Point(x, y);
+                              ^
+  symbol:   class Point
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:35: error: cannot find symbol
+                ColorPoint cp = new ColorPoint(x, y, "RED");
+                ^
+  symbol:   class ColorPoint
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:35: error: cannot find symbol
+                ColorPoint cp = new ColorPoint(x, y, "RED");
+                                    ^
+  symbol:   class ColorPoint
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:36: error: cannot find symbol
+                boolean symCorrect = programs.equals(p, cp.asPoint()) == programs.equals(cp.asPoint(), p);
+                                     ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:36: error: cannot find symbol
+                boolean symCorrect = programs.equals(p, cp.asPoint()) == programs.equals(cp.asPoint(), p);
+                                                                         ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:39: error: cannot find symbol
+                ColorPointBuggy cpb = new ColorPointBuggy(x, y, "RED");
+                ^
+  symbol:   class ColorPointBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:39: error: cannot find symbol
+                ColorPointBuggy cpb = new ColorPointBuggy(x, y, "RED");
+                                          ^
+  symbol:   class ColorPointBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:40: error: cannot find symbol
+                boolean symBuggy = programs.equals(p, cpb) == programs.equals(cpb, p);
+                                   ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:40: error: cannot find symbol
+                boolean symBuggy = programs.equals(p, cpb) == programs.equals(cpb, p);
+                                                              ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:41: error: cannot find symbol
+                writer.println("  [Buggy ColorPoint] " + (symBuggy ? "[PASS]" : "[FAIL] Asymmetric! p.equals(cpb)=" + programs.equals(p, cpb) + ", cpb.equals(p)=" + programs.equals(cpb, p)));
+                                                                                                                      ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:41: error: cannot find symbol
+                writer.println("  [Buggy ColorPoint] " + (symBuggy ? "[PASS]" : "[FAIL] Asymmetric! p.equals(cpb)=" + programs.equals(p, cpb) + ", cpb.equals(p)=" + programs.equals(cpb, p)));
+                                                                                                                                                                     ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:44: error: cannot find symbol
+            CaseInsensitiveString cis = new CaseInsensitiveString("Hello");
+            ^
+  symbol:   class CaseInsensitiveString
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:44: error: cannot find symbol
+            CaseInsensitiveString cis = new CaseInsensitiveString("Hello");
+                                            ^
+  symbol:   class CaseInsensitiveString
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:45: error: cannot find symbol
+            CaseInsensitiveString cis2 = new CaseInsensitiveString("hello");
+            ^
+  symbol:   class CaseInsensitiveString
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:45: error: cannot find symbol
+            CaseInsensitiveString cis2 = new CaseInsensitiveString("hello");
+                                             ^
+  symbol:   class CaseInsensitiveString
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:46: error: cannot find symbol
+            writer.println("  [Correct CIS] " + (programs.equals(cis, cis2) == programs.equals(cis2, cis) ? "[PASS] Symmetric" : "[FAIL]"));
+                                                 ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:46: error: cannot find symbol
+            writer.println("  [Correct CIS] " + (programs.equals(cis, cis2) == programs.equals(cis2, cis) ? "[PASS] Symmetric" : "[FAIL]"));
+                                                                               ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:48: error: cannot find symbol
+            CaseInsensitiveStringBuggy cisb = new CaseInsensitiveStringBuggy("Hello");
+            ^
+  symbol:   class CaseInsensitiveStringBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:48: error: cannot find symbol
+            CaseInsensitiveStringBuggy cisb = new CaseInsensitiveStringBuggy("Hello");
+                                                  ^
+  symbol:   class CaseInsensitiveStringBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:50: error: cannot find symbol
+            boolean cisbSymm = programs.equals(cisb, str) == programs.equals(str, cisb);
+                               ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:50: error: cannot find symbol
+            boolean cisbSymm = programs.equals(cisb, str) == programs.equals(str, cisb);
+                                                             ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:51: error: cannot find symbol
+            writer.println("  [Buggy CIS] " + (cisbSymm ? "[PASS]" : "[FAIL] Asymmetric! cisb.equals(str)=" + programs.equals(cisb, str) + ", str.equals(cisb)=" + programs.equals(str, cisb)));
+                                                                                                              ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:51: error: cannot find symbol
+            writer.println("  [Buggy CIS] " + (cisbSymm ? "[PASS]" : "[FAIL] Asymmetric! cisb.equals(str)=" + programs.equals(cisb, str) + ", str.equals(cisb)=" + programs.equals(str, cisb)));
+                                                                                                                                                                   ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:53: error: cannot find symbol
+            DateTimestamp dt = new DateTimestamp(1000L);
+            ^
+  symbol:   class DateTimestamp
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:53: error: cannot find symbol
+            DateTimestamp dt = new DateTimestamp(1000L);
+                                   ^
+  symbol:   class DateTimestamp
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:54: error: cannot find symbol
+            DateTimestampBuggy dtb = new DateTimestampBuggy(1000L, 500);
+            ^
+  symbol:   class DateTimestampBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:54: error: cannot find symbol
+            DateTimestampBuggy dtb = new DateTimestampBuggy(1000L, 500);
+                                         ^
+  symbol:   class DateTimestampBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:55: error: cannot find symbol
+            boolean dtbSymm = programs.equals(dt, dtb) == programs.equals(dtb, dt);
+                              ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:55: error: cannot find symbol
+            boolean dtbSymm = programs.equals(dt, dtb) == programs.equals(dtb, dt);
+                                                          ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:56: error: cannot find symbol
+            writer.println("  [Buggy DateTimestamp] " + (dtbSymm ? "[PASS]" : "[FAIL] Asymmetric! dt.equals(dtb)=" + programs.equals(dt, dtb) + ", dtb.equals(dt)=" + programs.equals(dtb, dt)));
+                                                                                                                     ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:56: error: cannot find symbol
+            writer.println("  [Buggy DateTimestamp] " + (dtbSymm ? "[PASS]" : "[FAIL] Asymmetric! dt.equals(dtb)=" + programs.equals(dt, dtb) + ", dtb.equals(dt)=" + programs.equals(dtb, dt)));
+                                                                                                                                                                      ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:65: error: cannot find symbol
+                double net1 = programs.computeNetIncome(TaxBracket.class, inc1);
+                                                        ^
+  symbol:   class TaxBracket
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:65: error: cannot find symbol
+                double net1 = programs.computeNetIncome(TaxBracket.class, inc1);
+                              ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:66: error: cannot find symbol
+                double net2 = programs.computeNetIncome(TaxBracket.class, inc2);
+                                                        ^
+  symbol:   class TaxBracket
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:66: error: cannot find symbol
+                double net2 = programs.computeNetIncome(TaxBracket.class, inc2);
+                              ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:69: error: cannot find symbol
+                double bNet1 = programs.computeNetIncome(TaxBracketBuggy.class, 10000.0);
+                                                         ^
+  symbol:   class TaxBracketBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:69: error: cannot find symbol
+                double bNet1 = programs.computeNetIncome(TaxBracketBuggy.class, 10000.0);
+                               ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:70: error: cannot find symbol
+                double bNet2 = programs.computeNetIncome(TaxBracketBuggy.class, 10001.0);
+                                                         ^
+  symbol:   class TaxBracketBuggy
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:70: error: cannot find symbol
+                double bNet2 = programs.computeNetIncome(TaxBracketBuggy.class, 10001.0);
+                               ^
+  symbol:   variable programs
+  location: class RandomTestGenerator4
+../../tesi/testing/RandomTestGenerator4.java:81: error: cannot find symbol
+            SimpleIterator sIter = new SimpleIterator(itData);
+            ^
+  symbol:   class SimpleIterator
+  location: class RandomTestGenerator4
+100 errors
+only showing the first 100 errors, of 362 total; use -Xmaxerrs if you would like to see more

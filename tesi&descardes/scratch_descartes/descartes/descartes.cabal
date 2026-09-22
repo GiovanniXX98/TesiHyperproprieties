@@ -1,0 +1,31 @@
+Name:               descartes
+Version:            0.1
+Cabal-Version:      >= 1.2
+Author:             Marcelo Sousa
+Synopsis:           Cartesian Hoare Logic Verifier 
+Description:        Cartesian Hoare Logic Verifier
+Build-Type:         Simple
+
+Executable descartes
+    Main-Is:          Main.hs
+    Build-Depends:    base          
+                    , containers    
+                    , filepath   
+                    , directory
+                    , mtl           
+                    , cmdargs
+                    , language-java == 0.2.7
+                    , z3
+    Hs-Source-Dirs:   src/
+    Other-Modules:    Analysis.Product
+                    , Analysis.Types
+                    , Analysis.Hoare
+                    , Analysis.Axioms
+                    , Analysis.Consolidation
+                    , Analysis.Invariant
+                    , Analysis.Engine
+                    , Analysis.Util
+                    , Analysis.Properties
+                    , Analysis.SelfComposition
+    ghc-options:      -O3 -rtsopts
+    Extensions:       DoAndIfThenElse

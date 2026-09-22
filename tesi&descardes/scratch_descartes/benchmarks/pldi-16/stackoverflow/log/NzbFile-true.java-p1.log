@@ -1,0 +1,25 @@
+Property 1
+descartes -p=1 -m=0: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.248s
+user	0m0.232s
+sys	0m0.016s
+descartes -p=1 -m=1: 
+Unsat: OBEYS [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.285s
+user	0m0.277s
+sys	0m0.008s
+descartes -p=1 -m=2: 
+Sat: VIOLATES [Anti-symmetry] (compare): forall x and y, sgn(compare(x,y)) == −sgn(compare(y,x))
+
+real	0m0.304s
+user	0m0.295s
+sys	0m0.008s
+descartes -p=1 -m=3: 
+descartes: none of the invariants was able to prove the property.
+
+real	0m0.089s
+user	0m0.085s
+sys	0m0.005s
