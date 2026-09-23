@@ -19,7 +19,7 @@ import java.util.Random;
  * - FASE 2: SPAZIO AMPIO (100% Ideale vs 100% In Cieco -> Falso Negativo)
  */
 public class Domain2TestGenerator {
-    private static final String FILE_NAME = "test_results_domain2.txt";
+    private static final String FILE_NAME = "tesi/domain2/test_results_domain2.txt";
     private static final Random random = new Random();
 
     public static void runTests(int iterations) {

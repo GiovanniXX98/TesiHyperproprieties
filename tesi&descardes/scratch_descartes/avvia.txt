@@ -1,0 +1,5 @@
+
+sudo apt-get update && sudo apt-get install -y ghc cabal-install
+cabal update
+sudo apt-get install -y libz3-dev
+sudo sh -c "echo '#define Z3_TRUE Z3_L_TRUE' >> /usr/include/z3.h; echo '#define Z3_FALSE Z3_L_FALSE' >> /usr/include/z3.h"

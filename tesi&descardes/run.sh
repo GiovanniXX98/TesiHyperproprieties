@@ -1,20 +1,25 @@
 #!/bin/bash
-rm -f test_results_*.txt test_results.txt test_results_monotonicity.txt
+rm -f tesi/domain/test_results_*.txt tesi/domain2/test_results_*.txt tesi/domain3/test_results_*.txt
 javac -d bin tesi/domain/*/*.java tesi/domain2/*/*.java tesi/testing/*.java tesi/programs/*.java tesi/Main.java
 java -cp bin it.univr.tesi.Main
 
 echo "--- SYMMETRY ---"
-cat test_results_symmetry.txt
+cat tesi/domain/test_results_symmetry.txt
 echo ""
 echo "--- ANTISYMMETRY ---"
-cat test_results_antisymmetry.txt
+cat tesi/domain/test_results_antisymmetry.txt
 echo ""
 echo "--- MONOTONICITY ---"
-cat test_results_monotonicity.txt
+cat tesi/domain/test_results_monotonicity.txt
 echo ""
-echo "--- DETERMINISM/IDEMPOTENCE ---"
-cat test_results_determinism_idempotence.txt
+echo "--- DETERMINISM ---"
+cat tesi/domain/test_results_determinism.txt
+echo ""
+echo "--- IDEMPOTENCE ---"
+cat tesi/domain/test_results_idempotence.txt
 echo ""
 echo "--- DOMAIN 2 (DESCARTES BENCHMARKS) ---"
-cat test_results_domain2.txt
-
+cat tesi/domain2/test_results_domain2.txt
+echo ""
+echo "--- DOMAIN 3 (DESCARTES ORIGINALI) ---"
+cat tesi/domain3/test_results_domain3.txt

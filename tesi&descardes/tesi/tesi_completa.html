@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Candidato: Giovanni Andreotti" />
+  <title>Verifica di Proprietà di k-Safety mediante Cartesian Hoare Logic</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="tesi_style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Verifica di Proprietà di k-Safety mediante Cartesian
+Hoare Logic</h1>
+<p class="subtitle">Tesi di Laurea in Informatica</p>
+<p class="author">Candidato: Giovanni Andreotti</p>
+<p class="date">Università degli Studi di Verona - Dipartimento di
+Informatica, Anno Accademico 2025/2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#introduzione" id="toc-introduzione">1. Introduzione</a>
+<ul>
+<li><a href="#obiettivi-della-tesi" id="toc-obiettivi-della-tesi">1.1
+Obiettivi della Tesi</a></li>
+</ul></li>
+<li><a
+href="#background-teorico-dalle-proprietà-di-traccia-alla-k-safety"
+id="toc-background-teorico-dalle-proprietà-di-traccia-alla-k-safety">2.
+Background Teorico: Dalle Proprietà di Traccia alla <span
+class="math inline"><em>k</em></span>-Safety</a>
+<ul>
+<li><a href="#trace-properties" id="toc-trace-properties">2.1 Trace
+Properties</a></li>
+<li><a href="#hyper-properties-e-k-safety"
+id="toc-hyper-properties-e-k-safety">2.2 Hyper-properties e <span
+class="math inline"><em>k</em></span>-Safety</a></li>
+<li><a href="#cartesian-hoare-logic-chl"
+id="toc-cartesian-hoare-logic-chl">2.3 Cartesian Hoare Logic
+(CHL)</a></li>
+</ul></li>
+<li><a href="#larchitettura-di-test-e-il-framework-sperimentale"
+id="toc-larchitettura-di-test-e-il-framework-sperimentale">3.
+L’Architettura di Test e il Framework Sperimentale</a>
+<ul>
+<li><a href="#organizzazione-dei-package"
+id="toc-organizzazione-dei-package">3.1 Organizzazione dei
+Package</a></li>
+<li><a href="#il-dispatcher-polimorfico-programs.java"
+id="toc-il-dispatcher-polimorfico-programs.java">3.2 Il Dispatcher
+Polimorfico (<code>programs.java</code>)</a></li>
+<li><a href="#il-ruolo-di-descartes-e-la-verifica-in-fuzzing"
+id="toc-il-ruolo-di-descartes-e-la-verifica-in-fuzzing">3.3 Il Ruolo di
+Descartes e la Verifica in Fuzzing</a></li>
+</ul></li>
+<li><a href="#caso-di-studio-la-simmetria-equals"
+id="toc-caso-di-studio-la-simmetria-equals">4. Caso di Studio: La
+Simmetria (<code>equals</code>)</a>
+<ul>
+<li><a href="#document-e-signeddocument-domain.simmetria"
+id="toc-document-e-signeddocument-domain.simmetria">4.1 Document e
+SignedDocument (<code>domain.simmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso"
+id="toc-contesto-e-caso-duso">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione"
+id="toc-analisi-della-violazione">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#point-e-colorpoint-domain.simmetria"
+id="toc-point-e-colorpoint-domain.simmetria">4.2 Point e ColorPoint
+(<code>domain.simmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-1"
+id="toc-contesto-e-caso-duso-1">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-1"
+id="toc-analisi-della-violazione-1">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#caseinsensitivestring-domain.simmetria"
+id="toc-caseinsensitivestring-domain.simmetria">4.3
+CaseInsensitiveString (<code>domain.simmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-2"
+id="toc-contesto-e-caso-duso-2">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-2"
+id="toc-analisi-della-violazione-2">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#datetimestamp-domain.simmetria"
+id="toc-datetimestamp-domain.simmetria">4.4 DateTimestamp
+(<code>domain.simmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-3"
+id="toc-contesto-e-caso-duso-3">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-3"
+id="toc-analisi-della-violazione-3">Analisi della Violazione</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#caso-di-studio-lantisimmetria-compareto"
+id="toc-caso-di-studio-lantisimmetria-compareto">5. Caso di Studio:
+L’Antisimmetria (<code>compareTo</code>)</a>
+<ul>
+<li><a href="#la-gestione-delle-priorità-task-domain.antisimmetria"
+id="toc-la-gestione-delle-priorità-task-domain.antisimmetria">5.1 La
+Gestione delle Priorità: <code>Task</code>
+(<code>domain.antisimmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-4"
+id="toc-contesto-e-caso-duso-4">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-4"
+id="toc-analisi-della-violazione-4">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#sistemi-di-ranking-match-domain2domain3.antisimmetria"
+id="toc-sistemi-di-ranking-match-domain2domain3.antisimmetria">5.2
+Sistemi di Ranking: <code>Match</code>
+(<code>domain2/domain3.antisimmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-5"
+id="toc-contesto-e-caso-duso-5">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-5"
+id="toc-analisi-della-violazione-5">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#lequivoco-dello-zero-time-domain2domain3.antisimmetria"
+id="toc-lequivoco-dello-zero-time-domain2domain3.antisimmetria">5.3
+L’Equivoco dello Zero: <code>Time</code>
+(<code>domain2/domain3.antisimmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-6"
+id="toc-contesto-e-caso-duso-6">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-6"
+id="toc-analisi-della-violazione-6">Analisi della Violazione</a></li>
+</ul></li>
+<li><a
+href="#classificazione-prioritaria-nameitem-domain2domain3.antisimmetria"
+id="toc-classificazione-prioritaria-nameitem-domain2domain3.antisimmetria">5.4
+Classificazione Prioritaria: <code>NameItem</code>
+(<code>domain2/domain3.antisimmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-7"
+id="toc-contesto-e-caso-duso-7">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-7"
+id="toc-analisi-della-violazione-7">Analisi della Violazione</a></li>
+</ul></li>
+<li><a
+href="#analisi-lessicografica-iterativa-word-domain2domain3.antisimmetria"
+id="toc-analisi-lessicografica-iterativa-word-domain2domain3.antisimmetria">5.5
+Analisi Lessicografica Iterativa: <code>Word</code>
+(<code>domain2/domain3.antisimmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-8"
+id="toc-contesto-e-caso-duso-8">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-8"
+id="toc-analisi-della-violazione-8">Analisi della Violazione</a></li>
+</ul></li>
+<li><a
+href="#ordinamento-gerarchico-multi-parametrico-container-domain2domain3.antisimmetria"
+id="toc-ordinamento-gerarchico-multi-parametrico-container-domain2domain3.antisimmetria">5.6
+Ordinamento Gerarchico Multi-Parametrico: <code>Container</code>
+(<code>domain2/domain3.antisimmetria</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-9"
+id="toc-contesto-e-caso-duso-9">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-9"
+id="toc-analisi-della-violazione-9">Analisi della Violazione</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#caso-di-studio-monotonia-e-transitività"
+id="toc-caso-di-studio-monotonia-e-transitività">6. Caso di Studio:
+Monotonia e Transitività</a>
+<ul>
+<li><a
+href="#la-gerarchia-geometrica-e-metrica-figure-e-comparazionestringa-domain.monotonia"
+id="toc-la-gerarchia-geometrica-e-metrica-figure-e-comparazionestringa-domain.monotonia">6.1
+La Gerarchia Geometrica e Metrica: <code>Figure</code> e
+<code>ComparazioneStringa</code> (<code>domain.monotonia</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-10"
+id="toc-contesto-e-caso-duso-10">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-10"
+id="toc-analisi-della-violazione-10">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#leffetto-fiscale-taxbracket-domain.monotonia"
+id="toc-leffetto-fiscale-taxbracket-domain.monotonia">6.2 L’Effetto
+Fiscale: <code>TaxBracket</code> (<code>domain.monotonia</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-11"
+id="toc-contesto-e-caso-duso-11">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-11"
+id="toc-analisi-della-violazione-11">Analisi della Violazione</a></li>
+</ul></li>
+<li><a href="#strutture-dati-e-transitività-3-safety"
+id="toc-strutture-dati-e-transitività-3-safety">6.3 Strutture Dati e
+Transitività (3-Safety)</a></li>
+<li><a href="#vettori-e-prefissi-arrayint-domain2domain3.transitivita"
+id="toc-vettori-e-prefissi-arrayint-domain2domain3.transitivita">6.4
+Vettori e Prefissi: <code>ArrayInt</code>
+(<code>domain2/domain3.transitivita</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-12"
+id="toc-contesto-e-caso-duso-12">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-12"
+id="toc-analisi-della-violazione-12">Analisi della Violazione</a></li>
+</ul></li>
+<li><a
+href="#nodi-di-grafo-e-chiavi-prioritarie-node-domain2domain3.transitivita"
+id="toc-nodi-di-grafo-e-chiavi-prioritarie-node-domain2domain3.transitivita">6.5
+Nodi di Grafo e Chiavi Prioritarie: <code>Node</code>
+(<code>domain2/domain3.transitivita</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-13"
+id="toc-contesto-e-caso-duso-13">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-13"
+id="toc-analisi-della-violazione-13">Analisi della Violazione</a></li>
+<li><a href="#la-soluzione-architetturale-corretta"
+id="toc-la-soluzione-architetturale-corretta">La Soluzione
+Architetturale Corretta</a></li>
+</ul></li>
+<li><a
+href="#mani-di-carte-e-spareggi-gerarchici-pokerhand-domain2domain3.transitivita"
+id="toc-mani-di-carte-e-spareggi-gerarchici-pokerhand-domain2domain3.transitivita">6.6
+Mani di Carte e Spareggi Gerarchici: <code>PokerHand</code>
+(<code>domain2/domain3.transitivita</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-14"
+id="toc-contesto-e-caso-duso-14">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-14"
+id="toc-analisi-della-violazione-14">Analisi della Violazione</a></li>
+</ul></li>
+<li><a
+href="#normalizzazione-e-wildcard-nei-cookie-di-rete-defaultcookie-domain2domain3.transitivita"
+id="toc-normalizzazione-e-wildcard-nei-cookie-di-rete-defaultcookie-domain2domain3.transitivita">6.7
+Normalizzazione e Wildcard nei Cookie di Rete:
+<code>DefaultCookie</code>
+(<code>domain2/domain3.transitivita</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-15"
+id="toc-contesto-e-caso-duso-15">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-della-violazione-15"
+id="toc-analisi-della-violazione-15">Analisi della Violazione</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#caso-di-studio-determinismo-e-idempotenza"
+id="toc-caso-di-studio-determinismo-e-idempotenza">7. Caso di Studio:
+Determinismo e Idempotenza</a>
+<ul>
+<li><a
+href="#il-pericolo-della-casualità-ordertrackingid-e-seedgenerator-domain.determinismo"
+id="toc-il-pericolo-della-casualità-ordertrackingid-e-seedgenerator-domain.determinismo">7.1
+Il Pericolo della Casualità: <code>OrderTrackingId</code> e
+<code>SeedGenerator</code> (<code>domain.determinismo</code>)</a>
+<ul>
+<li><a href="#contesto-e-caso-duso-16"
+id="toc-contesto-e-caso-duso-16">Contesto e Caso d’Uso</a></li>
+<li><a href="#analisi-delle-violazioni"
+id="toc-analisi-delle-violazioni">Analisi delle Violazioni</a></li>
+</ul></li>
+<li><a
+href="#ordine-e-hashing-canonicaljson-e-statehasher-domain.determinismo"
+id="toc-ordine-e-hashing-canonicaljson-e-statehasher-domain.determinismo">7.2
+Ordine e Hashing: <code>CanonicalJson</code> e <code>StateHasher</code>
+(<code>domain.determinismo</code>)</a></li>
+<li><a
+href="#mutazioni-indesiderate-simpleiterator-paymentgateway-stringsanitizer-resourcecloser-domain.idempotenza"
+id="toc-mutazioni-indesiderate-simpleiterator-paymentgateway-stringsanitizer-resourcecloser-domain.idempotenza">7.3
+Mutazioni Indesiderate: <code>SimpleIterator</code>,
+<code>PaymentGateway</code>, <code>StringSanitizer</code>,
+<code>ResourceCloser</code> (<code>domain.idempotenza</code>)</a></li>
+</ul></li>
+<li><a href="#valutazione-sperimentale-e-risultati"
+id="toc-valutazione-sperimentale-e-risultati">8. Valutazione
+Sperimentale e Risultati</a>
+<ul>
+<li><a href="#metodologia-di-testing-test-generators"
+id="toc-metodologia-di-testing-test-generators">8.1 Metodologia di
+Testing (Test Generators)</a>
+<ul>
+<li><a href="#la-matrice-sperimentale-e-il-paradigma-safe-oracle"
+id="toc-la-matrice-sperimentale-e-il-paradigma-safe-oracle">La Matrice
+Sperimentale e il Paradigma Safe Oracle</a></li>
+</ul></li>
+<li><a href="#analisi-quantitativa-dei-risultati"
+id="toc-analisi-quantitativa-dei-risultati">8.2 Analisi Quantitativa dei
+Risultati</a>
+<ul>
+<li><a
+href="#tabella-1-risultati-sperimentali-sul-package-domain-100.000-iterazioni"
+id="toc-tabella-1-risultati-sperimentali-sul-package-domain-100.000-iterazioni">Tabella
+1: Risultati Sperimentali sul Package <code>domain</code> (100.000
+iterazioni)</a></li>
+<li><a
+href="#tabella-2-risultati-sperimentali-sui-benchmark-descartes-di-domain2-100.000-iterazioni"
+id="toc-tabella-2-risultati-sperimentali-sui-benchmark-descartes-di-domain2-100.000-iterazioni">Tabella
+2: Risultati Sperimentali sui Benchmark Descartes di
+<code>domain2</code> (100.000 iterazioni)</a></li>
+<li><a href="#commento-e-discussione-approfondita-dei-risultati"
+id="toc-commento-e-discussione-approfondita-dei-risultati">Commento e
+Discussione Approfondita dei Risultati</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#conclusioni-e-sviluppi-futuri"
+id="toc-conclusioni-e-sviluppi-futuri">9. Conclusioni e Sviluppi
+Futuri</a>
+<ul>
+<li><a href="#riepilogo-del-lavoro" id="toc-riepilogo-del-lavoro">9.1
+Riepilogo del Lavoro</a></li>
+<li><a href="#sviluppi-futuri-la-base-per-un-motore-formale-descartes"
+id="toc-sviluppi-futuri-la-base-per-un-motore-formale-descartes">9.2
+Sviluppi Futuri: La Base per un Motore Formale Descartes</a></li>
+</ul></li>
+<li><a href="#considerazioni-tecniche-sui-benchmark-formali"
+id="toc-considerazioni-tecniche-sui-benchmark-formali">10.
+Considerazioni Tecniche sui Benchmark Formali</a>
+<ul>
+<li><a
+href="#adattamento-dei-codici-per-descartes-preprocessing-e-smt-lowering"
+id="toc-adattamento-dei-codici-per-descartes-preprocessing-e-smt-lowering">10.1
+Adattamento dei Codici per Descartes (Preprocessing e SMT
+Lowering)</a></li>
+<li><a
+href="#il-caso-studio-architetturale-di-node-progettazione-dellinvariante-relazionale"
+id="toc-il-caso-studio-architetturale-di-node-progettazione-dellinvariante-relazionale">10.2
+Il Caso Studio Architetturale di <code>Node</code>: Progettazione
+dell’Invariante Relazionale</a>
+<ul>
+<li><a href="#il-rischio-di-ambiguità-frequency-vs-order"
+id="toc-il-rischio-di-ambiguità-frequency-vs-order">Il Rischio di
+Ambiguità (<code>frequency</code> vs <code>order</code>)</a></li>
+<li><a href="#la-formalizzazione-con-tie-breaker-deterministico"
+id="toc-la-formalizzazione-con-tie-breaker-deterministico">La
+Formalizzazione con Tie-Breaker Deterministico</a></li>
+</ul></li>
+<li><a href="#confronto-sistematico-random-generator-vs-descartes"
+id="toc-confronto-sistematico-random-generator-vs-descartes">10.3
+Confronto Sistematico: Random Generator vs Descartes</a>
+<ul>
+<li><a href="#tabella-comparativa-sinottica"
+id="toc-tabella-comparativa-sinottica">Tabella Comparativa
+Sinottica</a></li>
+<li><a href="#lanalisi-probabilistica-dellago-nel-pagliaio"
+id="toc-lanalisi-probabilistica-dellago-nel-pagliaio">L’Analisi
+Probabilistica dell’Ago nel Pagliaio</a></li>
+</ul></li>
+<li><a href="#conclusioni-metodologiche-e-linee-guida"
+id="toc-conclusioni-metodologiche-e-linee-guida">10.4 Conclusioni
+Metodologiche e Linee Guida</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="introduzione">1. Introduzione</h1>
+<p>L’evoluzione dell’ingegneria del software ha portato allo sviluppo di
+sistemi sempre più complessi, dove la correttezza di una singola
+esecuzione non è più un indicatore sufficiente della bontà del codice.
+Tradizionalmente, le tecniche di verifica e testing, come l’unit testing
+o il model checking standard, si focalizzano su singole “tracce” di
+esecuzione (trace properties). Esse permettono di affermare che un
+programma non lancia eccezioni inattese, termina in tempo finito o
+produce un risultato corretto a fronte di uno specifico input.</p>
+<p>Tuttavia, molte vulnerabilità di sicurezza (come gli information
+leaks o la predicibilità dei token) e numerosi difetti architetturali
+(come l’interferenza di stato tra oggetti condivisi) non possono essere
+rilevati analizzando una singola esecuzione in isolamento. Tali difetti
+emergono unicamente dal <strong>confronto simultaneo</strong> di due o
+più esecuzioni del medesimo sistema. Per catturare questi comportamenti,
+la comunità scientifica ha introdotto il concetto di
+<strong>Hyper-properties</strong> (Clarkson &amp; Schneider, 2008), che
+estendono le proprietà di traccia ragionando su insiemi di insiemi di
+tracce. All’interno di questa famiglia, le proprietà di <strong><span
+class="math inline"><em>k</em></span>-safety</strong> rivestono un ruolo
+cruciale: si tratta di requisiti la cui violazione può essere dimostrata
+esibendo un numero finito <span class="math inline"><em>k</em></span> di
+tracce che, prese assieme, contraddicono la specifica.</p>
+<p>In ambito Java, il concetto di <span
+class="math inline"><em>k</em></span>-safety si riflette quotidianamente
+nell’implementazione di metodi e contratti fondamentali della
+programmazione orientata agli oggetti (OOP). Proprietà come la
+<strong>simmetria</strong> del metodo <code>equals</code>,
+l’<strong>antisimmetria</strong> del metodo <code>compareTo</code>, o il
+<strong>determinismo</strong> di algoritmi crittografici e di hashing,
+sono tutti esempi classici di proprietà di <span
+class="math inline">2</span>-safety.</p>
+<p>Un ruolo di primaria complessità teorica e pratica è ricoperto dalla
+<strong>transitività</strong> (<span
+class="math inline">3</span>-safety), richiesta sia per le relazioni di
+equivalenza logica (<span
+class="math inline"><em>x</em> ≡ <em>y</em> ∧ <em>y</em> ≡ <em>z</em> ⟹ <em>x</em> ≡ <em>z</em></span>)
+sia per le relazioni d’ordine totale e parziale (<span
+class="math inline"><em>x</em> ≤ <em>y</em> ∧ <em>y</em> ≤ <em>z</em> ⟹ <em>x</em> ≤ <em>z</em></span>).
+La transitività richiede di mettere in correlazione simultanea ben tre
+distinte tracce di esecuzione parallele. Se la transitività viene
+infranta all’interno di un metodo <code>compareTo</code> o
+<code>equals</code>, le conseguenze sull’intero ecosistema applicativo
+sono devastanti: gli algoritmi di sorting nativi (come il Timsort della
+Java Virtual Machine) possono entrare in loop infiniti o sollevare
+eccezioni irreversibili
+(<code>IllegalArgumentException: Comparison method violates its general contract!</code>),
+mentre le collezioni basate su albero o su hash (<code>TreeSet</code>,
+<code>TreeMap</code>, <code>HashSet</code>) corrompono il loro stato
+interno, rendendo introvabili elementi presenti o duplicando record
+univoci. Inoltre, da una prospettiva di verifica automatica, la
+transitività rappresenta la frontiera più complessa: l’interazione
+combinatoria su tre esecuzioni rende il testing dinamico casuale del
+tutto cieco (<span
+class="math inline"><em>P</em> &lt; 10<sup>−18</sup></span>),
+richiedendo necessariamente approcci formali avanzati.</p>
+<h2 id="obiettivi-della-tesi">1.1 Obiettivi della Tesi</h2>
+<p>Il presente elaborato si pone come obiettivo lo studio, la
+classificazione e la verifica automatica delle proprietà di <span
+class="math inline"><em>k</em></span>-safety all’interno di programmi
+Java, con particolare riguardo ai contratti di 2-safety e 3-safety. In
+particolare, il lavoro si concentra sui seguenti aspetti:</p>
+<ul>
+<li><strong>Formalizzazione</strong>: Definire le proprietà relazionali
+fondamentali (simmetria, antisimmetria, transitività, monotonia,
+determinismo, idempotenza) utilizzando il framework della
+<strong>Cartesian Hoare Logic (CHL)</strong>, che generalizza la logica
+di Hoare per ragionare sul prodotto cartesiano di <span
+class="math inline"><em>k</em></span> esecuzioni parallele.</li>
+<li><strong>Catalogazione dei Benchmark e Struttura a Tre Domini
+(<code>domain</code>, <code>domain2</code>,
+<code>domain3</code>)</strong>: Strutturare e analizzare un dataset
+estensivo e modulare di classi Java, suddiviso in tre macro-aree di
+riferimento:
+<ul>
+<li><strong><code>domain</code></strong>: raccoglie i casi di studio
+sviluppati ex-novo, esplorando l’intero spettro delle iper-proprietà
+(simmetria, antisimmetria, monotonia, determinismo, idempotenza) con
+coppie di classi safe vs buggy;</li>
+<li><strong><code>domain2</code></strong>: integra fedelmente i
+benchmark storici proposti nella letteratura di riferimento di Descartes
+(PLDI 2016), focalizzandosi sui difetti sottili di antisimmetria e
+transitività;</li>
+<li><strong><code>domain3</code></strong>: raccoglie e formalizza i
+benchmark della letteratura Descartes riorganizzati attorno alle tre
+grandi proprietà relazionali: <strong>Simmetria</strong> (2-Safety),
+<strong>Antisimmetria</strong> (2-Safety) e
+<strong>Transitività</strong> (3-Safety). Questo dominio ospita sia i
+casi di studio con codice Java completo e idiomatico (cartella
+<code>originali</code>), sia le versioni tradotte mediante
+<em>preprocessing e primitive lowering</em> per alimentare i motori
+deduttivi SMT (come Z3), fungendo da ponte fondamentale tra testing
+empirico e verifica formale.</li>
+</ul></li>
+<li><strong>Verifica Sperimentale</strong>: Costruire un’architettura di
+test rigorosa e modulare, imperniata sul dispatcher polimorfico
+<code>programs.java</code>, che permette di applicare il paradigma del
+<em>Differential Testing</em> confrontando oracoli corretti con
+implementazioni fallate. L’analisi sperimentale valuta l’intera suite di
+benchmark mediante un approccio approfondito di <em>Random Fuzzing</em>
+guidato e cieco, quantificandone formalmente le probabilità di successo
+e i limiti intrinseci.</li>
+<li><strong>Analisi Critica e Trade-off con la Verifica
+Formale</strong>: Valutare quantitativamente i risultati ottenuti dai
+generatori di test pseudocasuali su centinaia di migliaia di iterazioni,
+dimostrando empiricamente come l’esplosione combinatoria generi
+sistematicamente falsi negativi nel fuzzing non vincolato. L’insieme di
+questi risultati sperimentali costituisce la solida base empirica per
+motivare e guidare il futuro sviluppo di un motore di verifica formale
+basato su Cartesian Hoare Logic (come Descartes) che confermi in modo
+esaustivo tali evidenze.</li>
+</ul>
+<h1 id="background-teorico-dalle-proprietà-di-traccia-alla-k-safety">2.
+Background Teorico: Dalle Proprietà di Traccia alla <span
+class="math inline"><em>k</em></span>-Safety</h1>
+<h2 id="trace-properties">2.1 Trace Properties</h2>
+<p>Le trace properties sono storicamente utilizzate per catturare
+requisiti essenziali come: - <strong>Safety properties</strong>: ad
+esempio, l’assenza di divisioni per zero o null pointer exception. Se
+una traccia viola una safety property, la violazione si verifica in un
+punto finito nel tempo. - <strong>Liveness properties</strong>: ad
+esempio, la garanzia che una richiesta di rete riceverà prima o poi una
+risposta, o che un thread in attesa otterrà infine l’accesso a una
+risorsa (starvation freedom).</p>
+<p>Sebbene le trace properties siano alla base della maggior parte dei
+tool di model checking industriali, esse analizzano sempre una traccia
+isolata alla volta.</p>
+<h2 id="hyper-properties-e-k-safety">2.2 Hyper-properties e <span
+class="math inline"><em>k</em></span>-Safety</h2>
+<p>Molti requisiti moderni, specialmente legati alla sicurezza e alla
+crittografia, non possono essere descritti valutando una singola
+traccia. Ad esempio, il requisito di “Determinismo” impone che se il
+programma viene eseguito due volte con lo stesso input, deve produrre lo
+stesso output. Non è possibile stabilire se un programma è
+deterministico guardando una sola esecuzione; è necessario osservarne
+due in parallelo e confrontarle.</p>
+<p>Questo limite teorico ha portato Clarkson e Schneider (2008) a
+formalizzare le <strong>Hyper-properties</strong>. Per comprendere la
+notazione matematica, definiamo i termini fondamentali: - Sia <span
+class="math inline"><em>Σ</em></span> l’insieme degli stati del sistema.
+Una <strong>traccia</strong> <span
+class="math inline"><em>τ</em> = <em>s</em><sub>0</sub>, <em>s</em><sub>1</sub>, <em>s</em><sub>2</sub>, …</span>
+è una sequenza di stati (<span
+class="math inline"><em>s</em><sub><em>i</em></sub> ∈ <em>Σ</em></span>)
+che rappresenta una specifica esecuzione del programma. - Indichiamo con
+<span class="math inline"><em>Ψ</em></span> (<strong>Psi
+maiuscolo</strong>) l’<strong>universo di tutte le tracce
+possibili</strong> generabili dal sistema (<span
+class="math inline"><em>Ψ</em> = <em>Σ</em><sup><em>ω</em></sup></span>
+per esecuzioni infinite o <span
+class="math inline"><em>Ψ</em> = <em>Σ</em><sup>*</sup></span> per
+esecuzioni finite). - Una tradizionale proprietà di traccia (<em>Trace
+Property</em>) <span class="math inline"><em>P</em></span> è
+semplicemente un insieme di tracce lecite: <span
+class="math inline"><em>P</em> ⊆ <em>Ψ</em></span>. Un programma <span
+class="math inline"><em>T</em></span> (il cui comportamento è descritto
+dall’insieme delle sue tracce possibili) soddisfa <span
+class="math inline"><em>P</em></span> se ogni sua singola esecuzione
+appartiene all’insieme: <span
+class="math inline"><em>T</em> ⊆ <em>P</em></span>.</p>
+<p>Un’<strong>Hyper-property</strong> <span
+class="math inline"><em>H</em></span>, al contrario, non valuta una
+singola traccia isolata ma pone vincoli relazionali tra più esecuzioni,
+ed è definita formalmente come un <strong>insieme di insiemi di
+tracce</strong>. In simboli matematici: <span
+class="math display"><em>H</em> ⊆ 𝒫(<em>Ψ</em>)</span> dove il simbolo
+<span class="math inline">𝒫(<em>Ψ</em>)</span> denota l’<strong>insieme
+delle parti</strong> (<em>Power Set</em>) di <span
+class="math inline"><em>Ψ</em></span>, ossia l’insieme che contiene
+<strong>tutti i possibili sottoinsiemi di tracce</strong> generabili:
+<span
+class="math display">𝒫(<em>Ψ</em>) = {<em>S</em> ∣ <em>S</em> ⊆ <em>Ψ</em>}</span></p>
+<p>Dato che un programma <span class="math inline"><em>T</em></span> è
+descritto dall’insieme delle sue tracce ammissibili (<span
+class="math inline"><em>T</em> ⊆ <em>Ψ</em></span>, e quindi <span
+class="math inline"><em>T</em> ∈ 𝒫(<em>Ψ</em>)</span>), diciamo che il
+programma <span class="math inline"><em>T</em></span> soddisfa
+l’iper-proprietà <span class="math inline"><em>H</em></span> se e solo
+se l’intero insieme delle sue tracce appartiene alla famiglia <span
+class="math inline"><em>H</em></span>: <span
+class="math display"><em>T</em> ⊨ <em>H</em> ⇔ <em>T</em> ∈ <em>H</em></span>
+Questa astrazione matematica consente di esprimere vincoli relazionali
+<em>tra</em> tracce distinte (ad esempio: <em>“se due tracce partono da
+stati con lo stesso input, devono terminare in stati con lo stesso
+output”</em>).</p>
+<p>Tra le hyper-properties, le <strong><span
+class="math inline"><em>k</em></span>-safety</strong> rappresentano una
+categoria fondamentale per la verifica pratica. Una proprietà è detta
+<span class="math inline"><em>k</em></span>-safety se una sua violazione
+può essere sempre provata fornendo un sottoinsieme di esattamente <span
+class="math inline"><em>k</em></span> tracce che contraddicono la
+specifica. La formulazione logica indica che, se un sistema viola una
+<span class="math inline"><em>k</em></span>-safety, esiste un
+“controesempio” composto al massimo da <span
+class="math inline"><em>k</em></span> esecuzioni.</p>
+<p>I contratti Object-Oriented studiati in questa tesi (simmetria,
+antisimmetria, ecc.) ricadono tutti nella categoria delle proprietà di
+<span class="math inline">2</span>-safety o <span
+class="math inline">3</span>-safety. Questo significa che, per
+dimostrare l’esistenza di un bug in un metodo <code>equals()</code>, è
+sufficiente trovare due oggetti <code>a</code> e <code>b</code> tali che
+<code>a.equals(b)</code> sia vero ma <code>b.equals(a)</code> sia falso
+(due tracce in contraddizione).</p>
+<h2 id="cartesian-hoare-logic-chl">2.3 Cartesian Hoare Logic (CHL)</h2>
+<p>Per verificare le proprietà di <span
+class="math inline"><em>k</em></span>-safety in modo meccanico, è
+necessario un sistema formale di ragionamento logico. La <strong>Logica
+di Hoare</strong> classica utilizza “triple” del tipo <span
+class="math inline">{<em>P</em>}<em>C</em>{<em>Q</em>}</span> per
+asserire che, se un programma <span
+class="math inline"><em>C</em></span> inizia la sua singola esecuzione
+in uno stato in cui vale la pre-condizione <span
+class="math inline"><em>P</em></span>, allora se termina lo farà in uno
+stato in cui vale la post-condizione <span
+class="math inline"><em>Q</em></span>.</p>
+<p>Per gestire le hyper-properties, Sousa e Dillig hanno introdotto la
+<strong>Cartesian Hoare Logic (CHL)</strong>. La CHL generalizza le
+triple di Hoare per ragionare contemporaneamente sul prodotto cartesiano
+di più programmi (o più esecuzioni dello stesso programma). Una tripla
+CHL si presenta nella forma: <span
+class="math display">⟨<em>Φ</em>⟩ <em>C</em><sub>1</sub> × <em>C</em><sub>2</sub> × … × <em>C</em><sub><em>k</em></sub> ⟨<em>Ψ</em>⟩</span>
+Qui, <span class="math inline"><em>Φ</em></span> e <span
+class="math inline"><em>Ψ</em></span> sono formule relazionali (spesso
+espresse nella teoria del primo ordine o in logiche SMT) che pongono in
+correlazione le variabili dei diversi stati iniziali e finali delle
+<span class="math inline"><em>k</em></span> esecuzioni.</p>
+<p>Ad esempio, per formalizzare il determinismo di una funzione <span
+class="math inline"><em>f</em>(<em>x</em>)</span>, la tripla CHL (con
+<span class="math inline"><em>k</em> = 2</span>) è: <span
+class="math display">⟨<em>x</em><sub>1</sub> = <em>x</em><sub>2</sub>⟩ <em>f</em>(<em>x</em><sub>1</sub>) × <em>f</em>(<em>x</em><sub>2</sub>) ⟨ret<sub>1</sub> = ret<sub>2</sub>⟩</span>
+Questo significa: “Assumendo che l’input della traccia 1 sia uguale
+all’input della traccia 2 (<span class="math inline"><em>Φ</em></span>),
+se eseguiamo <span class="math inline"><em>f</em>(<em>x</em>)</span> su
+entrambe, l’output della traccia 1 sarà uguale all’output della traccia
+2 (<span class="math inline"><em>Ψ</em></span>)”. La traduzione di
+questi predicati CHL in vincoli logici risolvibili tramite solver
+<strong>SMT</strong> (Satisfiability Modulo Theories), come Z3, è alla
+base di motori formali come Descartes (Sousa &amp; Dillig, 2016), che
+rappresenta il quadro teorico di riferimento per la formalizzazione
+delle hyper-properties affrontate in questa tesi.</p>
+<h1 id="larchitettura-di-test-e-il-framework-sperimentale">3.
+L’Architettura di Test e il Framework Sperimentale</h1>
+<p>Per verificare empiricamente le proprietà di <span
+class="math inline"><em>k</em></span>-safety, il progetto è stato
+strutturato con un’architettura rigorosa che separa le implementazioni,
+la logica di test e gli oracoli relazionali.</p>
+<h2 id="organizzazione-dei-package">3.1 Organizzazione dei Package</h2>
+<p>La codebase si articola in diverse directory logiche: -
+<strong><code>domain/</code></strong>: Contiene il nucleo iniziale dei
+casi di studio sviluppati ex-novo. È organizzato in sottopacchetti
+corrispondenti alle singole proprietà (simmetria, antisimmetria,
+monotonia, determinismo, idempotenza). All’interno troviamo sempre le
+coppie di classi: la versione standard (oracolo corretto che rispetta il
+contratto) e la versione <code>*Buggy</code> (che introduce
+intenzionalmente un difetto architetturale realistico). -
+<strong><code>domain2/</code></strong>: Raccoglie i benchmark storici
+proposti nella letteratura di Descartes (PLDI 2016) per l’antisimmetria
+e la transitività (<code>Match</code>, <code>Time</code>,
+<code>NameItem</code>, <code>Container</code>, <code>Word</code>,
+<code>ArrayInt</code>, <code>Node</code>, <code>PokerHand</code>,
+<code>DefaultCookie</code>). In questo lavoro di tesi, tali classi
+vengono sottoposte a una sistematica verifica sperimentale in Random
+Fuzzing per calcolare le probabilità di rilevamento dei difetti e
+confrontarle con le classi del primo dominio. -
+<strong><code>domain3/</code></strong>: Raccoglie la suite completa dei
+casi di studio originari Descartes articolati sulle tre macro-proprietà
+relazionali cardinali: Simmetria (2-Safety), Antisimmetria (2-Safety) e
+Transitività (3-Safety). Questo pacchetto ospita sia i sorgenti
+originali in Java idiomatico (cartella <code>originali</code> con tipi
+complessi quali <code>String</code>, <code>List</code> e collezioni),
+sia le versioni tradotte mediante <em>primitive lowering</em> (tipi
+<code>int</code>, array srotolati e scomposizione di operatori logici)
+necessarie per l’alimentazione del verificatore simbolico basato su SMT
+solver Z3. - <strong><code>programs/</code></strong>: Svolge il ruolo
+cruciale di “Dispatcher”. Per poter testare decine di classi eterogenee
+con una metodologia uniforme, è stata creata la classe
+<code>programs.java</code>, che espone metodi statici generici (come
+<code>compare(Comparable c1, Comparable c2)</code>,
+<code>equals(Object o1, Object o2)</code>, <code>charge(...)</code>,
+<code>hasNext(...)</code>). - <strong><code>testing/</code></strong>:
+Contiene l’infrastruttura completa dei generatori di test probabilistici
+(<code>SymmetryTestGenerator</code>,
+<code>AntisymmetryTestGenerator</code>,
+<code>MonotonicityTestGenerator</code>,
+<code>DeterminismTestGenerator</code>,
+<code>IdempotenceTestGenerator</code>,
+<code>Domain2TestGenerator</code>), calibrati per eseguire confronti a
+100.000 iterazioni tra test mirati (ideali) e test non vincolati (in
+cieco).</p>
+<h2 id="il-dispatcher-polimorfico-programs.java">3.2 Il Dispatcher
+Polimorfico (<code>programs.java</code>)</h2>
+<p>L’utilizzo del dispatcher è fondamentale per garantire uniformità e
+neutralità nell’analisi relazionale. Sia nell’analisi dinamica sia
+nell’eventuale astrazione formale, è essenziale che le coppie di oggetti
+(oracolo corretto vs classe fallata) vengano valutate sotto il medesimo
+punto di ingresso. Invece di invocare direttamente i metodi specifici
+sulle singole istanze, i test convogliano le chiamate sui metodi statici
+di <code>programs.java</code>.</p>
+<p>Il codice del dispatcher agisce da mediatore polimorfico. Quando il
+generatore di test verifica una proprietà di <span
+class="math inline">2</span>-safety (ad esempio l’antisimmetria), invoca
+<code>programs.compare(a, b)</code> e
+<code>programs.compare(b, a)</code>. A runtime, la JVM instrada la
+chiamata alle implementazioni concrete delle classi <code>domain</code>
+o <code>domain2</code> passate come argomento. Ciò assicura che sia le
+classi corrette sia quelle buggy vengano testate esattamente sotto le
+medesime pre-condizioni e post-condizioni relazionali, garantendo il
+massimo rigore (<em>fairness</em>) nel confronto sperimentale.</p>
+<h2 id="il-ruolo-di-descartes-e-la-verifica-in-fuzzing">3.3 Il Ruolo di
+Descartes e la Verifica in Fuzzing</h2>
+<p>Il punto di riferimento accademico per la verifica statica della
+<span class="math inline"><em>k</em></span>-safety è
+<strong>Descartes</strong>, un engine di analisi relazionale sviluppato
+in Haskell (Sousa &amp; Dillig, PLDI 2016) che preleva il bytecode delle
+classi e traduce il flusso di controllo in predicati CHL e vincoli
+SMT.</p>
+<p>In questo lavoro di tesi, abbiamo preso come riferimento i benchmark
+canonici proposti da Descartes, integrandoli fedelmente nel package
+<code>domain2</code>. Tuttavia, è fondamentale chiarire l’ambito
+operativo di questa ricerca: <strong>anche per gli esempi tratti da
+Descartes (<code>domain2</code>), abbiamo effettuato una verifica
+sperimentale in Random Fuzzing, niente di più</strong>. Non abbiamo
+applicato Descartes come tool di verifica universale a tappeto, bensì
+abbiamo condotto un’indagine statistica e probabilistica dettagliata per
+misurare come il testing dinamico casuale si comporta su tali problemi.
+Questo studio permette di calcolare con precisione matematica le
+probabilità di cattura dei bug, evidenziando il fenomeno dei falsi
+negativi dovuti all’esplosione dello spazio degli stati. In questo modo,
+l’intero apparato empirico costruito in questa tesi funge da solida base
+propedeutica per poter, in futuro, sviluppare ed estendere uno strumento
+formale in grado di confermare tali risultati con rigore deduttivo.</p>
+<h1 id="caso-di-studio-la-simmetria-equals">4. Caso di Studio: La
+Simmetria (<code>equals</code>)</h1>
+<p>La prima e forse più nota proprietà relazionale studiata nell’ambito
+della programmazione a oggetti in Java è la simmetria del metodo
+<code>equals</code>. La documentazione ufficiale di Java per la classe
+<code>Object</code> impone esplicitamente che la relazione di
+equivalenza implementata da <code>equals</code> debba essere riflessiva,
+simmetrica e transitiva.</p>
+<p>Da un punto di vista formale, la simmetria è una classica
+hyper-property di <span class="math inline">2</span>-safety. Siano <span
+class="math inline"><em>x</em><sub>1</sub></span> e <span
+class="math inline"><em>y</em><sub>1</sub></span> gli argomenti della
+prima esecuzione, e <span
+class="math inline"><em>x</em><sub>2</sub></span> e <span
+class="math inline"><em>y</em><sub>2</sub></span> gli argomenti della
+seconda esecuzione. La specifica della simmetria può essere modellata
+con la seguente tripla in Cartesian Hoare Logic: <span
+class="math display">⟨<em>x</em><sub>1</sub> = <em>y</em><sub>2</sub> ∧ <em>y</em><sub>1</sub> = <em>x</em><sub>2</sub>⟩ equals(<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>) × equals(<em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>) ⟨ret<sub>1</sub> = ret<sub>2</sub>⟩</span>
+In altre parole: se invochiamo <code>x.equals(y)</code> in una traccia e
+<code>y.equals(x)</code> nell’altra, i due risultati booleani devono
+necessariamente coincidere. Una discrepanza (ad esempio, il primo
+ritorna <code>true</code> e il secondo <code>false</code>) rappresenta
+una violazione del contratto, esponendo il sistema a bug in
+produzione.</p>
+<p>Le violazioni della simmetria hanno un impatto grave sull’intero
+ecosistema delle collezioni Java (Java Collections Framework). Strutture
+dati ampiamente utilizzate come <code>HashSet</code>,
+<code>HashMap</code> e <code>ArrayList</code> si affidano internamente
+al metodo <code>equals</code> per l’inserimento, la ricerca e la
+rimozione degli elementi. Se la simmetria viene meno,
+<code>list.contains(a)</code> potrebbe restituire <code>false</code>
+anche se l’elemento è presente, causando l’inserimento di duplicati
+indesiderati, leak di memoria o la perdita irreversibile dei dati
+all’interno delle mappe hash.</p>
+<p>Per analizzare sistematicamente questi difetti, abbiamo sviluppato e
+testato diverse coppie di classi all’interno dei pacchetti
+<code>domain.simmetria</code> e <code>domain2.simmetria</code>. Di
+seguito esaminiamo dettagliatamente ogni classe, il suo caso d’uso e il
+motivo tecnico della violazione.</p>
+<h2 id="document-e-signeddocument-domain.simmetria">4.1 Document e
+SignedDocument (<code>domain.simmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso">Contesto e Caso d’Uso</h3>
+<p>In un sistema di gestione documentale o di posta elettronica
+certificata, è frequente la necessità di estendere un normale documento
+di testo (<code>Document</code>) con funzionalità aggiuntive, come una
+firma crittografica (<code>SignedDocument</code>). Le due classi
+condividono una radice comune, ma la seconda aggiunge un vincolo di
+autenticità. Il caso d’uso tipico richiede di confrontare documenti per
+capire se fanno riferimento agli stessi contenuti di base prima di
+archiviarli o di validarli.</p>
+<h3 id="analisi-della-violazione">Analisi della Violazione</h3>
+<p>L’implementazione corretta in <code>Document</code> verifica in modo
+rigido l’identità del tipo a runtime
+(<code>this.getClass() == o.getClass()</code>), garantendo che un
+documento normale non possa mai essere considerato uguale a un documento
+firmato, preservando la simmetria. Al contrario, in
+<code>SignedDocumentbuggy</code>, l’overriding del metodo
+<code>equals</code> introduce una vulnerabilità legata all’uso
+dell’operatore <code>instanceof</code>. Se abbiamo un oggetto
+<code>Document d</code> e un oggetto
+<code>SignedDocumentbuggy sd</code>, l’istruzione
+<code>d.equals(sd)</code> (assumendo che <code>d</code> usi un
+<code>instanceof</code> debole o accetti sottoclassi) potrebbe
+restituire <code>true</code> perché <code>sd</code> è comunque un
+documento. Tuttavia, l’istruzione inversa <code>sd.equals(d)</code>
+restituisce <code>false</code>, perché <code>d</code> non possiede una
+firma e non è un’istanza valida di <code>SignedDocument</code>. Questa
+asimmetria distrugge il contratto logico, impedendo di raggruppare i
+documenti in set e creando discrepanze nei log di sicurezza.</p>
+<h2 id="point-e-colorpoint-domain.simmetria">4.2 Point e ColorPoint
+(<code>domain.simmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-1">Contesto e Caso d’Uso</h3>
+<p>Questo è uno degli esempi più classici nella letteratura
+dell’Object-Oriented Design (reso celebre da Joshua Bloch nel suo testo
+<em>Effective Java</em>). Un <code>Point</code> rappresenta le
+coordinate cartesiane 2D <span
+class="math inline">(<em>x</em>, <em>y</em>)</span>. La sua sottoclasse
+<code>ColorPoint</code> estende le coordinate aggiungendo una dimensione
+cromatica (es. rosso, blu). Un software di rendering grafico deve
+frequentemente confrontare punti per stabilire sovrapposizioni a schermo
+o per calcolare poligoni.</p>
+<h3 id="analisi-della-violazione-1">Analisi della Violazione</h3>
+<p>Nel tentativo di permettere l’interoperabilità tra punti semplici e
+punti colorati, la classe <code>ColorPointBuggy</code> implementa una
+logica di uguaglianza condizionale: se il punto da confrontare è un
+<code>ColorPoint</code>, confronta anche i colori; se invece è un
+<code>Point</code> normale, ignora il colore e confronta solo <span
+class="math inline">(<em>x</em>, <em>y</em>)</span>. Il problema emerge
+quando incrociamo i due tipi. Sia <code>p</code> un punto standard e
+<code>cp</code> un punto colorato alle stesse coordinate. L’istruzione
+<code>p.equals(cp)</code> restituirà <code>true</code>, ignorando
+completamente l’attributo colore presente in <code>cp</code>. Invece, la
+chiamata <code>cp.equals(p)</code> valuterà la branch in cui, notando
+che <code>p</code> non è colorato, delega il confronto a
+<code>super.equals()</code>, producendo <code>true</code>, ma appena
+entra in gioco un terzo punto (causando anche violazioni di
+transitività) o appena il programmatore inverte inavvertitamente i
+controlli di cast come in altre varianti buggy, la simmetria cade
+irrimediabilmente. Nelle varianti più fallaci, <code>cp.equals(p)</code>
+restituisce <code>false</code> a causa del fallimento del check sul tipo
+esatto.</p>
+<h2 id="caseinsensitivestring-domain.simmetria">4.3
+CaseInsensitiveString (<code>domain.simmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-2">Contesto e Caso d’Uso</h3>
+<p>Nelle applicazioni web o nei parser XML, le stringhe di input degli
+utenti sono spesso soggette a normalizzazione. Una
+<code>CaseInsensitiveString</code> è un wrapper attorno a una normale
+classe <code>String</code> di Java, progettato per confrontare le
+stringhe ignorando le differenze tra maiuscole e minuscole (es. “Admin”
+= “admin”).</p>
+<h3 id="analisi-della-violazione-2">Analisi della Violazione</h3>
+<p>L’errore architetturale di <code>CaseInsensitiveStringBuggy</code>
+risiede nel voler interoperare direttamente con le classi standard di
+Java. Il suo metodo <code>equals</code> è scritto in modo da accettare
+come parametro sia un’altra <code>CaseInsensitiveString</code>, sia una
+normale <code>java.lang.String</code>. Quando eseguiamo
+<code>cis.equals(s)</code>, dove <code>cis</code> è il wrapper (es.
+“TEST”) e <code>s</code> è la stringa normale (es. “test”), il wrapper
+forza il case e restituisce <code>true</code>. Ma se invertiamo l’ordine
+in <code>s.equals(cis)</code>, viene invocato il metodo
+<code>equals</code> della classe nativa <code>String</code> di Java.
+Poiché <code>String.equals</code> non ha alcuna conoscenza del wrapper
+<code>CaseInsensitiveString</code> e riconosce tipi diversi, restituisce
+immediatamente <code>false</code>. Questa classe buggy è il perfetto
+esempio del principio secondo cui non si può scrivere un metodo
+<code>equals</code> simmetrico che tenta di interoperare con classi che
+sfuggono al proprio controllo.</p>
+<h2 id="datetimestamp-domain.simmetria">4.4 DateTimestamp
+(<code>domain.simmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-3">Contesto e Caso d’Uso</h3>
+<p>Nei database relazionali e nei log di sistema, la precisione
+temporale è critica. La classe nativa <code>java.util.Date</code>
+traccia i millisecondi. Una classe estesa <code>DateTimestamp</code>
+(simile a <code>java.sql.Timestamp</code>) estende la data aggiungendo
+la precisione al nanosecondo per gestire collisioni in eventi ad
+altissima frequenza.</p>
+<h3 id="analisi-della-violazione-3">Analisi della Violazione</h3>
+<p>In modo analogo all’esempio delle stringhe,
+<code>DateTimestampBuggy</code> tenta di mantenere la compatibilità
+all’indietro con la vecchia e meno precisa <code>java.util.Date</code>.
+Un oggetto <code>DateTimestamp</code> confrontato con una
+<code>Date</code> andrà a troncare internamente i nanosecondi per
+pareggiare il calcolo, potendo restituire <code>true</code>. Tuttavia,
+una <code>Date</code> confrontata con un <code>DateTimestamp</code>
+utilizzerà l’implementazione base di Java, che notando la differenza di
+classe o trovando riferimenti interni non conformi, restituirà
+<code>false</code>. Tale asimmetria causa enormi problemi nei layer di
+ORM (Object-Relational Mapping), portando il database a considerare due
+record temporali identici o distinti semplicemente in base all’ordine in
+cui sono stati caricati in memoria.</p>
+<h1 id="caso-di-studio-lantisimmetria-compareto">5. Caso di Studio:
+L’Antisimmetria (<code>compareTo</code>)</h1>
+<p>Mentre <code>equals</code> definisce relazioni di equivalenza logica,
+l’interfaccia <code>Comparable</code> e il suo metodo
+<code>compareTo</code> sono i pilastri che definiscono relazioni di
+ordinamento totale (o parziale) in Java. La documentazione ufficiale
+impone che la relazione creata da <code>compareTo</code> sia
+rigorosamente antisimmetrica. Formalmente, per ogni <span
+class="math inline"><em>x</em></span> e <span
+class="math inline"><em>y</em></span>, il segno di <span
+class="math inline"><em>x</em>.<em>c</em><em>o</em><em>m</em><em>p</em><em>a</em><em>r</em><em>e</em><em>T</em><em>o</em>(<em>y</em>)</span>
+deve essere l’opposto del segno di <span
+class="math inline"><em>y</em>.<em>c</em><em>o</em><em>m</em><em>p</em><em>a</em><em>r</em><em>e</em><em>T</em><em>o</em>(<em>x</em>)</span>.</p>
+<p>Sfruttando la Cartesian Hoare Logic, possiamo modellare questo
+contratto come una <span class="math inline">2</span>-safety
+hyper-property. Per due esecuzioni parallele, la formulazione è: <span
+class="math display">⟨<em>x</em><sub>1</sub> = <em>y</em><sub>2</sub> ∧ <em>y</em><sub>1</sub> = <em>x</em><sub>2</sub>⟩ compare(<em>x</em><sub>1</sub>, <em>y</em><sub>1</sub>) × compare(<em>x</em><sub>2</sub>, <em>y</em><sub>2</sub>) ⟨sgn(ret<sub>1</sub>) = −sgn(ret<sub>2</sub>)⟩</span>
+Le violazioni dell’antisimmetria provocano difetti critici nei sistemi
+di scheduling e nelle strutture dati ordinate come <code>TreeMap</code>
+e <code>TreeSet</code>. Un algoritmo di sorting come Timsort (il default
+di Java) può addirittura lanciare una
+<code>IllegalArgumentException: Comparison method violates its general contract!</code>
+a runtime se rileva un’incoerenza, facendo crashare l’intera
+applicazione.</p>
+<p>Questo capitolo illustra una vasta gamma di casi di studio
+provenienti sia dal <code>domain</code> principale che dal set espanso
+di <code>domain2</code>, evidenziando le molteplici trappole logiche in
+cui può cadere un programmatore.</p>
+<h2 id="la-gestione-delle-priorità-task-domain.antisimmetria">5.1 La
+Gestione delle Priorità: <code>Task</code>
+(<code>domain.antisimmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-4">Contesto e Caso d’Uso</h3>
+<p>In un motore di esecuzione asincrono (come un thread pool o un
+sistema di elaborazione code), i <code>Task</code> rappresentano lavori
+in attesa di CPU. Ogni task ha un ID numerico per gestire l’ordine
+cronologico, ma anche un flag <code>emergency</code> che consente a task
+critici (come il reset di un server) di saltare la coda. Il metodo
+<code>compareTo</code> viene usato dal motore per estrarre l’elemento a
+priorità più alta.</p>
+<h3 id="analisi-della-violazione-4">Analisi della Violazione</h3>
+<p>Nella classe <code>Taskbuggy</code>, lo sviluppatore tenta di
+abbreviare la logica di confronto. C’è un blocco iniziale che gestisce
+l’emergenza, ma è asimmetrico: se il primo task (<code>this</code>) è
+un’emergenza e il secondo non lo è, ritorna <code>-1</code>. Ma se il
+secondo è un’emergenza e il primo non lo è, anziché ritornare
+<code>+1</code>, il codice prosegue silenziosamente a valutare gli ID
+numerici. Il risultato è devastante per la safety. Se <span
+class="math inline"><em>t</em><sub>1</sub></span> è un task standard con
+id=10, e <span class="math inline"><em>t</em><sub>2</sub></span> è
+un’emergenza con id=20, <span
+class="math inline"><em>t</em><sub>1</sub>.compareTo(<em>t</em><sub>2</sub>)</span>
+valuterà <code>10 - 20 = -10</code> (ovvero <span
+class="math inline"><em>t</em><sub>1</sub> &lt; <em>t</em><sub>2</sub></span>).
+Invertendo gli operandi, <span
+class="math inline"><em>t</em><sub>2</sub>.compareTo(<em>t</em><sub>1</sub>)</span>
+vedrà che <span class="math inline"><em>t</em><sub>2</sub></span> è
+un’emergenza, restituendo <code>-1</code> (ovvero <span
+class="math inline"><em>t</em><sub>2</sub> &lt; <em>t</em><sub>1</sub></span>).
+Entrambi i task affermano di essere “più piccoli” (più prioritari)
+dell’altro. Il sistema di scheduling andrà in confusione totale,
+elaborando l’ordine in base a fattori non deterministici.</p>
+<h2 id="sistemi-di-ranking-match-domain2domain3.antisimmetria">5.2
+Sistemi di Ranking: <code>Match</code>
+(<code>domain2/domain3.antisimmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-5">Contesto e Caso d’Uso</h3>
+<p>Nei motori di ricerca e nei database documentali (come Lucene o
+ElasticSearch), i record restituiti a fronte di una query vengono
+modellati tramite oggetti <code>Match</code>. Ogni match incapsula un
+punteggio di rilevanza (<code>score</code>) e le coordinate di inizio
+della corrispondenza nelle sequenze (<code>seq1start</code>,
+<code>seq2start</code>). L’ordinamento deve posizionare al vertice i
+match con punteggio più alto e, a parità di score, risolvere i
+tie-breaker tramite le posizioni delle sequenze.</p>
+<h3 id="analisi-della-violazione-5">Analisi della Violazione</h3>
+<p>La versione <code>MatchBuggy</code> (benchmark originario di
+Descartes) presenta una tipica sovrapposizione condizionale
+asimmetrica:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">score</span> <span class="op">&gt;</span> o2<span class="op">.</span><span class="fu">score</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">((</span>o1<span class="op">.</span><span class="fu">score</span> <span class="op">==</span> o2<span class="op">.</span><span class="fu">score</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">((</span>o1<span class="op">.</span><span class="fu">seq1start</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">seq1start</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">seq2start</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">seq2start</span><span class="op">)))</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">((</span>o1<span class="op">.</span><span class="fu">score</span> <span class="op">==</span> o2<span class="op">.</span><span class="fu">score</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">!((</span>o1<span class="op">.</span><span class="fu">seq1start</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">seq1start</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">seq2start</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">seq2start</span><span class="op">)))</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: asimmetria tra -1 e 0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span></code></pre></div>
+<p>Quando due oggetti hanno lo stesso punteggio e <span
+class="math inline"><em>o</em><sub>1</sub></span> anticipa <span
+class="math inline"><em>o</em><sub>2</sub></span> su entrambe le
+sequenze, <code>compare(o1, o2)</code> restituisce <code>-1</code>. Ma
+invertendo l’invocazione, la condizione viene negata e il metodo entra
+nel ramo successivo restituendo <code>0</code> anziché <code>+1</code>.
+L’antisimmetria risulta violata: <span
+class="math inline">sgn(−1) ≠ −sgn(0)</span>. Questo comportamento rende
+l’ordinamento instabile e causa permutazioni incontrollate dei risultati
+ad ogni refresh.</p>
+<h2 id="lequivoco-dello-zero-time-domain2domain3.antisimmetria">5.3
+L’Equivoco dello Zero: <code>Time</code>
+(<code>domain2/domain3.antisimmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-6">Contesto e Caso d’Uso</h3>
+<p>Nei sistemi distribuiti e nei registri di transazioni finanziarie,
+gli eventi vengono tracciati con precisione temporale. La classe
+<code>Time</code> modella l’orario di un evento mediante l’attributo
+prioritario <code>ora</code> e un parametro di carico
+<code>volumeTotale</code>. Quando due transazioni avvengono nella stessa
+ora, il tie-breaker viene affidato al volume totale.</p>
+<h3 id="analisi-della-violazione-6">Analisi della Violazione</h3>
+<p>In <code>TimeBuggy</code>, il programmatore tenta di risolvere il
+tie-breaker tramite una diramazione binaria:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>time1<span class="op">,</span> time2<span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span><span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>voltot1<span class="op">,</span> voltot2<span class="op">)</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: omette il caso voltot1 == voltot2!</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>L’errore macroscopico risiede nell’omissione della condizione di
+uguaglianza per il volume totale (<code>voltot1 == voltot2</code>).
+Quando due istanze di <code>Time</code> possiedono la stessa ora e lo
+stesso identico volume (incluso il caso fondamentale del confronto di un
+oggetto con sé stesso, <span
+class="math inline"><em>x</em> = <em>y</em></span>), il controllo
+<code>&gt; 0</code> fallisce e il flusso cade inesorabilmente nel ramo
+<code>else</code>, restituendo <code>-1</code>. Di conseguenza,
+<code>compare(o1, o2) == -1</code> e <code>compare(o2, o1) == -1</code>:
+entrambi gli oggetti affermano di essere strettamente minori dell’altro.
+In un albero di ordinamento come <code>TreeSet</code>, questo bug
+impedisce il rilevamento dei duplicati e rompe l’invariante di
+consistenza.</p>
+<h2
+id="classificazione-prioritaria-nameitem-domain2domain3.antisimmetria">5.4
+Classificazione Prioritaria: <code>NameItem</code>
+(<code>domain2/domain3.antisimmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-7">Contesto e Caso d’Uso</h3>
+<p>Nei sistemi di controllo degli accessi e code di autenticazione, gli
+account sono identificati da un nome (<code>name</code>). Alcuni ruoli
+speciali (definiti in una lista fissa di privilegi: <code>"VIP"</code>,
+<code>"ADMIN"</code>, <code>"ROOT"</code>) devono precedere tutti gli
+altri utenti, mentre tra utenti standard si adotta l’ordine alfabetico
+ordinario.</p>
+<h3 id="analisi-della-violazione-7">Analisi della Violazione</h3>
+<p>Nella classe <code>NameItemBuggy</code>, la logica itera sulla lista
+di priorità:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="bu">String</span> current <span class="op">:</span> PRIORITY_LIST<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>current<span class="op">.</span><span class="fu">equals</span><span class="op">(</span>x<span class="op">))</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>current<span class="op">.</span><span class="fu">equals</span><span class="op">(</span>y<span class="op">))</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> x<span class="op">.</span><span class="fu">compareTo</span><span class="op">(</span>y<span class="op">);</span></span></code></pre></div>
+<p>Il difetto architetturale consiste nell’aver omesso la guardia di
+uguaglianza iniziale (<code>if (x.equals(y)) return 0;</code>). Quando
+si confrontano due oggetti che condividono il medesimo ruolo prioritario
+(ad esempio entrambi <code>"VIP"</code>), il ciclo incontra subito
+<code>current.equals(x)</code> e restituisce <code>1</code>
+incondizionatamente. Pertanto, <code>compare(o1, o2) == 1</code> e
+<code>compare(o2, o1) == 1</code>: entrambi gli oggetti dichiarano di
+essere superiori all’altro, e l’invocazione riflessiva
+<code>compare(o, o)</code> produce <code>1</code> anziché
+<code>0</code>, distruggendo l’antisimmetria e l’irriflessività
+dell’ordinamento stretto.</p>
+<h2
+id="analisi-lessicografica-iterativa-word-domain2domain3.antisimmetria">5.5
+Analisi Lessicografica Iterativa: <code>Word</code>
+(<code>domain2/domain3.antisimmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-8">Contesto e Caso d’Uso</h3>
+<p>Nei dizionari elettronici, motori di indicizzazione e alberi
+sintattici (Trie), la classe <code>Word</code> incapsula un testo
+(<code>text</code>) e un contatore di frequenza (<code>count</code>). Le
+parole vengono ordinate primariamente per frequenza d’uso e, a parità di
+contatore, in base all’ordine lessicografico dei singoli caratteri.</p>
+<h3 id="analisi-della-violazione-8">Analisi della Violazione</h3>
+<p>In <code>WordBuggy</code>, quando il contatore <code>count</code>
+coincide, il metodo esegue una scansione carattere per carattere
+all’interno di un ciclo <code>while</code>:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>len1 <span class="op">&gt;</span> len2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// scansione o1 vs o2... return -1;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> i2 <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>i2 <span class="op">&lt;</span> len2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>i2 <span class="op">&lt;</span> len1 <span class="op">&amp;&amp;</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>o1<span class="op">.</span><span class="fu">text</span><span class="op">.</span><span class="fu">charAt</span><span class="op">(</span>i2<span class="op">),</span> o2<span class="op">.</span><span class="fu">text</span><span class="op">.</span><span class="fu">charAt</span><span class="op">(</span>i2<span class="op">))</span> <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        i2<span class="op">++;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: eseguito anche se len1 == len2 e tutti i caratteri sono identici!</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Se due parole presentano la stessa lunghezza e gli stessi identici
+caratteri, il ciclo <code>while</code> esamina tutte le posizioni senza
+mai trovare differenze. All’uscita dal ciclo, non essendo presente alcun
+controllo di parità, il codice esegue l’istruzione terminale
+<code>return 1;</code>. Il metodo asserisce quindi che una parola è
+strettamente maggiore di sé stessa (<code>compare(w, w) == 1</code>).
+Questo caso di studio è particolarmente significativo perché mette sotto
+sforzo la capacità di srotolamento dei cicli (<em>loop unrolling</em>)
+nei verificatori formali.</p>
+<h2
+id="ordinamento-gerarchico-multi-parametrico-container-domain2domain3.antisimmetria">5.6
+Ordinamento Gerarchico Multi-Parametrico: <code>Container</code>
+(<code>domain2/domain3.antisimmetria</code>)</h2>
+<h3 id="contesto-e-caso-duso-9">Contesto e Caso d’Uso</h3>
+<p>Nella logistica portuale e nel monitoraggio delle spedizioni su
+container, gli articoli devono essere ordinati secondo una gerarchia
+rigida: orario di partenza (<code>departureTime</code>), durata massima
+ammissibile (<code>departureMaxDuration</code>), codice del vettore
+(<code>departureTransportCompany</code>) e tipologia di trasporto
+(<code>departureTransportType</code>).</p>
+<h3 id="analisi-della-violazione-9">Analisi della Violazione</h3>
+<p>La versione <code>ContainerBuggy</code> tenta di semplificare la
+complessa catena di confronti:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">departureTime</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">departureTime</span><span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">((</span>o1<span class="op">.</span><span class="fu">departureTime</span> <span class="op">==</span> o2<span class="op">.</span><span class="fu">departureTime</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>         <span class="op">(</span>o1<span class="op">.</span><span class="fu">departureMaxDuration</span> <span class="op">==</span> o2<span class="op">.</span><span class="fu">departureMaxDuration</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>         <span class="op">(</span>o1<span class="op">.</span><span class="fu">departureTransportCompany</span> <span class="op">==</span> o2<span class="op">.</span><span class="fu">departureTransportCompany</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>         <span class="op">(</span>o1<span class="op">.</span><span class="fu">departureTransportType</span> <span class="op">==</span> o2<span class="op">.</span><span class="fu">departureTransportType</span><span class="op">))</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: asimmetria se l&#39;orario coincide ma altri campi differiscono</span></span></code></pre></div>
+<p>Se due container hanno la stessa ora di partenza ma differiscono
+nella durata o nel tipo di trasporto, non soddisfano né il primo ramo
+(<code>&lt;</code>), né la condizione di uguaglianza su tutti e quattro
+i campi. Di conseguenza, sia <code>compare(c1, c2)</code> che
+<code>compare(c2, c1)</code> ricadono nel ramo finale <code>else</code>,
+restituendo entrambi <code>+1</code>. Entrambi i carichi pretendono di
+avere precedenza sull’altro. Poiché il bug si manifesta solo quando
+l’orario primario è esattamente coincidente ma i parametri secondari
+divergono, la probabilità che un generatore casuale cieco individui
+questo difetto è trascurabile, evidenziando il limite intrinseco del
+testing non guidato.</p>
+<h1 id="caso-di-studio-monotonia-e-transitività">6. Caso di Studio:
+Monotonia e Transitività</h1>
+<p>Oltre a simmetria e antisimmetria, esistono altre relazioni d’ordine
+fondamentali. La <strong>monotonia</strong> garantisce che l’ordinamento
+degli output di una funzione preservi l’ordinamento degli input. La
+<strong>transitività</strong>, estensione della 2-safety a 3-safety,
+garantisce che le relazioni concatenate siano coerenti (<span
+class="math inline"><em>a</em> ≤ <em>b</em> ∧ <em>b</em> ≤ <em>c</em> ⟹ <em>a</em> ≤ <em>c</em></span>).</p>
+<p>La monotonia si formalizza in CHL come segue: <span
+class="math display">⟨<em>x</em><sub>1</sub> ≤ <em>x</em><sub>2</sub>⟩ <em>f</em>(<em>x</em><sub>1</sub>) × <em>f</em>(<em>x</em><sub>2</sub>) ⟨<em>f</em>(<em>x</em><sub>1</sub>) ≤ <em>f</em>(<em>x</em><sub>2</sub>)⟩</span></p>
+<p>I fallimenti della monotonia introducono comportamenti a “dente di
+sega” (cliff-effects), in cui piccoli incrementi nell’input causano
+improvvisi crolli nell’output. Questo è disastroso per algoritmi di
+ricerca binaria, calcoli finanziari e motori di inferenza.</p>
+<h2
+id="la-gerarchia-geometrica-e-metrica-figure-e-comparazionestringa-domain.monotonia">6.1
+La Gerarchia Geometrica e Metrica: <code>Figure</code> e
+<code>ComparazioneStringa</code> (<code>domain.monotonia</code>)</h2>
+<h3 id="contesto-e-caso-duso-10">Contesto e Caso d’Uso</h3>
+<p>Nei motori grafici (o nei GIS, Sistemi Informativi Territoriali), gli
+oggetti geometrici possiedono dimensioni scalabili: l’aspettativa
+matematica e fisica è che se aumento la dimensione lineare di una
+figura, l’area della figura aumenterà in modo monotono. Parallelamente,
+nei motori di ricerca testuale e bioinformatica, il calcolo della
+distanza tra sequenze (es. distanza metrica tra stringhe) deve
+preservare la monotonia al crescere progressivo della lunghezza del
+testo.</p>
+<h3 id="analisi-della-violazione-10">Analisi della Violazione</h3>
+<p>Nelle classi <code>FigureBuggy</code>, l’implementazione del calcolo
+dell’area è alterata da logiche di business arbitrarie: superata una
+certa soglia <code>MAX_ALLOWED</code>, viene applicato un dimezzamento
+arbitrario che infrange la monotonia dell’area. Nella classe
+<code>ComparazioneStringa</code>, analizzata progressivamente
+aggiungendo caratteri con passo <span class="math inline">+1</span>, la
+versione fallata perde l’informazione metrica fondamentale rispetto
+all’oracolo safe, producendo distorsioni dove una stringa con prefisso
+comune più lungo viene valutata come meno affine di una più corta.</p>
+<h2 id="leffetto-fiscale-taxbracket-domain.monotonia">6.2 L’Effetto
+Fiscale: <code>TaxBracket</code> (<code>domain.monotonia</code>)</h2>
+<h3 id="contesto-e-caso-duso-11">Contesto e Caso d’Uso</h3>
+<p>Nei sistemi di calcolo stipendi, le tasse sono applicate a scaglioni
+(tax brackets). La proprietà fondamentale per un sistema fiscale equo (e
+per il software che lo gestisce) è che guadagnare di più al lordo non
+deve mai portare a guadagnare di meno al netto. È la definizione
+matematica della monotonia.</p>
+<h3 id="analisi-della-violazione-11">Analisi della Violazione</h3>
+<p>Nella classe <code>TaxBracketBuggy</code>, anziché calcolare le tasse
+per scaglioni progressivi (tassando solo la quota eccedente), lo
+sviluppatore applica un’aliquota fissa sull’intero importo appena si
+supera una soglia. Se la soglia è <span class="math inline">1000</span>
+con tassa del 10% sotto e 20% sopra: - Reddito <span
+class="math inline"><em>x</em><sub>1</sub> = 990 ⟹ Netto = 891</span> -
+Reddito <span
+class="math inline"><em>x</em><sub>2</sub> = 1010 ⟹ Netto = 808</span>
+L’utente con reddito maggiore porta a casa un netto inferiore.
+L’algoritmo infrange platealmente la <span
+class="math inline">2</span>-safety, introducendo una grave regressione
+economica (<em>cliff effect</em>).</p>
+<h2 id="strutture-dati-e-transitività-3-safety">6.3 Strutture Dati e
+Transitività (3-Safety)</h2>
+<p>La transitività si applica sia alle relazioni di equivalenza che agli
+ordinamenti parziali e totali. Coinvolgendo tre diverse tracce di
+programma eseguite in parallelo, la formulazione in Cartesian Hoare
+Logic per l’ordinamento è: <span
+class="math display">⟨compare(<em>x</em>, <em>y</em>) ≤ 0 ∧ compare(<em>y</em>, <em>z</em>) ≤ 0⟩ <em>Π</em><sub><em>i</em> = 1</sub><sup>3</sup>compare ⟨compare(<em>x</em>, <em>z</em>) ≤ 0⟩</span>
+Un difetto di transitività induce la creazione di cicli infiniti o
+eccezioni non recuperabili nei metodi di ordinamento (es.
+<code>TimSort</code> lancia
+<code>IllegalArgumentException: Comparison method violates its general contract!</code>).
+Di seguito si analizzano i quattro benchmark canonici della letteratura
+(ripresi in <code>domain2</code> e <code>domain3</code>).</p>
+<h2 id="vettori-e-prefissi-arrayint-domain2domain3.transitivita">6.4
+Vettori e Prefissi: <code>ArrayInt</code>
+(<code>domain2/domain3.transitivita</code>)</h2>
+<h3 id="contesto-e-caso-duso-12">Contesto e Caso d’Uso</h3>
+<p>L’astrazione <code>ArrayInt</code> implementa un vettore numerico
+immutabile confrontabile lessicograficamente. Viene adoperata in
+librerie matematiche, indici multidimensionali e motori di ordinamento
+per chiavi composte.</p>
+<h3 id="analisi-della-violazione-12">Analisi della Violazione</h3>
+<p>La versione <code>ArrayIntBuggy</code> esamina gli elementi appaiati
+solo fino alla lunghezza dell’array più corto (<code>minLen</code>):</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> index <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> minLen <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span><span class="op">(</span>o1<span class="op">.</span><span class="fu">length</span><span class="op">(),</span> o2<span class="op">.</span><span class="fu">length</span><span class="op">());</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>index <span class="op">&lt;</span> minLen<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">get</span><span class="op">(</span>index<span class="op">)</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">get</span><span class="op">(</span>index<span class="op">))</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">get</span><span class="op">(</span>index<span class="op">)</span> <span class="op">&gt;</span> o2<span class="op">.</span><span class="fu">get</span><span class="op">(</span>index<span class="op">))</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    index<span class="op">++;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: omette il controllo sulla lunghezza totale!</span></span></code></pre></div>
+<p>Se un array costituisce un prefisso esatto di un altro, il metodo
+restituisce <code>0</code> senza verificare se uno dei due vettori
+possiede elementi residui. Consideriamo tre vettori: <span
+class="math display"><em>x</em> = [1, 2, 4],  <em>y</em> = [1, 2],  <em>z</em> = [1, 2, 3]</span>
+Poiché <span class="math inline"><em>y</em></span> è prefisso sia di
+<span class="math inline"><em>x</em></span> che di <span
+class="math inline"><em>z</em></span>, abbiamo <span
+class="math inline">compare(<em>x</em>, <em>y</em>) =  = 0</span> e
+<span class="math inline">compare(<em>y</em>, <em>z</em>) =  = 0</span>.
+Tuttavia, confrontando direttamente <span
+class="math inline"><em>x</em></span> e <span
+class="math inline"><em>z</em></span>, il terzo elemento differisce
+(<span class="math inline">4 &gt; 3</span>), determinando <span
+class="math inline">compare(<em>x</em>, <em>z</em>) =  = 1</span>. La
+transitività dell’equivalenza (<span
+class="math inline"><em>x</em> ≡ <em>y</em> ∧ <em>y</em> ≡ <em>z</em> ⟹ <em>x</em> ≡ <em>z</em></span>)
+risulta infranta, impedendo di stabilire classi di equivalenza ben
+definite.</p>
+<h2
+id="nodi-di-grafo-e-chiavi-prioritarie-node-domain2domain3.transitivita">6.5
+Nodi di Grafo e Chiavi Prioritarie: <code>Node</code>
+(<code>domain2/domain3.transitivita</code>)</h2>
+<h3 id="contesto-e-caso-duso-13">Contesto e Caso d’Uso</h3>
+<p>Nelle strutture a grafo, alberi di instradamento e code a priorità,
+ogni elemento è rappresentato da un <code>Node</code>. Un nodo incapsula
+un identificatore univoco (<code>id</code>), un flag booleano di
+validità della chiave (<code>hasKey</code>) e un livello di ordinamento
+(<code>order</code>).</p>
+<h3 id="analisi-della-violazione-13">Analisi della Violazione</h3>
+<p>In <code>NodeBuggy</code>, la logica del comparatore gestisce le
+assenze di chiave in modo permissivo:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">hasKey</span> <span class="op">&amp;&amp;</span> o2<span class="op">.</span><span class="fu">hasKey</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>o1<span class="op">.</span><span class="fu">order</span><span class="op">,</span> o2<span class="op">.</span><span class="fu">order</span><span class="op">);</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: agisce da wildcard universale</span></span></code></pre></div>
+<p>Se almeno uno dei due nodi ha <code>hasKey == false</code>, il metodo
+restituisce <code>0</code> incondizionatamente. Questo nodo senza chiave
+funge da “jolly” o wildcard universale che risulta equivalente a
+qualsiasi altro nodo del grafo. Dati tre nodi: - <span
+class="math inline"><em>n</em><sub>1</sub></span>:
+<code>hasKey = true, order = 10</code> - <span
+class="math inline"><em>n</em><sub>2</sub></span>:
+<code>hasKey = false, order = 999</code> - <span
+class="math inline"><em>n</em><sub>3</sub></span>:
+<code>hasKey = true, order = 20</code> Risulta <span
+class="math inline">compare(<em>n</em><sub>1</sub>, <em>n</em><sub>2</sub>) =  = 0</span>
+e <span
+class="math inline">compare(<em>n</em><sub>2</sub>, <em>n</em><sub>3</sub>) =  = 0</span>.
+Tuttavia, <span class="math inline"><em>n</em><sub>1</sub></span> e
+<span class="math inline"><em>n</em><sub>3</sub></span> hanno entrambi
+la chiave valida e ordini nettamente distinti (<span
+class="math inline">10 &lt; 20</span>), per cui <span
+class="math inline">compare(<em>n</em><sub>1</sub>, <em>n</em><sub>3</sub>) =  = −1</span>.
+La transitività collassa.</p>
+<h3 id="la-soluzione-architetturale-corretta">La Soluzione
+Architetturale Corretta</h3>
+<p>Per sanare il difetto, l’implementazione corretta <code>Node</code>
+adotta un’invariante rigorosa: quando entrambi i nodi possiedono la
+chiave, si confronta l’attributo <code>order</code>; in ogni altro caso,
+per evitare collisioni ambigue o l’inganno introdotto da metriche
+statistiche volatili (come <code>frequency</code>), si ricorre a un
+<strong>tie-breaker deterministico basato su
+<code>id</code></strong>:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">hasKey</span> <span class="op">&amp;&amp;</span> o2<span class="op">.</span><span class="fu">hasKey</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">order</span> <span class="op">&lt;</span> o2<span class="op">.</span><span class="fu">order</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>o1<span class="op">.</span><span class="fu">order</span> <span class="op">&gt;</span> o2<span class="op">.</span><span class="fu">order</span><span class="op">)</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">compare</span><span class="op">(</span>o1<span class="op">.</span><span class="fu">id</span><span class="op">,</span> o2<span class="op">.</span><span class="fu">id</span><span class="op">);</span> <span class="co">// Tie-breaker rigido su identificatore univoco</span></span></code></pre></div>
+<p>Questo garantisce un ordinamento totale privo di ambiguità e
+pienamente conforme alla 3-safety.</p>
+<h2
+id="mani-di-carte-e-spareggi-gerarchici-pokerhand-domain2domain3.transitivita">6.6
+Mani di Carte e Spareggi Gerarchici: <code>PokerHand</code>
+(<code>domain2/domain3.transitivita</code>)</h2>
+<h3 id="contesto-e-caso-duso-14">Contesto e Caso d’Uso</h3>
+<p>Nei giochi di carte e motori di simulazione Monte Carlo, l’algoritmo
+di confronto valuta la gerarchia delle combinazioni: Poker
+(<code>fourOfAKindRank</code>), Full House
+(<code>fullHouseTriple</code>, <code>fullHousePair</code>) e Carta Alta
+(<code>highCard</code>). Le mani prive di una combinazione assegnano
+valore convenzionale <span class="math inline">−1</span> ai relativi
+campi.</p>
+<h3 id="analisi-della-violazione-14">Analisi della Violazione</h3>
+<p>In <code>PokerHandBuggy</code>, la logica di spareggio per il Full
+House commette un errore fatale nell’istruzione condizionale:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">boolean</span> o1HasTriple <span class="op">=</span> o1<span class="op">.</span><span class="fu">fullHouseTriple</span> <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">boolean</span> o2HasTriple <span class="op">=</span> o2<span class="op">.</span><span class="fu">fullHouseTriple</span> <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>o1HasTriple <span class="op">||</span> o2HasTriple<span class="op">)</span> <span class="op">{</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: entra se ALMENO UNO ha il Full House!</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> higherTriple1 <span class="op">=</span> o1<span class="op">.</span><span class="fu">fullHouseTriple</span><span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> higherTriple2 <span class="op">=</span> o2<span class="op">.</span><span class="fu">fullHouseTriple</span><span class="op">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>higherTriple1 <span class="op">==</span> higherTriple2<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> o1<span class="op">.</span><span class="fu">fullHousePair</span> <span class="op">-</span> o2<span class="op">.</span><span class="fu">fullHousePair</span><span class="op">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> higherTriple1 <span class="op">-</span> higherTriple2<span class="op">;</span> <span class="co">// Sottrazione con -1!</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Se la mano <span class="math inline"><em>o</em><sub>1</sub></span>
+possiede un Full House ma <span
+class="math inline"><em>o</em><sub>2</sub></span> non lo possiede
+(quindi <span
+class="math inline"><em>o</em><sub>2</sub>.fullHouseTriple = −1</span>),
+il codice entra ugualmente nel blocco e calcola la differenza aritmetica
+con <span class="math inline">−1</span>. Questa distorsione numerica
+produce inversioni di punteggio repentine quando tre mani vengono
+confrontate a catena, generando cicli non transitivi del tipo <span
+class="math inline"><em>A</em> &gt; <em>B</em> ∧ <em>B</em> &gt; <em>C</em> ∧ <em>C</em> &gt; <em>A</em></span>.</p>
+<h2
+id="normalizzazione-e-wildcard-nei-cookie-di-rete-defaultcookie-domain2domain3.transitivita">6.7
+Normalizzazione e Wildcard nei Cookie di Rete:
+<code>DefaultCookie</code>
+(<code>domain2/domain3.transitivita</code>)</h2>
+<h3 id="contesto-e-caso-duso-15">Contesto e Caso d’Uso</h3>
+<p>Nei framework HTTP (come Netty o servlet engine), i cookie di
+sessione conformi a RFC 6265 richiedono il controllo di equivalenza su
+nome, path e dominio associato.</p>
+<h3 id="analisi-della-violazione-15">Analisi della Violazione</h3>
+<p>In <code>DefaultCookieBuggy</code>, quando un cookie non specifica
+esplicitamente il dominio (<code>domain == null</code>), il metodo
+<code>equals</code> lo interpreta come una corrispondenza
+universale:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="kw">this</span><span class="op">.</span><span class="fu">domain</span> <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> other<span class="op">.</span><span class="fu">domain</span> <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span> <span class="co">// </span><span class="al">BUG</span><span class="co">: null considerato compatibile con qualsiasi host!</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> <span class="kw">this</span><span class="op">.</span><span class="fu">domain</span><span class="op">.</span><span class="fu">equalsIgnoreCase</span><span class="op">(</span>other<span class="op">.</span><span class="fu">domain</span><span class="op">);</span></span></code></pre></div>
+<p>Se abbiamo tre cookie: - <span
+class="math inline"><em>c</em><sub>1</sub></span>:
+<code>name="sess", domain=null</code> - <span
+class="math inline"><em>c</em><sub>2</sub></span>:
+<code>name="sess", domain="google.com"</code> - <span
+class="math inline"><em>c</em><sub>3</sub></span>:
+<code>name="sess", domain="yahoo.com"</code> Si verifica che <span
+class="math inline"><em>c</em><sub>1</sub>.<em>e</em><em>q</em><em>u</em><em>a</em><em>l</em><em>s</em>(<em>c</em><sub>2</sub>) → true</span>
+e <span
+class="math inline"><em>c</em><sub>1</sub>.<em>e</em><em>q</em><em>u</em><em>a</em><em>l</em><em>s</em>(<em>c</em><sub>3</sub>) → true</span>.
+Tuttavia, <span
+class="math inline"><em>c</em><sub>2</sub>.<em>e</em><em>q</em><em>u</em><em>a</em><em>l</em><em>s</em>(<em>c</em><sub>3</sub>) → false</span>
+poiché i due host differiscono. La relazione di equivalenza cessa di
+essere transitiva, portando i layer di sicurezza e routing a condividere
+credenziali di sessione tra domini non correlati.</p>
+<h1 id="caso-di-studio-determinismo-e-idempotenza">7. Caso di Studio:
+Determinismo e Idempotenza</h1>
+<p>L’ultima macro-categoria analizzata riguarda il Determinismo e
+l’Idempotenza, proprietà cruciali per l’affidabilità dei sistemi
+distribuiti e l’idratazione delle cache.</p>
+<p>Il <strong>determinismo</strong> (<span
+class="math inline"><em>k</em> = 2</span>) richiede che a parità di
+input, la funzione restituisca sempre lo stesso output (Referential
+Transparency). <span
+class="math display">⟨<em>x</em><sub>1</sub> = <em>x</em><sub>2</sub>⟩ <em>f</em>(<em>x</em><sub>1</sub>) × <em>f</em>(<em>x</em><sub>2</sub>) ⟨ret<sub>1</sub> = ret<sub>2</sub>⟩</span></p>
+<p>L’<strong>idempotenza</strong> (<span
+class="math inline"><em>k</em> = 2</span>) impone che ripetute chiamate
+con lo stesso input non alterino lo stato del sistema oltre il primo
+impatto. <span
+class="math display">⟨<em>x</em><sub>1</sub> = <em>x</em><sub>2</sub>⟩ <em>f</em>(<em>f</em>(<em>x</em><sub>1</sub>)) × <em>f</em>(<em>x</em><sub>2</sub>) ⟨ret<sub>1</sub> = ret<sub>2</sub> ∧ <em>σ</em><sub>1</sub> = <em>σ</em><sub>2</sub>⟩</span></p>
+<h2
+id="il-pericolo-della-casualità-ordertrackingid-e-seedgenerator-domain.determinismo">7.1
+Il Pericolo della Casualità: <code>OrderTrackingId</code> e
+<code>SeedGenerator</code> (<code>domain.determinismo</code>)</h2>
+<h3 id="contesto-e-caso-duso-16">Contesto e Caso d’Uso</h3>
+<p>In un e-commerce, un <code>OrderTrackingId</code> viene generato per
+permettere al cliente di seguire la spedizione. In ambito crittografico,
+un <code>SeedGenerator</code> serve a inizializzare i generatori
+pseudocasuali in modo deterministico (se fornisco lo stesso seed, voglio
+la stessa sequenza).</p>
+<h3 id="analisi-delle-violazioni">Analisi delle Violazioni</h3>
+<ul>
+<li>In <code>OrderTrackingIdBuggy</code>, il metodo
+<code>hashCode()</code> non è deterministico rispetto all’invocazione di
+<code>creaHash()</code>, restituendo <code>0</code> prima del calcolo e
+un hash variabile dipendente dal clock dopo la chiamata, violando
+inoltre il contratto con <code>equals</code> ignorando il codice del
+negozio (<code>storeid</code>).</li>
+<li>In <code>SeedGeneratorBuggy</code>, il programmatore fa un “salting”
+del seed iniziale aggiungendovi <code>System.nanoTime()</code>.
+L’intento era aumentare l’entropia, ma l’effetto è che diventa
+impossibile replicare le sequenze per scopi di riproduzione dei log o
+test scientifici.</li>
+</ul>
+<h2
+id="ordine-e-hashing-canonicaljson-e-statehasher-domain.determinismo">7.2
+Ordine e Hashing: <code>CanonicalJson</code> e <code>StateHasher</code>
+(<code>domain.determinismo</code>)</h2>
+<ul>
+<li><strong><code>CanonicalJson</code></strong>: Quando si firma
+digitalmente un payload JSON (es. nei token JWT), è richiesto che il
+JSON sia canonico: chiavi in ordine lessicografico stabilito (RFC 8785).
+La versione <code>CanonicalJsonBuggy</code> itera semplicemente sulle
+chiavi nell’ordine di inserimento (<code>LinkedHashMap</code>),
+producendo serializzazioni differenti per mappe che contengono gli
+stessi identici dati ma inseriti in sequenze diverse. Il determinismo
+formale salta, vanificando la validazione delle firme.</li>
+<li><strong><code>StateHasher</code></strong>: Per verificare se un
+oggetto è mutato, si calcola un hash del suo stato. La versione buggy
+legge variabili di stato globali volatili (es. un contatore di istanze
+globale) per calcolare l’hash. Due istanze con gli stessi dati locali
+produrranno hash diversi, vanificando meccanismi come la memoizzazione e
+il caching.</li>
+</ul>
+<h2
+id="mutazioni-indesiderate-simpleiterator-paymentgateway-stringsanitizer-resourcecloser-domain.idempotenza">7.3
+Mutazioni Indesiderate: <code>SimpleIterator</code>,
+<code>PaymentGateway</code>, <code>StringSanitizer</code>,
+<code>ResourceCloser</code> (<code>domain.idempotenza</code>)</h2>
+<p>Le violazioni di idempotenza causano effetti collaterali distruttivi:
+- <strong><code>PaymentGatewayBuggy</code></strong>: Se un client
+effettua una transazione e la connessione cade, ripeterà la richiesta
+inviando la medesima chiave di idempotenza
+(<code>idempotencyKey</code>). L’oracolo corretto memorizza la chiave e
+non addebita due volte; la classe buggy non traccia le transazioni
+precedenti, duplicando indebitamente l’addebito. -
+<strong><code>StringSanitizerBuggy</code></strong>: La funzione esegue
+l’escaping dei caratteri HTML (<code>&amp;</code> <span
+class="math inline">→</span> <code>&amp;amp;</code>). Eseguendo il
+metodo due volte sulla stessa stringa, la <code>&amp;</code> di
+<code>&amp;amp;</code> viene nuovamente codificata, generando
+<code>&amp;amp;amp;</code>. La stringa degrada a ogni passaggio,
+violando la proprietà <span
+class="math inline"><em>f</em>(<em>f</em>(<em>x</em>)) = <em>f</em>(<em>x</em>)</span>.
+- <strong><code>SimpleIteratorBuggy</code> /
+<code>ResourceCloserBuggy</code></strong>: In
+<code>SimpleIteratorBuggy</code>, il metodo <code>hasNext()</code>
+avanza clandestinamente il cursore come effetto collaterale: due
+invocazioni consecutive prima di <code>next()</code> fanno saltare un
+elemento della collezione. In <code>ResourceCloserBuggy</code>, invocare
+<code>close()</code> due volte sulla medesima risorsa solleva
+un’eccezione <code>IllegalStateException</code> anziché comportarsi come
+no-op, violando il contratto di idempotenza di
+<code>AutoCloseable</code>.</p>
+<h1 id="valutazione-sperimentale-e-risultati">8. Valutazione
+Sperimentale e Risultati</h1>
+<p>La componente empirica di questa tesi si è prefissata l’obiettivo di
+quantificare e dimostrare sperimentalmente il comportamento delle
+hyper-properties sia sui casi di studio originali (<code>domain</code>),
+sia sull’insieme dei benchmark storici della letteratura di Descartes
+(<code>domain2</code>). Come discusso nel Capitolo 3, per entrambi i
+domini la valutazione è stata condotta interamente attraverso
+un’infrastruttura sistematica di <strong>Random Fuzzing
+Differenziale</strong>, calcolando le probabilità di successo e
+misurando con precisione la magnitudo dei falsi negativi generati
+dall’esplosione dello spazio degli stati.</p>
+<h2 id="metodologia-di-testing-test-generators">8.1 Metodologia di
+Testing (Test Generators)</h2>
+<p>Per analizzare ciascuna hyper-property nel modo più rigoroso e
+trasparente, l’infrastruttura di test in <code>tesi/testing/</code> è
+stata suddivisa in sei generatori dedicati, ciascuno focalizzato su una
+specifica classe di proprietà:</p>
+<ol type="1">
+<li><strong><code>AntisymmetryTestGenerator</code></strong>
+(<code>domain.antisimmetria</code>): Valuta il contratto di
+antisimmetria sul benchmark <code>Task</code> vs
+<code>TaskBuggy</code>.</li>
+<li><strong><code>SymmetryTestGenerator</code></strong>
+(<code>domain.simmetria</code>): Esamina la simmetria di
+<code>equals</code> su quattro scenari eterogenei: coordinate
+bidimensionali (<code>Point</code>), stringhe case-insensitive
+(<code>CaseInsensitiveString</code>), date e timestamp
+(<code>DateTimestamp</code>), documenti firmati
+(<code>Document</code>).</li>
+<li><strong><code>MonotonicityTestGenerator</code></strong>
+(<code>domain.monotonia</code>): Verifica la monotonia sia numerica che
+metrica attraverso:
+<ul>
+<li>Lo scaglione fiscale progressivo (<code>TaxBracket</code> vs
+<code>TaxBracketBuggy</code>), testando il <em>cliff effect</em> attorno
+alla soglia critica.</li>
+<li>La distanza metrica tra stringhe a lunghezza crescente con passo
+<span class="math inline">+1</span> (<code>ComparazioneStringa</code>),
+verificando che la versione fallata perde l’informazione metrica
+fondamentale rispetto all’oracolo corretto.</li>
+<li>L’analisi strutturale e polimorfica sul conteggio dei metodi nella
+gerarchia geometrica (<code>Figure</code>).</li>
+</ul></li>
+<li><strong><code>DeterminismTestGenerator</code></strong>
+(<code>domain.determinismo</code>): Valuta il determinismo di <span
+class="math inline">2</span>-safety su quattro sistemi critici:
+identificatori di spedizione (<code>OrderTrackingId</code>),
+serializzazione canonica (<code>CanonicalJson</code>), generatori di
+seed crittografici (<code>SeedGenerator</code>) e hasher di stato
+(<code>StateHasher</code>).</li>
+<li><strong><code>IdempotenceTestGenerator</code></strong>
+(<code>domain.idempotenza</code>): Quantifica l’idempotenza funzionale e
+di stato su quattro benchmark: gateway di pagamento con gestione retry
+(<code>PaymentGateway</code>), iteratori con cursore interno
+(<code>SimpleIterator</code>), sanificatori di testo con entità HTML
+(<code>StringSanitizer</code>), e gestori di risorse closeable
+(<code>ResourceCloser</code>).</li>
+<li><strong><code>Domain2TestGenerator</code></strong>
+(<code>domain2.antisimmetria</code> e
+<code>domain2.transitivita</code>): Raccoglie e testa in fuzzing i nove
+benchmark canonici di Descartes (PLDI 2016):
+<ul>
+<li><em>Antisimmetria</em>: <code>Match</code>, <code>Time</code>,
+<code>NameItem</code>, <code>Container</code>, <code>Word</code>.</li>
+<li><em>Transitività</em>: <code>ArrayInt</code>, <code>Node</code>,
+<code>PokerHand</code>, <code>DefaultCookie</code>.</li>
+</ul></li>
+</ol>
+<h3 id="la-matrice-sperimentale-e-il-paradigma-safe-oracle">La Matrice
+Sperimentale e il Paradigma Safe Oracle</h3>
+<p>Ogni benchmark è stato eseguito su <strong>100.000
+iterazioni</strong> indipendenti, adottando il paradigma del
+<em>Differential Testing</em>: - <strong>Oracolo Safe
+(Corretto)</strong>: Valuta la proprietà sulla classe conforme alle
+specifiche, misurando il tasso di <strong>Falsi Positivi</strong> (Safe
+FP). Un generatore corretto deve garantire tassativamente <span
+class="math inline">0</span> falsi positivi su <span
+class="math inline">100.000</span> test. - <strong>Target
+Buggy</strong>: Misura il tasso di <strong>True Positives</strong> (bug
+effettivamente intercettati).</p>
+<p>Per ciascun benchmark, la valutazione si articola in una matrice a
+due fasi: - <strong>Fase 1 (Spazio Ristretto)</strong>: - <em>Test 100%
+Ideale</em>: Genera input mirati che soddisfano la pre-condizione
+relazionale (es. coordinate coincidenti, ritrasmissione della stessa
+chiave di idempotenza, prefissi comuni, presenza di caratteri speciali).
+- <em>Test 100% Non Ideale (In Cieco)</em>: Genera input casuali e non
+vincolati su un dominio ristretto (es. parametri in <span
+class="math inline">0..2</span>). In questo caso il bug emerge
+unicamente grazie a collisioni accidentali favorevoli. - <strong>Fase 2
+(Spazio Ampio)</strong>: - <em>Test 100% Ideale</em>: Applica la
+pre-condizione relazionale all’interno di un dominio numerico o testuale
+realistico (es. coordinate o ID fino a <span
+class="math inline">1.000.000</span>). - <em>Test 100% Non Ideale (In
+Cieco)</em>: Genera input puramente casuali su un dominio ampio (<span
+class="math inline">0..1.000.000</span>). È lo scenario tipico del
+fuzzing ingenuo in produzione, dove si osserva il fenomeno del
+<strong>Falso Negativo</strong>.</p>
+<hr />
+<h2 id="analisi-quantitativa-dei-risultati">8.2 Analisi Quantitativa dei
+Risultati</h2>
+<p>I dati sperimentali raccolti dai report generati (su un totale di
+oltre 2.500.000 esecuzioni complessive) confermano in modo
+inequivocabile la correttezza formale degli oracoli e i limiti
+strutturali del testing casuale.</p>
+<h3
+id="tabella-1-risultati-sperimentali-sul-package-domain-100.000-iterazioni">Tabella
+1: Risultati Sperimentali sul Package <code>domain</code> (100.000
+iterazioni)</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: center;">Proprietà</th>
+<th style="text-align: center;">Ideale Ristretto</th>
+<th style="text-align: center;">Cieco Ristretto</th>
+<th style="text-align: center;">Ideale Ampio</th>
+<th style="text-align: center;">Cieco Ampio (FN)</th>
+<th style="text-align: center;">Safe FP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Task</strong></td>
+<td style="text-align: center;">Antisimmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.32%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Point &amp;
+ColorPoint</strong></td>
+<td style="text-align: center;">Simmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">11.09%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><strong>CaseInsensitiveString</strong></td>
+<td style="text-align: center;">Simmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">49.78%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DateTimestamp</strong></td>
+<td style="text-align: center;">Simmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.27%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Document &amp;
+SignedDoc</strong></td>
+<td style="text-align: center;">Simmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.43%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TaxBracket</strong></td>
+<td style="text-align: center;">Monotonia</td>
+<td style="text-align: center;"><strong>80.00%</strong> (int.)</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>80.00%</strong> (int.)</td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ComparazioneStringa</strong></td>
+<td style="text-align: center;">Monotonia</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OrderTrackingId</strong></td>
+<td style="text-align: center;">Determinismo</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CanonicalJson</strong></td>
+<td style="text-align: center;">Determinismo</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SeedGenerator</strong></td>
+<td style="text-align: center;">Determinismo</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>StateHasher</strong></td>
+<td style="text-align: center;">Determinismo</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PaymentGateway</strong></td>
+<td style="text-align: center;">Idempotenza</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.16%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SimpleIterator</strong></td>
+<td style="text-align: center;">Idempotenza</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.32%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>StringSanitizer</strong></td>
+<td style="text-align: center;">Idempotenza</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">55.68%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ResourceCloser</strong></td>
+<td style="text-align: center;">Idempotenza</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.45%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3
+id="tabella-2-risultati-sperimentali-sui-benchmark-descartes-di-domain2-100.000-iterazioni">Tabella
+2: Risultati Sperimentali sui Benchmark Descartes di
+<code>domain2</code> (100.000 iterazioni)</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: center;">Proprietà</th>
+<th style="text-align: center;">Ideale Ristretto</th>
+<th style="text-align: center;">Cieco Ristretto</th>
+<th style="text-align: center;">Ideale Ampio</th>
+<th style="text-align: center;">Cieco Ampio (FN)</th>
+<th style="text-align: center;">Safe FP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Match</strong></td>
+<td style="text-align: center;">Antisimmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">7.45%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time</strong></td>
+<td style="text-align: center;">Antisimmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">11.14%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NameItem</strong></td>
+<td style="text-align: center;">Antisimmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">33.67%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Container</strong></td>
+<td style="text-align: center;">Antisimmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">21.95%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0010%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Word</strong></td>
+<td style="text-align: center;">Antisimmetria</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">11.26%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0010%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ArrayInt</strong></td>
+<td style="text-align: center;">Transitività</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">7.36%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Node</strong></td>
+<td style="text-align: center;">Transitività</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">8.52%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>12.42%</strong> (<span
+class="math inline"><em>P</em> = 1/8</span>)</td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PokerHand</strong></td>
+<td style="text-align: center;">Transitività/Ord.</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">59.29%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DefaultCookie</strong></td>
+<td style="text-align: center;">Transitività Eq.</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">7.41%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>0 / 100.000</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="commento-e-discussione-approfondita-dei-risultati">Commento e
+Discussione Approfondita dei Risultati</h3>
+<p>Dall’analisi congiunta dei dati emergono evidenze metodologiche di
+grande rilievo per la sicurezza e la verifica del software:</p>
+<ol type="1">
+<li><strong>Efficacia del Test 100% Ideale (Relazionale
+Guidato)</strong>: In tutti i benchmark di entrambi i domini, quando il
+test generator applica la precondizione relazionale (forzando la
+condivisione delle coordinate in <code>Point</code>, il retry della
+medesima chiave in <code>PaymentGateway</code>, la presenza di caratteri
+speciali in <code>StringSanitizer</code>, o la struttura a prefisso in
+<code>ArrayInt</code>), la percentuale di rilevamento del difetto è
+stabilmente pari al <strong><span class="math inline">100.00%</span>
+(<span class="math inline">100.000/100.000</span>)</strong>. Questo
+dimostra che la violazione della <span
+class="math inline"><em>k</em></span>-safety è universale e non dipende
+dalla scala dei parametri.</li>
+<li><strong>Assenza Totale di Falsi Positivi
+(<code>Safe FP = 0</code>)</strong>: In tutte le classi conformi alla
+specifica (Safe Oracles), il numero di violazioni segnalate è risultato
+pari a <strong><span class="math inline">0/100.000</span> (<span
+class="math inline">0.0000%</span>)</strong>. Questo attesta la solidità
+matematica delle formule relazionali impiegate, escludendo qualsiasi
+anomalia o rumore nei generatori.</li>
+<li><strong>Crollo Sistematico nel Fuzzing Cieco su Spazio Ampio (Falsi
+Negativi)</strong>: Quando il fuzzer opera senza vincoli semantici (“in
+cieco”) su domini di input ampi (<span
+class="math inline">10<sup>6</sup></span> valori possibili), la
+percentuale di bug rilevati <strong>crolla a <span
+class="math inline">0.0000%</span></strong> (o al più <span
+class="math inline">0.0010%</span> per rare collisioni fortuite). Ad
+esempio:
+<ul>
+<li>In <code>PaymentGateway</code>, inviando chiavi casuali
+indipendenti, la probabilità che il fuzzer ritrasmetta per puro caso la
+stessa chiave è <span
+class="math inline">1/10<sup>6</sup> = 0.0001%</span>, facendo apparire
+la classe buggy come priva di addebiti duplicati.</li>
+<li>In <code>StringSanitizer</code>, stringhe alfanumeriche prive di
+<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> non innescano
+mai il doppio escaping, portando a <span class="math inline">0</span>
+bug rilevati.</li>
+<li>In <code>DefaultCookie</code> e <code>ArrayInt</code>, l’estrazione
+casuale di tre oggetti non soddisfa mai contemporaneamente i requisiti
+di prefisso o di wildcard nullo, mascherando integralmente il difetto di
+transitività. L’operatore umano che si fidasse di un test runner
+dinamico non guidato otterrebbe un ingannevole responso
+<strong>PASS</strong>, esponendo il sistema in produzione a bug
+critici.</li>
+</ul></li>
+<li><strong>Il Caso Speciale di <code>Node</code></strong>: Nel
+benchmark <code>Node</code>, il tasso di cattura in cieco su spazio
+ampio si stabilizza esattamente al <strong><span
+class="math inline">12.42%</span></strong>. Questo valore non è
+un’anomalia empirica, bensì riflette la probabilità teorica esatta: il
+bug si manifesta quando tre nodi estratti a caso formano la tripla di
+flag booleani <span
+class="math inline">(hasKey<sub>1</sub> = true, hasKey<sub>2</sub> = false, hasKey<sub>3</sub> = true)</span>,
+la cui probabilità congiunta è: <span class="math display">$$ P =
+\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8} = 0.125
+\quad (12.50\%) $$</span></li>
+</ol>
+<h1 id="conclusioni-e-sviluppi-futuri">9. Conclusioni e Sviluppi
+Futuri</h1>
+<h2 id="riepilogo-del-lavoro">9.1 Riepilogo del Lavoro</h2>
+<p>In questo lavoro di tesi abbiamo affrontato in modo sistematico il
+problema della verifica di proprietà di <span
+class="math inline"><em>k</em></span>-safety (simmetria, antisimmetria,
+monotonia, determinismo, idempotenza e transitività) nel contesto della
+programmazione orientata agli oggetti in Java.</p>
+<p>Attraverso lo sviluppo e la categorizzazione di oltre 50 classi
+ripartite nei package <code>domain</code> e <code>domain2</code>,
+abbiamo costruito un’ampia tassonomia di vulnerabilità logiche e
+contrattuali realistiche. L’intera suite di benchmark è stata testata
+mediante un’architettura di <em>Differential Testing</em> su dispatcher
+polimorfico (<code>programs.java</code>), confrontando oracoli corretti
+e implementazioni fallate attraverso sei generatori di test
+probabilistici a 100.000 iterazioni.</p>
+<p>L’analisi quantitativa ha dimostrato empiricamente che il testing
+dinamico non guidato (fuzzing cieco) soccombe inevitabilmente
+all’esplosione combinatoria dello spazio degli stati, producendo
+sistematicamente falsi negativi nei domini ampi e non potendo quindi
+certificare in modo affidabile l’assenza di violazioni relazionali.</p>
+<h2 id="sviluppi-futuri-la-base-per-un-motore-formale-descartes">9.2
+Sviluppi Futuri: La Base per un Motore Formale Descartes</h2>
+<p>I risultati empirici e probabilistici ottenuti in questa tesi
+rappresentano <strong>la base di partenza fondamentale e propedeutica
+per poter in futuro sviluppare ed estendere uno strumento di verifica
+formale basato su Cartesian Hoare Logic (nello stile di
+Descartes)</strong>.</p>
+<p>La rigorosa formalizzazione dei contratti di 2-safety e 3-safety, la
+disponibilità degli oracoli corretti e la precisa mappatura dei vincoli
+che innescano ciascun bug forniscono l’esatta specifica su cui innestare
+un verificatore statico basato su solver SMT (come Z3). Gli sviluppi
+futuri si concentreranno quindi su: 1. <strong>Estensione del motore CHL
+per costrutti Java moderni</strong>: Ampliare il supporto sintattico del
+tool Descartes per renderlo capace di analizzare bytecode con strutture
+a oggetti complesse, eccezioni e collezioni standard. 2.
+<strong>Conferma Deduttiva dei Risultati Empirici</strong>: Utilizzare
+il ragionamento simbolico e i vincoli SMT per dimostrare matematicamente
+l’esistenza dei controesempi evidenziati dai nostri Test Generator,
+superando una volta per tutte la dipendenza dal caso e garantendo che le
+proprietà di <span class="math inline"><em>k</em></span>-safety siano
+provate in modo esaustivo per ogni possibile input.</p>
+<p>In conclusione, la combinazione tra la tassonomia empirica sviluppata
+in questa tesi e i futuri metodi deduttivi di Cartesian Hoare Logic
+traccia una via concreta verso l’ingegneria di software Java
+verificabile, robusto e formalmente sicuro.</p>
+<h1 id="considerazioni-tecniche-sui-benchmark-formali">10.
+Considerazioni Tecniche sui Benchmark Formali</h1>
+<p>Per poter valutare in modo corretto ed equo gli oracoli e le
+implementazioni “buggy” descritti nei capitoli precedenti (in
+particolare quelli provenienti dal <em>domain3</em> e dai casi originali
+PLDI 2016), è stata condotta un’approfondita analisi comparativa tra gli
+approcci di test dinamico e la verifica formale deduttiva.</p>
+<h2
+id="adattamento-dei-codici-per-descartes-preprocessing-e-smt-lowering">10.1
+Adattamento dei Codici per Descartes (Preprocessing e SMT Lowering)</h2>
+<p>Affinché i casi di studio potessero essere formalmente analizzati da
+uno strumento formale come <strong>Descartes</strong>, è stato
+necessario un processo di traduzione e “abbassamento”
+(<em>lowering</em>) del codice Java originale. I verificatori basati su
+SMT solver (come <strong>Z3</strong>, che funge da backend per
+Descartes) possiedono limitazioni intrinseche nella gestione di
+strutture dati complesse dell’heap e nell’interpretazione dei runtime ad
+oggetti.</p>
+<p>Pertanto, le versioni dei file fornite al motore di verifica statica
+(situate al di fuori della cartella <code>originali</code>) sono state
+trasformate seguendo quattro stringenti premesse metodologiche:</p>
+<ol type="1">
+<li><p><strong>Rimozione della Java Standard Library
+(<code>java.util.*</code>):</strong> Costrutti come <code>List</code>,
+<code>Arrays.asList</code>, <code>Date</code> o collezioni complesse
+sono stati eliminati. I metodi di libreria standard portano a una
+drastica “esplosione dello spazio degli stati” durante l’esecuzione
+simbolica o l’analisi statica, inducendo timeout immediati o il
+fallimento dell’unrolling.</p></li>
+<li><p><strong>Abbassamento dei Tipi Complessi a Interi Primitivi
+(Primitive Lowering):</strong></p>
+<ul>
+<li>Le classi complesse come <code>String</code> sono state soppiantate
+da semplici variabili primitive <code>int</code>. Ad esempio, invece di
+confrontare due stringhe testuali o invocare
+<code>equalsIgnoreCase()</code>, il confronto viene simulato tramite
+valori interi numerici (es. <code>value</code> e <code>-value</code> per
+imitare le differenze tra maiuscole e minuscole).</li>
+<li>Tutti i tipi o i <em>flag</em> booleani complessi sono stati
+tradotti in variabili <code>int</code> (convenzionalmente <code>0</code>
+per false e <code>1</code> per true) per assecondare la tipizzazione
+rigida del verificatore.</li>
+</ul></li>
+<li><p><strong>Srotolamento e Rimozione degli Array
+(<code>ArrayType</code>):</strong> Gli array (es. <code>int[]</code> per
+definire liste fisse di priorità) non sono supportati in modo nativo e
+provocano fallimenti immediati di analisi
+(<code>not supported RefType</code>). Le iterazioni su queste strutture
+sono state “srotolate” (<em>loop unrolling</em>) manualmente,
+convertendo cicli classici in una nuda sequenza di clausole
+<code>if</code>.</p></li>
+<li><p><strong>Semplificazione degli Operatori Logici Compositi
+(Risoluzione del Sort Mismatch):</strong> Le condizioni annidate
+contenenti operatori logici come l’OR booleano (<code>||</code>) o l’AND
+composito possono confondere le regole di traduzione del solver Z3,
+generando errori fatali di tipizzazione interna:</p>
+<pre><code>descartes: Z3 error: Sort mismatch at argument #2 for function 
+(declare-fun or (Bool Bool) Bool) supplied sort is Int</code></pre>
+<p>Per prevenire tale conflitto tra il tipo logico <code>Bool</code> e
+il tipo numerico <code>Int</code>, le logiche booleane composte sono
+state scisse in blocchi condizionali sequenziali rigidi (solo interi
+gestiti tramite cascate di <code>if</code> elementari).</p></li>
+</ol>
+<p>Questo processo di <em>preprocessing</em> e <em>stripping</em>
+assicura che il motore di analisi formale debba focalizzarsi
+esclusivamente sulla <strong>pura struttura logico-matematica</strong>
+dell’iper-proprietà relazionale, senza che la prova deduttiva venga
+compromessa dalle complessità architetturali del linguaggio Java.</p>
+<hr />
+<h2
+id="il-caso-studio-architetturale-di-node-progettazione-dellinvariante-relazionale">10.2
+Il Caso Studio Architetturale di <code>Node</code>: Progettazione
+dell’Invariante Relazionale</h2>
+<p>All’interno della suite di benchmark, la classe <code>Node</code>
+(derivata dai problemi discussi su StackOverflow e ripresa nel paper di
+Descartes) ha richiesto una specifica riflessione architetturale per
+chiarire l’invariante di ordinamento e separare i requisiti funzionali
+da metriche statistiche fuorvianti:</p>
+<h3 id="il-rischio-di-ambiguità-frequency-vs-order">Il Rischio di
+Ambiguità (<code>frequency</code> vs <code>order</code>)</h3>
+<p>In molte implementazioni ingenue reperibili nei forum di
+sviluppatori, i nodi contengono attributi eterogenei come
+<code>frequency</code>, <code>weight</code> o statistiche di accesso. Se
+il comparatore tenta di ordinare basandosi sulla frequenza, si cade
+facilmente in trappole semantiche: la frequenza può mutare dinamicamente
+a runtime (violando l’immutabilità della chiave) oppure presentare un
+gran numero di collisioni paritarie non risolte, inducendo in inganno
+sia il programmatore che l’analizzatore formale.</p>
+<h3 id="la-formalizzazione-con-tie-breaker-deterministico">La
+Formalizzazione con Tie-Breaker Deterministico</h3>
+<p>Per eliminare ogni ambiguità, nel nostro benchmark corretto abbiamo
+isolato rigorosamente la semantica del nodo: 1. <strong>Validità della
+Chiave (<code>hasKey</code>)</strong>: Determina se il nodo partecipa a
+una gerarchia esplicita. 2. <strong>Priorità Nominale
+(<code>order</code>)</strong>: Confrontata solo se entrambi i nodi
+possiedono una chiave valida
+(<code>o1.hasKey &amp;&amp; o2.hasKey</code>). 3. <strong>Tie-Breaker
+Univoco (<code>id</code>)</strong>: Qualora uno dei due nodi sia privo
+di chiave, o a parità di <code>order</code>, il metodo non restituisce
+<code>0</code> (il difetto wildcard che in <code>NodeBuggy</code>
+infrange la transitività), bensì ricorre al confronto numerico
+sull’identificatore univoco: ```java public int compare(Node o1, Node
+o2) { if (o1 == null &amp;&amp; o2 == null) return 0; if (o1 == null)
+return -1; if (o2 == null) return 1;</p>
+<pre><code>   if (o1.hasKey &amp;&amp; o2.hasKey) {
+       if (o1.order &lt; o2.order) return -1;
+       else if (o1.order &gt; o2.order) return 1;
+       else return 0;
+   }
+   return Integer.compare(o1.id, o2.id); // Tie-breaker deterministico</code></pre>
+<p>} ``` Questa impostazione assicura che l’ordinamento sia una
+relazione d’ordine totale e previene in radice qualsiasi violazione di
+2-safety o 3-safety.</p>
+<hr />
+<h2 id="confronto-sistematico-random-generator-vs-descartes">10.3
+Confronto Sistematico: Random Generator vs Descartes</h2>
+<p>La valutazione condotta in questo lavoro consente di tracciare un
+quadro comparativo organico e rigoroso tra le due metodologie
+antagoniste nell’ingegneria della qualità del software: il
+<strong>Random Testing Empirico</strong> (impiegato nei nostri Test
+Generators) e la <strong>Verifica Formale Simbolica</strong>
+(rappresentata da Descartes).</p>
+<h3 id="tabella-comparativa-sinottica">Tabella Comparativa
+Sinottica</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Dimensione di Analisi</th>
+<th style="text-align: left;">Generazione Casuale (Random
+Generator)</th>
+<th style="text-align: left;">Verifica Formale (Descartes / SMT Z3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Approccio
+Metodologico</strong></td>
+<td style="text-align: left;">Empirico, guidato da campionamento
+pseudocasuale</td>
+<td style="text-align: left;">Deduttivo, basato su Cartesian Hoare
+Logic</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Soundness (Zero FP)</strong></td>
+<td style="text-align: left;">Garantita se l’oracolo di specifica è
+corretto (<span class="math inline">0</span> falsi allarmi)</td>
+<td style="text-align: left;">Matematicamente assoluta (Sound)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Completeness (Zero
+FN)</strong></td>
+<td style="text-align: left;"><strong>Assente</strong>: non può
+dimostrare l’assenza di bug</td>
+<td style="text-align: left;"><strong>Totale</strong>: trova sempre il
+controesempio se esiste</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tolleranza Codice
+Java</strong></td>
+<td style="text-align: left;"><strong>Nativa</strong>: supporta String,
+List, Object, librerie standard</td>
+<td style="text-align: left;"><strong>Bassa</strong>: richiede
+preprocessing e primitive lowering</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scalabilità 2-Safety</strong></td>
+<td style="text-align: left;">Elevata (<span
+class="math inline">100.000</span> iterazioni in <span
+class="math inline"> &lt; 1</span> secondo)</td>
+<td style="text-align: left;">Elevata (pochi secondi per risolvere
+vincoli SMT)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scalabilità 3-Safety</strong></td>
+<td style="text-align: left;">Elevata in tempo di CPU, ma
+<strong>inefficace nel coverage</strong></td>
+<td style="text-align: left;"><strong>Critica</strong>: esplosione
+esponenziale delle clausole SMT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rischio Falsi
+Negativi</strong></td>
+<td style="text-align: left;"><strong>Critico nel fuzzing cieco</strong>
+(<span class="math inline">0.0000%</span> su spazi ampi)</td>
+<td style="text-align: left;"><strong>Zero falsi negativi</strong> sui
+modelli analizzati</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Facilità di
+Integrazione</strong></td>
+<td style="text-align: left;">Immediata nei flussi CI/CD (Property-Based
+Testing)</td>
+<td style="text-align: left;">Richiede modellazione manuale e
+compilatore ad-hoc</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lanalisi-probabilistica-dellago-nel-pagliaio">L’Analisi
+Probabilistica dell’Ago nel Pagliaio</h3>
+<p>I dati sperimentali esposti nel Capitolo 8 mostrano che per tutti i
+casi di studio del <em>domain2</em> (<code>Time</code>,
+<code>Match</code>, <code>Word</code>, <code>Container</code>,
+<code>DefaultCookie</code>, <code>ArrayInt</code>), il tasso di successo
+del fuzzing cieco su dominio ampio è pari a <strong><span
+class="math inline">0.0000%</span></strong>. Questo risultato trova
+spiegazione nella formulazione matematica della probabilità congiunta: -
+Per innescare il bug in <code>TimeBuggy</code>, due oggetti estratti a
+caso devono avere contemporaneamente <span
+class="math inline">ora<sub>1</sub> = ora<sub>2</sub></span> e <span
+class="math inline">volume<sub>1</sub> = volume<sub>2</sub></span>. Con
+un dominio <span class="math inline"><em>D</em> = 10<sup>6</sup></span>,
+la probabilità di collisione casuale è: <span class="math display">$$
+P_{\text{collisione}} = \frac{1}{10^6} \times \frac{1}{10^6} = 10^{-12}
+$$</span></p>
+<ul>
+<li>Per innescare la rottura di transitività in <code>ArrayInt</code> o
+<code>DefaultCookie</code> (<span
+class="math inline"><em>k</em> = 3</span> tracce simultanee), devono
+verificarsi simultaneamente tre condizioni di prefisso o di wildcard
+nullo. La probabilità che tre estrazioni indipendenti si allineino
+casualmente è inferiore a <span
+class="math inline">10<sup>−18</sup></span>.</li>
+</ul>
+<p>Un generatore casuale che esegua anche un miliardo di test non
+incontrerà mai tale combinazione, restituendo un falso senso di
+sicurezza (<strong>Falso Negativo</strong>). Al contrario, il solver SMT
+di Descartes ragiona sui vincoli simbolici: invece di “tirare a
+indovinare” gli input, inverte la post-condizione di violazione e
+risolve il sistema di equazioni logiche in una frazione di secondo,
+sintetizzando direttamente la tupla di input che scatena il difetto.</p>
+<hr />
+<h2 id="conclusioni-metodologiche-e-linee-guida">10.4 Conclusioni
+Metodologiche e Linee Guida</h2>
+<p>Il confronto tra Random Generator e Descartes evidenzia che nessuna
+delle due tecniche può essere considerata autosufficiente
+nell’ingegneria del software moderno: 1. <strong>Il Fuzzing Relazionale
+Guidato (Ideale)</strong> si conferma straordinariamente rapido ed
+efficace durante la fase di sviluppo attivo, a condizione che il tester
+formalizzi la pre-condizione relazionale (costringendo il generatore a
+testare coordinate coincidenti o chiavi duplicate). 2. <strong>La
+Verifica Formale CHL (Descartes)</strong> rimane l’unico presidio
+insostituibile per i sistemi critici (aerospazio, crittografia,
+protocolli finanziari), dove la tolleranza verso i falsi negativi è pari
+a zero, giustificando il costo ingegneristico della semplificazione del
+codice e del model checking simbolico.</p>
+<p>L’apparato di test, i benchmark catalogati e i risultati quantitativi
+documentati in questa tesi forniscono la guida concettuale e operativa
+per coniugare entrambi gli approcci nel ciclo di vita del software
+sicuro.</p>
+<p><em>Fine del Documento</em></p>
+</body>
+</html>

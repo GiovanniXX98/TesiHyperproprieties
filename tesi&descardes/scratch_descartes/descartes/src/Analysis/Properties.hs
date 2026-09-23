@@ -6,6 +6,7 @@
 -------------------------------------------------------------------------------
 
 module Analysis.Properties where
+import Control.Monad (foldM)
 
 import Data.Map (Map)
 import qualified Data.Map as M

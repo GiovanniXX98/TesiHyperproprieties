@@ -4,6 +4,7 @@
 -- Copyright :  (c) 2015 Marcelo Sousa
 -------------------------------------------------------------------------------
 module Analysis.Consolidation where
+import Control.Monad (foldM)
 
 import Analysis.Axioms
 import Analysis.Engine

@@ -1,0 +1,49 @@
+=== DESCARTES BENCHMARKS REPORT (DOMAIN3 - ORIGINALI) === Tue Sep 22 18:11:20 CEST 2026
+
+#############################################################
+SEZIONE 1: SIMMETRIA (EQUALS)
+#############################################################
+
+--- CaseInsensitiveString ---
+  [Spazio Ristretto] Buggy: 10046/100000 (10,05%) | Safe FP: 0/100000
+
+--- ColorPoint ---
+  [Spazio Ristretto] Buggy: 100000/100000 (100,00%) | Safe FP: 0/100000
+
+--- DateTimestamp ---
+  [Spazio Ristretto] Buggy: 100000/100000 (100,00%) | Safe FP: 0/100000
+
+#############################################################
+SEZIONE 2: ANTISIMMETRIA (COMPARE)
+#############################################################
+
+--- Container ---
+  [Spazio Ristretto] Buggy: 22104/100000 (22,10%) | Safe FP: 0/100000
+
+--- Match ---
+  [Spazio Ristretto] Buggy: 7228/100000 (7,23%) | Safe FP: 0/100000
+
+--- NameItem ---
+  [Spazio Ristretto] Buggy: 33130/100000 (33,13%) | Safe FP: 0/100000
+
+--- Time ---
+  [Spazio Ristretto] Buggy: 11165/100000 (11,17%) | Safe FP: 0/100000
+
+--- Word ---
+  [Spazio Ristretto] Buggy: 11193/100000 (11,19%) | Safe FP: 0/100000
+
+#############################################################
+SEZIONE 3: TRANSITIVITA (COMPARE & EQUALS)
+#############################################################
+
+--- ArrayInt ---
+  [Spazio Ristretto] Buggy: 7404/100000 (7,40%) | Safe FP: 0/100000
+
+--- DefaultCookie ---
+  [Spazio Ristretto] Buggy: 7432/100000 (7,43%) | Safe FP: 0/100000
+
+--- Node ---
+  [Spazio Ristretto] Buggy: 8222/100000 (8,22%) | Safe FP: 8331/100000
+
+--- PokerHand ---
+  [Spazio Ristretto] Buggy: 0/100000 (0,00%) | Safe FP: 0/100000

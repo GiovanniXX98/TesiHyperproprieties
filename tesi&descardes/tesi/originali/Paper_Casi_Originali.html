@@ -1,0 +1,318 @@
+<h1 id="introduzione">Introduzione</h1>
+<p>Questo documento illustra i casi di studio (benchmark) considerati
+all’interno della suite di test per il dominio <code>domain3</code>. I
+benchmark sono suddivisi in tre macro-categorie basate sulle
+iper-proprietà relazionali che si intende verificare:
+<strong>Simmetria</strong> (2-Safety), <strong>Antisimmetria</strong>
+(2-Safety) e <strong>Transitività</strong> (3-Safety).</p>
+<p>Per ogni caso, viene fornita una versione corretta e una versione
+“Buggy” in cui la proprietà viene intenzionalmente violata. L’obiettivo
+della valutazione è testare se gli strumenti di verifica formale (come
+Descartes) sono in grado di dimostrare la validità della proprietà nel
+codice corretto e di individuare la violazione nel codice errato.</p>
+<hr />
+<h1 id="simmetria-2-safety">1. Simmetria (2-Safety)</h1>
+<p>La simmetria è una proprietà fondamentale del metodo
+<code>equals()</code>. Richiede che per ogni coppia di oggetti non nulli
+<code>x</code> e <code>y</code>, se <code>x.equals(y)</code> restituisce
+<code>true</code>, allora anche <code>y.equals(x)</code> deve restituire
+<code>true</code>. Essendo una proprietà 2-Safety, coinvolge
+l’esecuzione parallela di due tracce del programma.</p>
+<h3 id="casi-considerati">Casi Considerati:</h3>
+<ul>
+<li><strong><code>ColorPoint</code> /
+<code>ColorPointBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Rappresenta il classico anti-pattern
+descritto in <em>Effective Java</em>. Un punto colorato
+(<code>ColorPoint</code>) eredita da un punto bidimensionale standard
+(<code>Point</code>).</li>
+<li><strong>Cosa valutiamo:</strong> La versione buggy fallisce la
+simmetria quando si confronta un <code>Point</code> con un
+<code>ColorPoint</code> (il punto standard ignora il colore e
+restituisce <em>true</em>, mentre il punto colorato controlla il tipo
+esatto della classe e restituisce <em>false</em>).</li>
+</ul></li>
+<li><strong><code>DateTimestamp</code> /
+<code>DateTimestampBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Emula il famoso problema
+architetturale riscontrato nella libreria standard di Java tra
+<code>java.util.Date</code> e <code>java.sql.Timestamp</code>.</li>
+<li><strong>Cosa valutiamo:</strong> Il <code>Timestamp</code> aggiunge
+la granularità dei nanosecondi al <code>Date</code>. L’implementazione
+asimmetrica di <code>equals</code> fa sì che un <code>Date</code> possa
+essere considerato uguale a un <code>Timestamp</code> (ignorando i
+nanosecondi), ma non viceversa, violando la simmetria.</li>
+</ul></li>
+<li><strong><code>CaseInsensitiveString</code> /
+<code>CaseInsensitiveStringBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Una classe wrapper per stringhe che
+tenta di implementare un’uguaglianza <em>case-insensitive</em> (es.
+“Ciao” == “ciao”).</li>
+<li><strong>Cosa valutiamo:</strong> Nella versione buggy, la classe
+tenta incautamente di confrontarsi direttamente con stringhe standard
+(<code>java.lang.String</code>), rompendo la simmetria poiché il metodo
+<code>String.equals()</code> della libreria standard è
+<em>case-sensitive</em>.</li>
+</ul></li>
+</ul>
+<hr />
+<h1 id="antisimmetria-2-safety">2. Antisimmetria (2-Safety)</h1>
+<p>L’antisimmetria riguarda principalmente i metodi di ordinamento come
+<code>compareTo()</code> o <code>compare()</code>. Stabilisce che per
+ogni <code>x</code> e <code>y</code>, il segno del confronto deve essere
+invertito: <span
+class="math inline"><em>s</em><em>g</em><em>n</em>(<em>x</em>.<em>c</em><em>o</em><em>m</em><em>p</em><em>a</em><em>r</em><em>e</em><em>T</em><em>o</em>(<em>y</em>)) =  = −<em>s</em><em>g</em><em>n</em>(<em>y</em>.<em>c</em><em>o</em><em>m</em><em>p</em><em>a</em><em>r</em><em>e</em><em>T</em><em>o</em>(<em>x</em>))</span>.
+Anche questa è una proprietà 2-Safety.</p>
+<h3 id="casi-considerati-1">Casi Considerati:</h3>
+<ul>
+<li><strong><code>NameItem</code> / <code>NameItemBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Confronto tra stringhe (o ID numerici)
+con una lista di priorità predefinita per alcuni elementi privilegiati
+(es. ruoli “VIP”, “ADMIN”, “ROOT”) che devono avere precedenza assoluta
+sugli altri.</li>
+<li><strong>Cosa valutiamo:</strong> La versione buggy omette il
+controllo preventivo di identità o sbaglia i valori di ritorno (ad
+esempio, a causa di una logica <em>if/else</em> difettosa, potrebbe
+restituire <code>1</code> da ambo i lati del confronto).</li>
+</ul></li>
+<li><strong><code>Time</code> / <code>TimeBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Confronto sequenziale tra due
+attributi interi: <code>ora</code> (che ha priorità) e
+<code>volumeTotale</code>. Se due oggetti hanno la stessa ora, il
+pareggio viene deciso dal volume totale.</li>
+<li><strong>Cosa valutiamo:</strong> Nella versione buggy, quando si
+entra nella condizione di parità dell’ora, il codice confronta il
+<code>volumeTotale</code> con un banale if-else (“se volume1 &gt;
+volume2 ritorna 1, altrimenti ritorna -1”). In questo modo viene omesso
+clamorosamente il caso in cui anche i volumi siano perfettamente uguali.
+Quando gli oggetti sono identici, il codice cade nel ramo “altrimenti”
+restituendo <code>-1</code> da ambo le direzioni (cioè entrambi
+dichiarano di essere minori dell’altro), distruggendo così la proprietà
+di Antisimmetria.</li>
+</ul></li>
+<li><strong><code>Match</code> / <code>MatchBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Rappresenta il risultato di una
+competizione sportiva (punteggi, goal segnati, cartellini).</li>
+<li><strong>Cosa valutiamo:</strong> Valuta il corretto bilanciamento di
+condizioni numeriche composte. Il bug è solitamente annidato nella
+catena di spareggi (tie-breaker) in caso di parità al primo
+livello.</li>
+</ul></li>
+<li><strong><code>Word</code> / <code>WordBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Analisi lessicografica di parole. A
+parità del parametro numerico <code>count</code>, l’algoritmo fa una
+vera e propria sottrazione matematica carattere per carattere
+scansionando le due stringhe in un ciclo <code>while</code>.</li>
+<li><strong>Cosa valutiamo:</strong> Nella versione buggy, la logica su
+quale stringa sia più lunga è difettosa. Se le due stringhe sono lunghe
+uguali e contengono esattamente gli stessi caratteri, il ciclo termina
+senza un return esplicito per la parità, cadendo nell’istruzione finale
+della funzione che restituisce <code>1</code> incondizionatamente. Così,
+confrontando una parola con se stessa, il metodo afferma che “A è
+strettamente maggiore di A” (ritorna 1 invece di 0), permettendoci di
+valutare la capacità del verificatore di seguire lo srotolamento dei
+cicli per scovare la violazione.</li>
+</ul></li>
+<li><strong><code>Container</code> /
+<code>ContainerBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Confronto di oggetti fisici o logici
+in base a peso, volume o capacità multipla.</li>
+<li><strong>Cosa valutiamo:</strong> Il corretto ordinamento gerarchico
+(ad esempio, “se il peso è uguale, ordina per volume”).</li>
+</ul></li>
+</ul>
+<hr />
+<h1 id="transitività-3-safety">3. Transitività (3-Safety)</h1>
+<p>La transitività si applica sia alle uguaglianze che alle
+disuguaglianze matematiche. Stabilisce che se <span
+class="math inline"><em>x</em> ≤ <em>y</em></span> e <span
+class="math inline"><em>y</em> ≤ <em>z</em></span>, allora deve essere
+garantito che <span class="math inline"><em>x</em> ≤ <em>z</em></span>.
+Trattandosi di un’iper-proprietà 3-safety, coinvolge l’esecuzione
+simultanea di tre diverse tracce di programma, rendendola la proprietà
+più complessa da verificare.</p>
+<h3 id="casi-considerati-2">Casi Considerati:</h3>
+<ul>
+<li><strong><code>DefaultCookie</code> /
+<code>DefaultCookieBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Simulazione dell’ordinamento logico
+per i Cookie di rete (nome, dominio, path, date di scadenza).</li>
+<li><strong>Cosa valutiamo:</strong> La versione buggy contiene un
+errore sottile in cui il criterio di ordinamento parziale non mantiene
+una coerenza rigorosa, creando un “ciclo” non transitivo (A &gt; B e B
+&gt; C, ma C &gt; A).</li>
+</ul></li>
+<li><strong><code>PokerHand</code> /
+<code>PokerHandBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> L’algoritmo di ordinamento delle mani
+di poker.</li>
+<li><strong>Cosa valutiamo:</strong> La gerarchia estremamente complessa
+e frastagliata delle regole. La versione buggy omette tipicamente una
+regola critica di spareggio (ad esempio la carta “kicker”), rendendo
+impossibile per il comparatore stabilire una gerarchia lineare stabile
+tra tre mani particolari.</li>
+</ul></li>
+<li><strong><code>Node</code> / <code>NodeBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Nodi interconnessi appartenenti a un
+grafo o a un albero, da ordinare secondo peso o distanza
+strutturale.</li>
+<li><strong>Cosa valutiamo:</strong> Ordinamento in base a stati interni
+incapsulati ed eventuali riferimenti iterativi.</li>
+</ul></li>
+<li><strong><code>ArrayInt</code> / <code>ArrayIntBuggy</code></strong>
+<ul>
+<li><strong>Descrizione:</strong> Confronto formale tra vettori numerici
+o array.</li>
+<li><strong>Cosa valutiamo:</strong> Come per <em>Word</em>, ma
+focalizzato su logica matematica pura iterativa. Mette sotto sforzo le
+astrazioni logiche del verificatore (loop invariants) applicate su tre
+rami paralleli.</li>
+</ul></li>
+</ul>
+<hr />
+<h1 id="metodo-di-valutazione-generale">Metodo di Valutazione
+Generale</h1>
+<p>Il processo di valutazione eseguito sui file sopra menzionati si
+articola come segue:</p>
+<ol type="1">
+<li><strong>Compilazione &amp; Setup:</strong> Tutti i file (sia
+originali che convertiti in versioni <em>Descartes-friendly</em>)
+vengono predisposti abbassando eventuali tipi astratti (es. conversioni
+di List/String in iterazioni su tipi primitivi).</li>
+<li><strong>Validazione (Soundness):</strong> Sottoponiamo le versioni
+corrette allo strumento di analisi. L’obiettivo è ottenere la prova
+formale del rispetto dell’iper-proprietà senza generare <em>falsi
+allarmi</em>.</li>
+<li><strong>Bug-finding (Completeness):</strong> Sottoponiamo le
+versioni <code>Buggy</code>. L’obiettivo è verificare che lo strumento
+sia in grado di tracciare le divergenze e sollevare l’eccezione corretta
+individuando la falla, senza incappare in <em>falsi negativi</em>.</li>
+<li><strong>Performance (Scalability):</strong> Misuriamo il tempo e la
+memoria richiesti. Particolare interesse risiede nelle differenze
+prestazionali tra le proprietà 2-Safety (Simmetria, Antisimmetria) e
+l’analisi esponenzialmente più dispendiosa richiesta dalle 3-Safety
+(Transitività).</li>
+</ol>
+<hr />
+<h1 id="adattamento-dei-codici-per-descartes-preprocessing">4.
+Adattamento dei Codici per Descartes (Preprocessing)</h1>
+<p>Affinché i casi di studio originali appena descritti potessero essere
+formalmente analizzati da <strong>Descartes</strong>, è stato necessario
+un processo di traduzione e “abbassamento” (<em>lowering</em>) del
+codice Java. I verificatori basati su SMT solver (come
+<strong>Z3</strong>, che funge da backend per Descartes) possiedono
+limitazioni intrinseche nella gestione di strutture dati complesse.</p>
+<p>Pertanto, le versioni dei file effettivamente fornite a Descartes
+(situate al di fuori della cartella <code>originali</code>) sono state
+modificate seguendo queste stringenti premesse:</p>
+<ol type="1">
+<li><strong>Rimozione della Java Standard Library
+(<code>java.util.*</code>):</strong> Costrutti come <code>List</code>,
+<code>Arrays.asList</code>, <code>Date</code> o collezioni complesse
+sono stati eliminati. I metodi di libreria standard portano a una
+drastica “esplosione dello spazio degli stati” durante l’esecuzione
+simbolica o l’analisi statica.</li>
+<li><strong>Abbassamento dei Tipi Complessi (Primitive
+Lowering):</strong>
+<ul>
+<li>Le classi complesse come <code>String</code> sono state soppiantate
+da semplici variabili primitive <code>int</code>. Ad esempio, invece di
+confrontare due stringhe testuali o usare
+<code>equalsIgnoreCase()</code>, il confronto viene simulato tramite
+valori interi numerici (es. <code>value</code> e <code>-value</code> per
+imitare le differenze tra maiuscole e minuscole).</li>
+<li>Tutti i tipi o i <em>flag</em> booleani complessi sono stati
+tradotti in variabili <code>int</code> (0 e 1) per assecondare la
+tipizzazione del verificatore.</li>
+</ul></li>
+<li><strong>Srotolamento e Rimozione degli Array
+(<code>ArrayType</code>):</strong> Gli array (es. <code>int[]</code> per
+definire liste fisse di priorità) non sono supportati in modo nativo e
+provocano fallimenti immediati di analisi
+(<code>not supported RefType</code>). Le iterazioni su queste strutture
+sono state “srotolate” (<em>loop unrolling</em>) manualmente,
+convertendo un ciclo su array in una nuda sequenza di clausole
+<code>if</code>.</li>
+<li><strong>Semplificazione degli Operatori Logici Compositi:</strong>
+Le condizioni annidate contenenti operatori logici come l’OR booleano
+(<code>||</code>) possono occasionalmente confondere le regole di
+traduzione del solver Z3 (causando errori di <em>Sort mismatch</em> tra
+<code>Bool</code> e <code>Int</code>). Per prevenire ciò, le logiche
+booleane composte sono state scisse in blocchi condizionali sequenziali
+rigidi (solo interi gestiti tramite <code>if</code>).</li>
+</ol>
+<p>Questo processo di <em>preprocessing</em> e <em>stripping</em>
+assicura che Descartes debba focalizzarsi ed analizzare esclusivamente
+la <strong>pura struttura logico-matematica</strong> dell’iper-proprietà
+relazionale, senza che l’analisi venga compromessa o “impallata” dalle
+complessità architetturali intrinseche del linguaggio Java.</p>
+<hr />
+<h1 id="confronto-tra-random-generator-e-descartes">5. Confronto tra
+Random Generator e Descartes</h1>
+<p>Una fase cruciale della valutazione consiste nel confrontare i
+risultati ottenuti tramite tecniche empiriche di <strong>Random
+Testing</strong> (generazione casuale di input, come <em>Property-Based
+Testing</em> o Fuzzing) con i risultati della <strong>Verifica
+Formale</strong> fornita da <strong>Descartes</strong> (basata su SMT
+solving).</p>
+<h3 id="generazione-casuale-random-generator">5.1 Generazione Casuale
+(Random Generator)</h3>
+<ul>
+<li><strong>Punti di Forza (Scalabilità e Flessibilità):</strong> Il
+vantaggio principale del random testing è la sua natura
+<em>out-of-the-box</em>. Può analizzare direttamente i file nella
+cartella <code>originali</code>, ingerendo nativamente tipi complessi
+come <code>String</code>, <code>java.util.List</code> o operatori logici
+avanzati, senza necessitare di alcun preprocessing. Può eseguire milioni
+di test in pochissimo tempo.</li>
+<li><strong>Punti di Debolezza (Incompletezza):</strong> L’analisi
+casuale è intrinsecamente imperfetta. Non può <strong>mai</strong>
+dimostrare matematicamente l’assenza di violazioni (manca di
+<em>Soundness</em> formale). Inoltre, per bug relazionali molto
+specifici (es. il tie-breaker fallato in <code>ContainerBuggy</code> o
+il caso <code>== 0</code> saltato in <code>TimeBuggy</code>), la
+probabilità che il generatore estragga casualmente le tre o quattro
+esatte variabili identiche per far scattare la violazione è
+infinitesimale (il classico problema dell’ago nel pagliaio). Questo
+genera <strong>falsi negativi</strong>: il tool riferisce che la
+proprietà è rispettata solo perché non ha avuto la fortuna di pescare
+l’input scatenante.</li>
+</ul>
+<h3 id="descartes-verifica-formale-simbolica">5.2 Descartes (Verifica
+Formale Simbolica)</h3>
+<ul>
+<li><strong>Punti di Forza (Completezza ed Esaustività):</strong>
+Descartes analizza lo spazio degli stati in modo simbolico e totale. Se
+certifica che la 2-safety o la 3-safety è rispettata, si ha una garanzia
+matematica assoluta. Se esiste una falla, per quanto improbabile, l’SMT
+solver troverà deterministicamente il controesempio (Completeness),
+garantendo zero falsi negativi sui bug logici del comparatore.</li>
+<li><strong>Punti di Debolezza (State Space Explosion e
+Usabilità):</strong> Come visto nella Sezione 4, il costo
+dell’esaustività è l’intolleranza verso le normali pratiche di
+programmazione Java. I file vanno letteralmente “svuotati” e ridotti ai
+minimi termini per evitare il blocco del solver Z3. Inoltre, il consumo
+di risorse esplode vertiginosamente quando si passa dalla 2-Safety alla
+3-Safety (Transitività), poiché il sistema deve tenere traccia e
+risolvere vincoli su ben tre esecuzioni parallele del programma,
+allungando a dismisura i tempi di verifica.</li>
+</ul>
+<p><strong>Conclusioni:</strong> Il confronto mette in luce il classico
+trade-off dell’ingegneria del software. Da una parte, il <strong>Random
+Generator</strong> brilla per velocità e compatibilità con il codice del
+mondo reale, ma fallisce miseramente nel trovare “corner cases”
+relazionali complessi. Dall’altra, <strong>Descartes</strong> offre una
+certezza formale e chirurgica, ma a patto di dover testare un “modello
+astratto e semplificato” (i tipi primitivi) piuttosto che il codice
+originale di produzione.</p>

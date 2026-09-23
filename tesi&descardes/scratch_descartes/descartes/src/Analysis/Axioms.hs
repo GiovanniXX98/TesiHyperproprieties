@@ -4,6 +4,7 @@
 -------------------------------------------------------------------------------
 
 module Analysis.Axioms where
+import Control.Monad (foldM)
 
 
 import Analysis.Properties

@@ -4,6 +4,7 @@
 -- Copyright :  (c) 2015 Marcelo Sousa
 -------------------------------------------------------------------------------
 module Analysis.Invariant where
+import Control.Monad (foldM)
 
 import Analysis.Engine
 import Analysis.Types

@@ -5,6 +5,7 @@
 -- Implements a strong-conditional calculus
 -------------------------------------------------------------------------------
 module Analysis.Hoare where
+import Control.Monad (foldM)
 
 import Analysis.Engine
 import Analysis.Axioms

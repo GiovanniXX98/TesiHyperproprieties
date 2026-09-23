@@ -9,7 +9,7 @@ import java.lang.reflect.Method;
 import java.util.Random;
 
 public class MonotonicityTestGenerator {
-    private static final String FILE_NAME = "test_results_monotonicity.txt";
+    private static final String FILE_NAME = "tesi/domain/test_results_monotonicity.txt";
     private static final Random random = new Random();
 
     public static void runTests(int iterations) {

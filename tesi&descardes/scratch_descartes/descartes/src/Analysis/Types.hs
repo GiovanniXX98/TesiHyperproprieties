@@ -4,6 +4,7 @@
 -- Copyright :  (c) 2015 Marcelo Sousa
 -------------------------------------------------------------------------------
 module Analysis.Types where
+import Control.Monad (foldM)
 
 import Control.Monad.State.Strict
 import Control.Monad.ST.Safe

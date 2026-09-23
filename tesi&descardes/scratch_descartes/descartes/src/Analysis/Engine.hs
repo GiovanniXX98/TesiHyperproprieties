@@ -10,6 +10,7 @@ import Analysis.Types
 import Analysis.Util
 
 import Control.Monad.State.Strict
+import Control.Monad (foldM)
 import Data.Map (Map)
 import Data.Maybe
 

@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.Random;
 
 public class AntisymmetryTestGenerator {
-    private static final String FILE_NAME = "test_results_antisymmetry.txt";
+    private static final String FILE_NAME = "tesi/domain/test_results_antisymmetry.txt";
     private static final Random random = new Random();
 
     public static void runTests(int iterations) {

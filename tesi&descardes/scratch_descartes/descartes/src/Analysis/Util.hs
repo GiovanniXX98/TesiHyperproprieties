@@ -4,6 +4,7 @@
 -- Copyright :  (c) 2015 Marcelo Sousa
 -------------------------------------------------------------------------------
 module Analysis.Util where
+import Control.Monad (foldM)
 
 import Data.Map (Map)
 import qualified Data.Map as M
