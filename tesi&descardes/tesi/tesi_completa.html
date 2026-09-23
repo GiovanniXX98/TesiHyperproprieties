@@ -249,15 +249,15 @@ id="toc-caso-di-studio-monotonia-e-transitività">6. Caso di Studio:
 Monotonia e Transitività</a>
 <ul>
 <li><a
-href="#la-gerarchia-geometrica-e-metrica-figure-e-comparazionestringa-domain.monotonia"
-id="toc-la-gerarchia-geometrica-e-metrica-figure-e-comparazionestringa-domain.monotonia">6.1
-La Gerarchia Geometrica e Metrica: <code>Figure</code> e
+href="#monotonia-strutturale-e-metrica-figure-e-comparazionestringa-domain.monotonia"
+id="toc-monotonia-strutturale-e-metrica-figure-e-comparazionestringa-domain.monotonia">6.1
+Monotonia Strutturale e Metrica: <code>Figure</code> e
 <code>ComparazioneStringa</code> (<code>domain.monotonia</code>)</a>
 <ul>
 <li><a href="#contesto-e-caso-duso-10"
 id="toc-contesto-e-caso-duso-10">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-della-violazione-10"
-id="toc-analisi-della-violazione-10">Analisi della Violazione</a></li>
+<li><a href="#analisi-delle-violazioni"
+id="toc-analisi-delle-violazioni">Analisi delle Violazioni</a></li>
 </ul></li>
 <li><a href="#leffetto-fiscale-taxbracket-domain.monotonia"
 id="toc-leffetto-fiscale-taxbracket-domain.monotonia">6.2 L’Effetto
@@ -265,8 +265,8 @@ Fiscale: <code>TaxBracket</code> (<code>domain.monotonia</code>)</a>
 <ul>
 <li><a href="#contesto-e-caso-duso-11"
 id="toc-contesto-e-caso-duso-11">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-della-violazione-11"
-id="toc-analisi-della-violazione-11">Analisi della Violazione</a></li>
+<li><a href="#analisi-della-violazione-10"
+id="toc-analisi-della-violazione-10">Analisi della Violazione</a></li>
 </ul></li>
 <li><a href="#strutture-dati-e-transitività-3-safety"
 id="toc-strutture-dati-e-transitività-3-safety">6.3 Strutture Dati e
@@ -278,8 +278,8 @@ Vettori e Prefissi: <code>ArrayInt</code>
 <ul>
 <li><a href="#contesto-e-caso-duso-12"
 id="toc-contesto-e-caso-duso-12">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-della-violazione-12"
-id="toc-analisi-della-violazione-12">Analisi della Violazione</a></li>
+<li><a href="#analisi-della-violazione-11"
+id="toc-analisi-della-violazione-11">Analisi della Violazione</a></li>
 </ul></li>
 <li><a
 href="#nodi-di-grafo-e-chiavi-prioritarie-node-domain2domain3.transitivita"
@@ -289,8 +289,8 @@ Nodi di Grafo e Chiavi Prioritarie: <code>Node</code>
 <ul>
 <li><a href="#contesto-e-caso-duso-13"
 id="toc-contesto-e-caso-duso-13">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-della-violazione-13"
-id="toc-analisi-della-violazione-13">Analisi della Violazione</a></li>
+<li><a href="#analisi-della-violazione-12"
+id="toc-analisi-della-violazione-12">Analisi della Violazione</a></li>
 <li><a href="#la-soluzione-architetturale-corretta"
 id="toc-la-soluzione-architetturale-corretta">La Soluzione
 Architetturale Corretta</a></li>
@@ -303,8 +303,8 @@ Mani di Carte e Spareggi Gerarchici: <code>PokerHand</code>
 <ul>
 <li><a href="#contesto-e-caso-duso-14"
 id="toc-contesto-e-caso-duso-14">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-della-violazione-14"
-id="toc-analisi-della-violazione-14">Analisi della Violazione</a></li>
+<li><a href="#analisi-della-violazione-13"
+id="toc-analisi-della-violazione-13">Analisi della Violazione</a></li>
 </ul></li>
 <li><a
 href="#normalizzazione-e-wildcard-nei-cookie-di-rete-defaultcookie-domain2domain3.transitivita"
@@ -315,8 +315,8 @@ Normalizzazione e Wildcard nei Cookie di Rete:
 <ul>
 <li><a href="#contesto-e-caso-duso-15"
 id="toc-contesto-e-caso-duso-15">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-della-violazione-15"
-id="toc-analisi-della-violazione-15">Analisi della Violazione</a></li>
+<li><a href="#analisi-della-violazione-14"
+id="toc-analisi-della-violazione-14">Analisi della Violazione</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#caso-di-studio-determinismo-e-idempotenza"
@@ -331,8 +331,8 @@ Il Pericolo della Casualità: <code>OrderTrackingId</code> e
 <ul>
 <li><a href="#contesto-e-caso-duso-16"
 id="toc-contesto-e-caso-duso-16">Contesto e Caso d’Uso</a></li>
-<li><a href="#analisi-delle-violazioni"
-id="toc-analisi-delle-violazioni">Analisi delle Violazioni</a></li>
+<li><a href="#analisi-delle-violazioni-1"
+id="toc-analisi-delle-violazioni-1">Analisi delle Violazioni</a></li>
 </ul></li>
 <li><a
 href="#ordine-e-hashing-canonicaljson-e-statehasher-domain.determinismo"
@@ -1151,28 +1151,76 @@ sega” (cliff-effects), in cui piccoli incrementi nell’input causano
 improvvisi crolli nell’output. Questo è disastroso per algoritmi di
 ricerca binaria, calcoli finanziari e motori di inferenza.</p>
 <h2
-id="la-gerarchia-geometrica-e-metrica-figure-e-comparazionestringa-domain.monotonia">6.1
-La Gerarchia Geometrica e Metrica: <code>Figure</code> e
+id="monotonia-strutturale-e-metrica-figure-e-comparazionestringa-domain.monotonia">6.1
+Monotonia Strutturale e Metrica: <code>Figure</code> e
 <code>ComparazioneStringa</code> (<code>domain.monotonia</code>)</h2>
 <h3 id="contesto-e-caso-duso-10">Contesto e Caso d’Uso</h3>
-<p>Nei motori grafici (o nei GIS, Sistemi Informativi Territoriali), gli
-oggetti geometrici possiedono dimensioni scalabili: l’aspettativa
-matematica e fisica è che se aumento la dimensione lineare di una
-figura, l’area della figura aumenterà in modo monotono. Parallelamente,
-nei motori di ricerca testuale e bioinformatica, il calcolo della
-distanza tra sequenze (es. distanza metrica tra stringhe) deve
-preservare la monotonia al crescere progressivo della lunghezza del
-testo.</p>
-<h3 id="analisi-della-violazione-10">Analisi della Violazione</h3>
-<p>Nelle classi <code>FigureBuggy</code>, l’implementazione del calcolo
-dell’area è alterata da logiche di business arbitrarie: superata una
-certa soglia <code>MAX_ALLOWED</code>, viene applicato un dimezzamento
-arbitrario che infrange la monotonia dell’area. Nella classe
-<code>ComparazioneStringa</code>, analizzata progressivamente
-aggiungendo caratteri con passo <span class="math inline">+1</span>, la
-versione fallata perde l’informazione metrica fondamentale rispetto
-all’oracolo safe, producendo distorsioni dove una stringa con prefisso
-comune più lungo viene valutata come meno affine di una più corta.</p>
+<p>La monotonia trova applicazione non solo nelle funzioni matematiche,
+ma anche nelle proprietà strutturali e metriche dei programmi orientati
+agli oggetti: 1. <strong>Monotonia Strutturale della Gerarchia
+(<code>Figure</code>)</strong>: Nei sistemi a oggetti, un principio
+fondamentale del subtyping è che scendendo lungo una catena di
+ereditarietà (<span
+class="math inline"><em>C</em><sub>1</sub> ≤ <em>C</em><sub>2</sub> ≤ <em>C</em><sub>3</sub></span>),
+la sottoclasse debba estendere e arricchire l’interfaccia pubblica della
+superclasse. Il conteggio dei metodi esposti deve pertanto crescere in
+modo monotono (<span
+class="math inline">|Metodi(<em>C</em><sub>1</sub>)| ≤ |Metodi(<em>C</em><sub>2</sub>)| ≤ |Metodi(<em>C</em><sub>3</sub>)|</span>).
+2. <strong>Monotonia Metrica
+(<code>ComparazioneStringa</code>)</strong>: Nell’analisi testuale e
+bioinformatica, il calcolo della distanza relativa tra sequenze deve
+preservare la metrica esatta proporzionalmente alla variazione
+incrementale della lunghezza del testo.</p>
+<h3 id="analisi-delle-violazioni">Analisi delle Violazioni</h3>
+<p>Il test generator <code>MonotonicityTestGenerator</code> valuta
+questi contratti mediante due benchmark mirati:</p>
+<ul>
+<li><strong>Ispezione Strutturale dei Metodi (<code>Figure1..3</code> vs
+<code>Figurebuggy1..3</code>)</strong>:
+<ul>
+<li><strong>Gerarchia Corretta (<code>Figure1</code> <span
+class="math inline">→</span> <code>Figure2</code> <span
+class="math inline">→</span> <code>Figure3</code>)</strong>:
+<code>Figure1</code> dichiara 1 metodo pubblico (<code>m1()</code>).
+<code>Figure2</code> estende <code>Figure1</code> aggiungendo
+<code>m2()</code> (portando i metodi ereditati a 2).
+<code>Figure3</code> estende <code>Figure2</code> aggiungendo
+<code>m3()</code> (portando i metodi a 3). Il conteggio cresce in modo
+strettamente monotono (<span class="math inline">1 ≤ 2 ≤ 3</span>),
+rispettando l’estensione dell’interfaccia comportamentale
+(<code>[PASS]</code>).</li>
+<li><strong>Gerarchia Buggy (<code>Figurebuggy1</code> <span
+class="math inline">→</span> <code>Figurebuggy2</code> <span
+class="math inline">→</span> <code>Figurebuggy3</code>)</strong>: La
+superclasse <code>Figurebuggy1</code> definisce disordinatamente ben
+<strong>8 metodi pubblici</strong> (5 metodi statici ausiliari
+<code>s1()</code>..<code>s5()</code> e 3 metodi d’istanza
+<code>m1()</code>..<code>m3()</code>). Le classi derivate
+<code>Figurebuggy2</code> e <code>Figurebuggy3</code> si limitano
+unicamente a effettuare l’override di <code>m2()</code> e
+<code>m3()</code>, senza introdurre alcuna nuova firma. Se analizziamo
+il conteggio dei metodi dichiarati tramite reflection
+(<code>countDeclaredPublicMethods</code>), si osserva un crollo brusco
+da 8 a 1 (<span class="math inline">8 → 1 → 1</span>), violando la
+monotonia (<span class="math inline">8 ≰ 1</span>). Inoltre, le classi
+figlie falliscono l’estensione comportamentale stretta, configurandosi
+come un tipico anti-pattern architetturale.</li>
+</ul></li>
+<li><strong>Compressione Metrica (<code>ComparazioneStringa</code> vs
+<code>ComparazioneStringaBuggy</code>)</strong>:
+<ul>
+<li>Nella versione corretta, <code>compareTo</code> restituisce la
+differenza esatta delle lunghezze
+(<code>this.valore.length() - other.valore.length()</code>), preservando
+la gradazione metrica lineare al crescere del testo.</li>
+<li>Nella versione <code>ComparazioneStringaBuggy</code>, il metodo
+normalizza bruscamente l’uscita tramite
+<code>Integer.compare(...)</code>, restituendo solo l’insieme discreto
+<span class="math inline">{−1, 0, 1}</span>. Questa compressione
+distrugge l’informazione metrica fondamentale rispetto all’oracolo,
+producendo un collasso della magnitudo della distanza.</li>
+</ul></li>
+</ul>
 <h2 id="leffetto-fiscale-taxbracket-domain.monotonia">6.2 L’Effetto
 Fiscale: <code>TaxBracket</code> (<code>domain.monotonia</code>)</h2>
 <h3 id="contesto-e-caso-duso-11">Contesto e Caso d’Uso</h3>
@@ -1181,7 +1229,7 @@ Fiscale: <code>TaxBracket</code> (<code>domain.monotonia</code>)</h2>
 per il software che lo gestisce) è che guadagnare di più al lordo non
 deve mai portare a guadagnare di meno al netto. È la definizione
 matematica della monotonia.</p>
-<h3 id="analisi-della-violazione-11">Analisi della Violazione</h3>
+<h3 id="analisi-della-violazione-10">Analisi della Violazione</h3>
 <p>Nella classe <code>TaxBracketBuggy</code>, anziché calcolare le tasse
 per scaglioni progressivi (tassando solo la quota eccedente), lo
 sviluppatore applica un’aliquota fissa sull’intero importo appena si
@@ -1215,7 +1263,7 @@ Vettori e Prefissi: <code>ArrayInt</code>
 immutabile confrontabile lessicograficamente. Viene adoperata in
 librerie matematiche, indici multidimensionali e motori di ordinamento
 per chiavi composte.</p>
-<h3 id="analisi-della-violazione-12">Analisi della Violazione</h3>
+<h3 id="analisi-della-violazione-11">Analisi della Violazione</h3>
 <p>La versione <code>ArrayIntBuggy</code> esamina gli elementi appaiati
 solo fino alla lunghezza dell’array più corto (<code>minLen</code>):</p>
 <div class="sourceCode" id="cb6"><pre
@@ -1255,7 +1303,7 @@ ogni elemento è rappresentato da un <code>Node</code>. Un nodo incapsula
 un identificatore univoco (<code>id</code>), un flag booleano di
 validità della chiave (<code>hasKey</code>) e un livello di ordinamento
 (<code>order</code>).</p>
-<h3 id="analisi-della-violazione-13">Analisi della Violazione</h3>
+<h3 id="analisi-della-violazione-12">Analisi della Violazione</h3>
 <p>In <code>NodeBuggy</code>, la logica del comparatore gestisce le
 assenze di chiave in modo permissivo:</p>
 <div class="sourceCode" id="cb7"><pre
@@ -1312,7 +1360,7 @@ di confronto valuta la gerarchia delle combinazioni: Poker
 (<code>highCard</code>). Le mani prive di una combinazione assegnano
 valore convenzionale <span class="math inline">−1</span> ai relativi
 campi.</p>
-<h3 id="analisi-della-violazione-14">Analisi della Violazione</h3>
+<h3 id="analisi-della-violazione-13">Analisi della Violazione</h3>
 <p>In <code>PokerHandBuggy</code>, la logica di spareggio per il Full
 House commette un errore fatale nell’istruzione condizionale:</p>
 <div class="sourceCode" id="cb9"><pre
@@ -1346,7 +1394,7 @@ Normalizzazione e Wildcard nei Cookie di Rete:
 <p>Nei framework HTTP (come Netty o servlet engine), i cookie di
 sessione conformi a RFC 6265 richiedono il controllo di equivalenza su
 nome, path e dominio associato.</p>
-<h3 id="analisi-della-violazione-15">Analisi della Violazione</h3>
+<h3 id="analisi-della-violazione-14">Analisi della Violazione</h3>
 <p>In <code>DefaultCookieBuggy</code>, quando un cookie non specifica
 esplicitamente il dominio (<code>domain == null</code>), il metodo
 <code>equals</code> lo interpreta come una corrispondenza
@@ -1396,7 +1444,7 @@ permettere al cliente di seguire la spedizione. In ambito crittografico,
 un <code>SeedGenerator</code> serve a inizializzare i generatori
 pseudocasuali in modo deterministico (se fornisco lo stesso seed, voglio
 la stessa sequenza).</p>
-<h3 id="analisi-delle-violazioni">Analisi delle Violazioni</h3>
+<h3 id="analisi-delle-violazioni-1">Analisi delle Violazioni</h3>
 <ul>
 <li>In <code>OrderTrackingIdBuggy</code>, il metodo
 <code>hashCode()</code> non è deterministico rispetto all’invocazione di
@@ -1642,55 +1690,55 @@ SignedDoc</strong></td>
 <tr>
 <td style="text-align: left;"><strong>TaxBracket</strong></td>
 <td style="text-align: center;">Monotonia</td>
-<td style="text-align: center;"><strong>80.00%</strong> (int.)</td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><strong>80.00%</strong> (int.)</td>
-<td style="text-align: center;"><strong>0.0000%</strong></td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;">32.87%</td>
+<td style="text-align: center;"><strong>100.00%</strong></td>
+<td style="text-align: center;"><strong>0.0040%</strong></td>
 <td style="text-align: center;"><strong>0 / 100.000</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ComparazioneStringa</strong></td>
 <td style="text-align: center;">Monotonia</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;">3.65%</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
 <td style="text-align: center;"><strong>0 / 100.000</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>OrderTrackingId</strong></td>
 <td style="text-align: center;">Determinismo</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;">16.65%</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
 <td style="text-align: center;"><strong>0 / 100.000</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>CanonicalJson</strong></td>
 <td style="text-align: center;">Determinismo</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;">16.85%</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
 <td style="text-align: center;"><strong>0 / 100.000</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>SeedGenerator</strong></td>
 <td style="text-align: center;">Determinismo</td>
-<td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
-<td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>99.88%</strong></td>
+<td style="text-align: center;">33.21%</td>
+<td style="text-align: center;"><strong>99.98%</strong></td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
 <td style="text-align: center;"><strong>0 / 100.000</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>StateHasher</strong></td>
 <td style="text-align: center;">Determinismo</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;">16.70%</td>
 <td style="text-align: center;"><strong>100.00%</strong></td>
-<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>0.0000%</strong></td>
 <td style="text-align: center;"><strong>0 / 100.000</strong></td>
 </tr>
 <tr>
@@ -1873,7 +1921,7 @@ cieco”) su domini di input ampi (<span
 class="math inline">10<sup>6</sup></span> valori possibili), la
 percentuale di bug rilevati <strong>crolla a <span
 class="math inline">0.0000%</span></strong> (o al più <span
-class="math inline">0.0010%</span> per rare collisioni fortuite). Ad
+class="math inline">0.0040%</span> per rare collisioni fortuite). Ad
 esempio:
 <ul>
 <li>In <code>PaymentGateway</code>, inviando chiavi casuali
@@ -1888,10 +1936,67 @@ bug rilevati.</li>
 <li>In <code>DefaultCookie</code> e <code>ArrayInt</code>, l’estrazione
 casuale di tre oggetti non soddisfa mai contemporaneamente i requisiti
 di prefisso o di wildcard nullo, mascherando integralmente il difetto di
-transitività. L’operatore umano che si fidasse di un test runner
-dinamico non guidato otterrebbe un ingannevole responso
-<strong>PASS</strong>, esponendo il sistema in produzione a bug
-critici.</li>
+transitività.</li>
+<li>In <code>TaxBracket</code>, se il campionamento casuale si estende
+su un dominio ampio (<span class="math inline">0 − 1.000.000€</span>),
+la probabilità che due redditi casuali <span
+class="math inline"><em>x</em><sub>1</sub> ≤ <em>x</em><sub>2</sub></span>
+cadano a cavallo dello scatto d’aliquota producendo un’inversione di
+reddito netto (<span
+class="math inline"><em>n</em><em>e</em><em>t</em>(<em>x</em><sub>1</sub>) &gt; <em>n</em><em>e</em><em>t</em>(<em>x</em><sub>2</sub>)</span>)
+è appena dello <strong><span class="math inline">0.0040%</span></strong>
+(soli 4 casi su 100.000), simulando una falsa conformità. Al contrario,
+concentrando il fuzzing non guidato in un intorno ristretto della soglia
+critica (<span class="math inline">[9.000€, 11.000€]</span>), il tasso
+di intercettazione in cieco sale al <strong><span
+class="math inline">32.87%</span></strong>, mentre la generazione ideale
+guidata garantisce il <strong><span
+class="math inline">100.00%</span></strong> sia nello spazio ristretto
+che in quello ampio.</li>
+<li>In <code>ComparazioneStringa</code>, l’oracolo verifica la monotonia
+della metrica delle distanze relative su tre tracce (<span
+class="math inline">3</span>-safety): <span
+class="math inline">⟨<em>l</em><em>e</em><em>n</em>(<em>s</em><sub>1</sub>) &lt; <em>l</em><em>e</em><em>n</em>(<em>s</em><sub>2</sub>) &lt; <em>l</em><em>e</em><em>n</em>(<em>s</em><sub>3</sub>)⟩ ⟹ ⟨|<em>d</em><em>i</em><em>s</em><em>t</em>(<em>s</em><sub>1</sub>, <em>s</em><sub>3</sub>)| &gt; |<em>d</em><em>i</em><em>s</em><em>t</em>(<em>s</em><sub>1</sub>, <em>s</em><sub>2</sub>)|⟩</span>.
+In cieco su spazio ampio (fuzzing ingenuo con token o stringhe casuali
+di lunghezza omogenea), la precondizione <span
+class="math inline"><em>l</em><em>e</em><em>n</em>(<em>s</em><sub>1</sub>) &lt; <em>l</em><em>e</em><em>n</em>(<em>s</em><sub>2</sub>) &lt; <em>l</em><em>e</em><em>n</em>(<em>s</em><sub>3</sub>)</span>
+non si attiva mai (<strong><span
+class="math inline">0.0000%</span></strong>, Falso Negativo). In cieco
+ristretto con lunghezze casuali in <span
+class="math inline">{1, 2, 3}</span>, la combinazione d’ordine si
+verifica solo con probabilità combinatoria teorica <span
+class="math inline">1/3<sup>3</sup> = 1/27 ≈ 3.70%</span>, intercettando
+il bug esattamente nel <strong><span
+class="math inline">3.65%</span></strong> dei casi. Nel test ideale
+guidato, invece, il difetto di compressione metrica a <span
+class="math inline">{−1, 0, 1}</span> viene rilevato stabilmente al
+<strong><span class="math inline">100.00%</span></strong>.</li>
+<li>Nei benchmark di <strong>Determinismo</strong>
+(<code>SeedGenerator</code>, <code>StateHasher</code>,
+<code>OrderTrackingId</code>, <code>CanonicalJson</code>), l’assenza di
+guida relazionale porta al totale mascheramento del difetto su domini
+ampi: estraendo coppie indipendenti in <span
+class="math inline">[0, 1.000.000]</span>, la probabilità di collisione
+spontanea dell’input è dell’ordine di <span
+class="math inline">10<sup>−6</sup></span> o <span
+class="math inline">10<sup>−12</sup></span>, portando a uno
+<strong><span class="math inline">0.0000%</span></strong> di bug
+rilevati (<strong>Falso Negativo</strong>). Restringendo il dominio a
+<span class="math inline">2</span> o <span class="math inline">3</span>
+valori discreti (cieco ristretto), le collisioni accidentali emergono in
+accordo con la probabilità combinatoria teorica (<span
+class="math inline">33.21%</span> in <code>SeedGenerator</code> per
+<span class="math inline"><em>P</em> = 1/3</span>, <span
+class="math inline">16.70%</span> in <code>StateHasher</code> per <span
+class="math inline"><em>P</em> = 1/6</span>, <span
+class="math inline">16.85%</span> in <code>CanonicalJson</code> e <span
+class="math inline">16.65%</span> in <code>OrderTrackingId</code>),
+mentre l’oracolo ideale cattura le violazioni stabilmente con tassi
+compresi tra il <strong><span class="math inline">99.88%</span> e il
+<span class="math inline">100.00%</span></strong>. L’operatore umano che
+si fidasse di un test runner dinamico non guidato otterrebbe un
+ingannevole responso <strong>PASS</strong>, esponendo il sistema in
+produzione a bug critici.</li>
 </ul></li>
 <li><strong>Il Caso Speciale di <code>Node</code></strong>: Nel
 benchmark <code>Node</code>, il tasso di cattura in cieco su spazio

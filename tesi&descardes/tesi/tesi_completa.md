@@ -297,14 +297,23 @@ $$ \langle x_1 \le x_2 \rangle\; f(x_1) \times f(x_2) \; \langle f(x_1) \le f(x_
 
 I fallimenti della monotonia introducono comportamenti a "dente di sega" (cliff-effects), in cui piccoli incrementi nell'input causano improvvisi crolli nell'output. Questo è disastroso per algoritmi di ricerca binaria, calcoli finanziari e motori di inferenza.
 
-## 6.1 La Gerarchia Geometrica e Metrica: `Figure` e `ComparazioneStringa` (`domain.monotonia`)
+## 6.1 Monotonia Strutturale e Metrica: `Figure` e `ComparazioneStringa` (`domain.monotonia`)
 
 ### Contesto e Caso d'Uso
-Nei motori grafici (o nei GIS, Sistemi Informativi Territoriali), gli oggetti geometrici possiedono dimensioni scalabili: l'aspettativa matematica e fisica è che se aumento la dimensione lineare di una figura, l'area della figura aumenterà in modo monotono. Parallelamente, nei motori di ricerca testuale e bioinformatica, il calcolo della distanza tra sequenze (es. distanza metrica tra stringhe) deve preservare la monotonia al crescere progressivo della lunghezza del testo.
+La monotonia trova applicazione non solo nelle funzioni matematiche, ma anche nelle proprietà strutturali e metriche dei programmi orientati agli oggetti:
+1. **Monotonia Strutturale della Gerarchia (`Figure`)**: Nei sistemi a oggetti, un principio fondamentale del subtyping è che scendendo lungo una catena di ereditarietà ($C_1 \le C_2 \le C_3$), la sottoclasse debba estendere e arricchire l'interfaccia pubblica della superclasse. Il conteggio dei metodi esposti deve pertanto crescere in modo monotono ($|\text{Metodi}(C_1)| \le |\text{Metodi}(C_2)| \le |\text{Metodi}(C_3)|$).
+2. **Monotonia Metrica (`ComparazioneStringa`)**: Nell'analisi testuale e bioinformatica, il calcolo della distanza relativa tra sequenze deve preservare la metrica esatta proporzionalmente alla variazione incrementale della lunghezza del testo.
 
-### Analisi della Violazione
-Nelle classi `FigureBuggy`, l'implementazione del calcolo dell'area è alterata da logiche di business arbitrarie: superata una certa soglia `MAX_ALLOWED`, viene applicato un dimezzamento arbitrario che infrange la monotonia dell'area.
-Nella classe `ComparazioneStringa`, analizzata progressivamente aggiungendo caratteri con passo $+1$, la versione fallata perde l'informazione metrica fondamentale rispetto all'oracolo safe, producendo distorsioni dove una stringa con prefisso comune più lungo viene valutata come meno affine di una più corta.
+### Analisi delle Violazioni
+Il test generator `MonotonicityTestGenerator` valuta questi contratti mediante due benchmark mirati:
+
+* **Ispezione Strutturale dei Metodi (`Figure1..3` vs `Figurebuggy1..3`)**:
+  - **Gerarchia Corretta (`Figure1` $\to$ `Figure2` $\to$ `Figure3`)**: `Figure1` dichiara 1 metodo pubblico (`m1()`). `Figure2` estende `Figure1` aggiungendo `m2()` (portando i metodi ereditati a 2). `Figure3` estende `Figure2` aggiungendo `m3()` (portando i metodi a 3). Il conteggio cresce in modo strettamente monotono ($1 \le 2 \le 3$), rispettando l'estensione dell'interfaccia comportamentale (`[PASS]`).
+  - **Gerarchia Buggy (`Figurebuggy1` $\to$ `Figurebuggy2` $\to$ `Figurebuggy3`)**: La superclasse `Figurebuggy1` definisce disordinatamente ben **8 metodi pubblici** (5 metodi statici ausiliari `s1()`..`s5()` e 3 metodi d'istanza `m1()`..`m3()`). Le classi derivate `Figurebuggy2` e `Figurebuggy3` si limitano unicamente a effettuare l'override di `m2()` e `m3()`, senza introdurre alcuna nuova firma. Se analizziamo il conteggio dei metodi dichiarati tramite reflection (`countDeclaredPublicMethods`), si osserva un crollo brusco da 8 a 1 ($8 \to 1 \to 1$), violando la monotonia ($8 \not\le 1$). Inoltre, le classi figlie falliscono l'estensione comportamentale stretta, configurandosi come un tipico anti-pattern architetturale.
+* **Compressione Metrica (`ComparazioneStringa` vs `ComparazioneStringaBuggy`)**:
+  - Nella versione corretta, `compareTo` restituisce la differenza esatta delle lunghezze (`this.valore.length() - other.valore.length()`), preservando la gradazione metrica lineare al crescere del testo.
+  - Nella versione `ComparazioneStringaBuggy`, il metodo normalizza bruscamente l'uscita tramite `Integer.compare(...)`, restituendo solo l'insieme discreto $\{-1, 0, 1\}$. Questa compressione distrugge l'informazione metrica fondamentale rispetto all'oracolo, producendo un collasso della magnitudo della distanza.
+
 
 ## 6.2 L'Effetto Fiscale: `TaxBracket` (`domain.monotonia`)
 
@@ -501,12 +510,12 @@ I dati sperimentali raccolti dai report generati (su un totale di oltre 2.500.00
 | **CaseInsensitiveString** | Simmetria | **100.00%** | 49.78% | **100.00%** | **0.0000%** | **0 / 100.000** |
 | **DateTimestamp** | Simmetria | **100.00%** | 33.27% | **100.00%** | **0.0000%** | **0 / 100.000** |
 | **Document & SignedDoc** | Simmetria | **100.00%** | 33.43% | **100.00%** | **0.0000%** | **0 / 100.000** |
-| **TaxBracket** | Monotonia | **80.00%** (int.) | - | **80.00%** (int.) | **0.0000%** | **0 / 100.000** |
-| **ComparazioneStringa** | Monotonia | **100.00%** | - | **100.00%** | - | **0 / 100.000** |
-| **OrderTrackingId** | Determinismo | **100.00%** | - | **100.00%** | - | **0 / 100.000** |
-| **CanonicalJson** | Determinismo | **100.00%** | - | **100.00%** | - | **0 / 100.000** |
-| **SeedGenerator** | Determinismo | **100.00%** | - | **100.00%** | - | **0 / 100.000** |
-| **StateHasher** | Determinismo | **100.00%** | - | **100.00%** | - | **0 / 100.000** |
+| **TaxBracket** | Monotonia | **100.00%** | 32.87% | **100.00%** | **0.0040%** | **0 / 100.000** |
+| **ComparazioneStringa** | Monotonia | **100.00%** | 3.65% | **100.00%** | **0.0000%** | **0 / 100.000** |
+| **OrderTrackingId** | Determinismo | **100.00%** | 16.65% | **100.00%** | **0.0000%** | **0 / 100.000** |
+| **CanonicalJson** | Determinismo | **100.00%** | 16.85% | **100.00%** | **0.0000%** | **0 / 100.000** |
+| **SeedGenerator** | Determinismo | **99.88%** | 33.21% | **99.98%** | **0.0000%** | **0 / 100.000** |
+| **StateHasher** | Determinismo | **100.00%** | 16.70% | **100.00%** | **0.0000%** | **0 / 100.000** |
 | **PaymentGateway** | Idempotenza | **100.00%** | 33.16% | **100.00%** | **0.0000%** | **0 / 100.000** |
 | **SimpleIterator** | Idempotenza | **100.00%** | 33.32% | **100.00%** | **0.0000%** | **0 / 100.000** |
 | **StringSanitizer** | Idempotenza | **100.00%** | 55.68% | **100.00%** | **0.0000%** | **0 / 100.000** |
@@ -539,10 +548,13 @@ Dall'analisi congiunta dei dati emergono evidenze metodologiche di grande riliev
 2. **Assenza Totale di Falsi Positivi (`Safe FP = 0`)**:
    In tutte le classi conformi alla specifica (Safe Oracles), il numero di violazioni segnalate è risultato pari a **$0 / 100.000$ ($0.0000\%$)**. Questo attesta la solidità matematica delle formule relazionali impiegate, escludendo qualsiasi anomalia o rumore nei generatori.
 3. **Crollo Sistematico nel Fuzzing Cieco su Spazio Ampio (Falsi Negativi)**:
-   Quando il fuzzer opera senza vincoli semantici ("in cieco") su domini di input ampi ($10^6$ valori possibili), la percentuale di bug rilevati **crolla a $0.0000\%$** (o al più $0.0010\%$ per rare collisioni fortuite). Ad esempio:
+   Quando il fuzzer opera senza vincoli semantici ("in cieco") su domini di input ampi ($10^6$ valori possibili), la percentuale di bug rilevati **crolla a $0.0000\%$** (o al più $0.0040\%$ per rare collisioni fortuite). Ad esempio:
    - In `PaymentGateway`, inviando chiavi casuali indipendenti, la probabilità che il fuzzer ritrasmetta per puro caso la stessa chiave è $1 / 10^6 = 0.0001\%$, facendo apparire la classe buggy come priva di addebiti duplicati.
    - In `StringSanitizer`, stringhe alfanumeriche prive di `&`, `<`, `>` non innescano mai il doppio escaping, portando a $0$ bug rilevati.
    - In `DefaultCookie` e `ArrayInt`, l'estrazione casuale di tre oggetti non soddisfa mai contemporaneamente i requisiti di prefisso o di wildcard nullo, mascherando integralmente il difetto di transitività.
+   - In `TaxBracket`, se il campionamento casuale si estende su un dominio ampio ($0 - 1.000.000€$), la probabilità che due redditi casuali $x_1 \le x_2$ cadano a cavallo dello scatto d'aliquota producendo un'inversione di reddito netto ($net(x_1) > net(x_2)$) è appena dello **$0.0040\%$** (soli 4 casi su 100.000), simulando una falsa conformità. Al contrario, concentrando il fuzzing non guidato in un intorno ristretto della soglia critica ($[9.000€, 11.000€]$), il tasso di intercettazione in cieco sale al **$32.87\%$**, mentre la generazione ideale guidata garantisce il **$100.00\%$** sia nello spazio ristretto che in quello ampio.
+   - In `ComparazioneStringa`, l'oracolo verifica la monotonia della metrica delle distanze relative su tre tracce ($3$-safety): $\langle len(s_1) < len(s_2) < len(s_3) \rangle \implies \langle |dist(s_1, s_3)| > |dist(s_1, s_2)| \rangle$. In cieco su spazio ampio (fuzzing ingenuo con token o stringhe casuali di lunghezza omogenea), la precondizione $len(s_1) < len(s_2) < len(s_3)$ non si attiva mai (**$0.0000\%$**, Falso Negativo). In cieco ristretto con lunghezze casuali in $\{1, 2, 3\}$, la combinazione d'ordine si verifica solo con probabilità combinatoria teorica $1/3^3 = 1/27 \approx 3.70\%$, intercettando il bug esattamente nel **$3.65\%$** dei casi. Nel test ideale guidato, invece, il difetto di compressione metrica a $\{-1, 0, 1\}$ viene rilevato stabilmente al **$100.00\%$**.
+   - Nei benchmark di **Determinismo** (`SeedGenerator`, `StateHasher`, `OrderTrackingId`, `CanonicalJson`), l'assenza di guida relazionale porta al totale mascheramento del difetto su domini ampi: estraendo coppie indipendenti in $[0, 1.000.000]$, la probabilità di collisione spontanea dell'input è dell'ordine di $10^{-6}$ o $10^{-12}$, portando a uno **$0.0000\%$** di bug rilevati (**Falso Negativo**). Restringendo il dominio a $2$ o $3$ valori discreti (cieco ristretto), le collisioni accidentali emergono in accordo con la probabilità combinatoria teorica ($33.21\%$ in `SeedGenerator` per $P=1/3$, $16.70\%$ in `StateHasher` per $P=1/6$, $16.85\%$ in `CanonicalJson` e $16.65\%$ in `OrderTrackingId`), mentre l'oracolo ideale cattura le violazioni stabilmente con tassi compresi tra il **$99.88\%$ e il $100.00\%$**.
    L'operatore umano che si fidasse di un test runner dinamico non guidato otterrebbe un ingannevole responso **PASS**, esponendo il sistema in produzione a bug critici.
 4. **Il Caso Speciale di `Node`**:
    Nel benchmark `Node`, il tasso di cattura in cieco su spazio ampio si stabilizza esattamente al **$12.42\%$**. Questo valore non è un'anomalia empirica, bensì riflette la probabilità teorica esatta: il bug si manifesta quando tre nodi estratti a caso formano la tripla di flag booleani $(\text{hasKey}_1=\text{true}, \text{hasKey}_2=\text{false}, \text{hasKey}_3=\text{true})$, la cui probabilità congiunta è:

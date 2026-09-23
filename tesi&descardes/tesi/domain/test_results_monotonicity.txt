@@ -1,27 +1,42 @@
-=== MONOTONICITY TEST REPORT === Tue Sep 22 18:11:19 CEST 2026
+=== MONOTONICITY TEST REPORT === Wed Sep 23 14:47:49 CEST 2026
 
 -------------------------------------------------------------
 BENCHMARK 1: TaxBracket (Safe Oracle) vs TaxBracketBuggy
 -------------------------------------------------------------
->>> FASE 1: SPAZIO RISTRETTO (Salari tra 9.990€ e 10.010€ - Alta frequenza di Cliff)
-  [Esempio Safe]  inc1=10008,00 (net=9006,40), inc2=10014,00 (net=9011,20) -> Monotono: true
-  [Esempio Buggy] inc1=10008,00 (net=8006,40), inc2=10014,00 (net=8011,20) -> Monotono: true
-  [Risultato Buggy] 27639 / 100000 (27,6390%) bug trovati (True Positive).
+>>> FASE 1: TEST 100% IDEALE RISTRETTO (Guidato sul punto critico dei 10.000€)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
   [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
 
->>> FASE 2: SPAZIO AMPIO (Salari tra 0€ e 100.000€ - Falso Negativo)
-  [Risultato Buggy] 997 / 100000 (0,9970%) bug trovati.
+>>> FASE 2: TEST 100% CIECO RISTRETTO (Campionamento non vincolato in [9.000€, 11.000€])
+  [Risultato Buggy] 32870 / 100000 (32,8700%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 3: TEST 100% IDEALE AMPIO (Guidato sulle soglie di scaglione in dominio esteso)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 4: TEST 100% CIECO AMPIO (Campionamento casuale non vincolato [0 - 1.000.000€] - Falso Negativo)
+  [Risultato Buggy] 4 / 100000 (0,0040%) bug trovati (Falso Negativo nel fuzzing cieco).
   [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
 
 -------------------------------------------------------------
 BENCHMARK 2: ComparazioneStringa (Oracolo) vs ComparazioneStringaBuggy
 -------------------------------------------------------------
->>> TEST PROGRESSIVO (Input crescenti: len1 < len2 < len3)
-  [Esempio Safe]  l1=1, l2=2, l3=3 -> dist(s1,s2)=1, dist(s1,s3)=2 (Crescita Metrica: true)
-  [Esempio Buggy] l1=1, l2=2, l3=3 -> dist(s1,s2)=1, dist(s1,s3)=1 (Crescita Metrica: false)
-  [Risultato Buggy] 100000 / 100000 (100,0000%) violazioni di monotonia metrica (True Positive).
-  [Risultato Safe]  0 / 100000 falsi positivi rilevati sull'oracolo metrico.
-  [Esito] Information Loss rilevata al 100%: ComparazioneStringaBuggy appiattisce tutte le distanze a 1, violando la monotonia della distanza rispetto all'Oracolo.
+>>> FASE 1: TEST 100% IDEALE RISTRETTO (Guidato: len1 < len2 < len3 in {1, 2, 3})
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 2: TEST 100% CIECO RISTRETTO (Campionamento casuale non vincolato len in {1, 2, 3})
+  [Risultato Buggy] 3651 / 100000 (3,6510%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 3: TEST 100% IDEALE AMPIO (Guidato con incremento metrico in dominio esteso)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 4: TEST 100% CIECO AMPIO (Campionamento cieco di token con formato omogeneo - Falso Negativo)
+  [Risultato Buggy] 0 / 100000 (0,0000%) bug trovati (Falso Negativo nel fuzzing cieco).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
 
 -------------------------------------------------------------
 BENCHMARK 3: Monotonia Strutturale (Ispezione Metodi Gerarchici)

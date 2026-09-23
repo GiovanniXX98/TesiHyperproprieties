@@ -31,5 +31,5 @@ public class PokerHandBuggy {
         if (o1.rank > o2.rank) return 1;
         return -1;
     }
-    }
 }
+

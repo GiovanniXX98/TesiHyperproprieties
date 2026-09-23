@@ -1,41 +1,77 @@
-=== DETERMINISM TEST REPORT === Tue Sep 22 18:11:19 CEST 2026
+=== DETERMINISM TEST REPORT === Wed Sep 23 14:27:22 CEST 2026
 
 -------------------------------------------------------------
 BENCHMARK 1: OrderTrackingId (Safe Oracle) vs OrderTrackingIdbuggy
 -------------------------------------------------------------
->>> TEST DETERMINISMO HASH E INIETTIVITÀ EQUALS
-  [Esempio Safe]  hSafePre: 941360414, hSafePost: 941360414 (Deterministico: true)
-  [Esempio Buggy] hBuggyPre: 0, hBuggyPost: 941360414 (Deterministico: false, equals(storeB): true)
-  [Risultato Buggy] 100000 / 100000 (100,0000%) violazioni di determinismo (True Positive).
+>>> FASE 1: TEST 100% IDEALE RISTRETTO (Guidato con collisione mirata di ID e store diversi)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
   [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
-  [Esito] BUG RILEVATO AL 100%: OrderTrackingIdbuggy ha uno stato mutabile non inizializzato (hashCode produce 0 prima di creaHash) e viola il contratto equals/hashCode.
+
+>>> FASE 2: TEST 100% CIECO RISTRETTO (Campionamento casuale non vincolato in {0,1,2})
+  [Risultato Buggy] 16651 / 100000 (16,6510%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 3: TEST 100% IDEALE AMPIO (Guidato con ID casuale fino a 1.000.000 e store diversi)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 4: TEST 100% CIECO AMPIO (Campionamento casuale non vincolato [0 - 1.000.000] - Falso Negativo)
+  [Risultato Buggy] 0 / 100000 (0,0000%) bug trovati (Falso Negativo nel fuzzing cieco).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
 
 -------------------------------------------------------------
 BENCHMARK 2: CanonicalJson (Safe Oracle) vs CanonicalJsonBuggy
 -------------------------------------------------------------
->>> TEST SERIALIZZAZIONE CANONICA SU MAPPE EQUIVALENTI CON DIVERSO ORDINE DI INSERIMENTO
-  [Esempio Safe]  JSON 1: {"apple":"valA","banana":"valB","mango":"valM","zebra":"valZ"}
-                  JSON 2: {"apple":"valA","banana":"valB","mango":"valM","zebra":"valZ"} (Deterministico: true)
-  [Esempio Buggy] JSON 1: {"zebra":"valZ","apple":"valA","mango":"valM","banana":"valB"}
-                  JSON 2: {"banana":"valB","apple":"valA","zebra":"valZ","mango":"valM"} (Deterministico: false)
-  [Risultato Buggy] 100000 / 100000 (100,0000%) non-determinismi rilevati (True Positive).
+>>> FASE 1: TEST 100% IDEALE RISTRETTO (Guidato: stesse 3 chiavi inserite in ordine opposto)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
   [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
-  [Esito] BUG RILEVATO AL 100%: CanonicalJsonBuggy non effettua il canonical ordering, producendo JSON differenti per mappe equivalenti.
+
+>>> FASE 2: TEST 100% CIECO RISTRETTO (Campionamento casuale da pool {k_A, k_B, k_C})
+  [Risultato Buggy] 16852 / 100000 (16,8520%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 3: TEST 100% IDEALE AMPIO (Guidato: 10 elementi inseriti in permutazione casuale)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 4: TEST 100% CIECO AMPIO (Campionamento non vincolato su 1.000.000 chiavi - Falso Negativo)
+  [Risultato Buggy] 0 / 100000 (0,0000%) bug trovati (Falso Negativo nel fuzzing cieco).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
 
 -------------------------------------------------------------
 BENCHMARK 3: SeedGenerator (Safe Oracle) vs SeedGeneratorBuggy
 -------------------------------------------------------------
->>> TEST PRNG A PARITÀ DI SEED INIZIALE
-  [Esempio Safe]  Seed 123456 -> Val1: 523, Val2: 523 (Deterministico: true)
-  [Esempio Buggy] Seed 123456 -> Val1: 544, Val2: 623 (Deterministico: false)
-  [Risultato Buggy] 99993 / 100000 (99,9930%) violazioni di determinismo (True Positive).
+>>> FASE 1: TEST 100% IDEALE RISTRETTO (Guidato: seed identici in {0, 1, 2})
+  [Risultato Buggy] 99883 / 100000 (99,8830%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 2: TEST 100% CIECO RISTRETTO (Campionamento non vincolato seed1, seed2 in {0, 1, 2})
+  [Risultato Buggy] 33206 / 100000 (33,2060%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 3: TEST 100% IDEALE AMPIO (Guidato: seed identici fino a 1.000.000)
+  [Risultato Buggy] 99982 / 100000 (99,9820%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 4: TEST 100% CIECO AMPIO (Campionamento non vincolato seed1, seed2 in [0 - 1.000.000] - Falso Negativo)
+  [Risultato Buggy] 0 / 100000 (0,0000%) bug trovati (Falso Negativo nel fuzzing cieco).
   [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
 
 -------------------------------------------------------------
 BENCHMARK 4: StateHasher (Safe Oracle) vs StateHasherBuggy
 -------------------------------------------------------------
->>> TEST STATO SEMANTICO vs IDENTITY HASH
-  [Esempio Safe]  Stato (ENTITY_0, v1) -> Hash1: 2046060398, Hash2: 2046060398 (Deterministico: true)
-  [Esempio Buggy] Stato (ENTITY_0, v1) -> Hash1: -996637101, Hash2: -996637100 (Deterministico: false)
-  [Risultato Buggy] 100000 / 100000 (100,0000%) violazioni di determinismo (True Positive).
+>>> FASE 1: TEST 100% IDEALE RISTRETTO (Guidato: stesso entityId e versione)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 2: TEST 100% CIECO RISTRETTO (Campionamento non vincolato su 3 entità e 2 versioni)
+  [Risultato Buggy] 16702 / 100000 (16,7020%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 3: TEST 100% IDEALE AMPIO (Guidato: stati identici fino a 1.000.000)
+  [Risultato Buggy] 100000 / 100000 (100,0000%) bug trovati (True Positive).
+  [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
+
+>>> FASE 4: TEST 100% CIECO AMPIO (Campionamento non vincolato [0 - 1.000.000] - Falso Negativo)
+  [Risultato Buggy] 0 / 100000 (0,0000%) bug trovati (Falso Negativo nel fuzzing cieco).
   [Risultato Safe]  0 / 100000 falsi positivi rilevati sulla classe corretta.
