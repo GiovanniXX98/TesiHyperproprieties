@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Verifica di Proprietà di k-Safety mediante Cartesian Hoare Logic</title>
+<style>
+  @page {
+    size: 297mm 167mm; /* Rapporto 16:9 widescreen standard per presentazioni */
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Liberation Sans', 'DejaVu Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0b1120;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: 297mm;
+    height: 167mm;
+    max-height: 167mm;
+    page-break-after: always;
+    page-break-inside: avoid;
+    overflow: hidden;
+    padding: 8.5mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: radial-gradient(circle at top right, #1e293b 0%, #0b1120 70%);
+  }
+
+  /* Header comune delle slide */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1.5px solid rgba(56, 189, 248, 0.25);
+    padding-bottom: 3mm;
+    flex-shrink: 0;
+  }
+
+  .slide-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+  }
+
+  .slide-category {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #38bdf8;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .slide-title {
+    font-size: 15.5pt;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+
+  .slide-subtitle {
+    font-size: 9pt;
+    color: #94a3b8;
+  }
+
+  .slide-badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Body comune delle slide */
+  .slide-body {
+    flex: 1;
+    margin: 3mm 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    gap: 3mm;
+  }
+
+  /* Footer comune delle slide */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    padding-top: 2.5mm;
+    font-size: 7.5pt;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+
+  .slide-footer-left {
+    font-weight: 500;
+  }
+
+  .slide-footer-right {
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* Griglie e Card */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 3.5mm;
+  }
+
+  .card {
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 7px;
+    padding: 3mm 4mm;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+
+  .card-highlight {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .card-accent-emerald {
+    border-left: 3.5px solid #10b981;
+  }
+
+  .card-accent-blue {
+    border-left: 3.5px solid #38bdf8;
+  }
+
+  .card-accent-indigo {
+    border-left: 3.5px solid #818cf8;
+  }
+
+  .card-accent-rose {
+    border-left: 3.5px solid #f43f5e;
+  }
+
+  .card-accent-amber {
+    border-left: 3.5px solid #f59e0b;
+  }
+
+  .card-title {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-text {
+    font-size: 8.5pt;
+    line-height: 1.4;
+    color: #cbd5e1;
+  }
+
+  ul.bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+  }
+
+  ul.bullet-list li {
+    font-size: 8.5pt;
+    line-height: 1.35;
+    color: #cbd5e1;
+    position: relative;
+    padding-left: 14px;
+  }
+
+  ul.bullet-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: #38bdf8;
+    font-size: 10pt;
+    line-height: 1;
+  }
+
+  ul.bullet-list li.warn::before {
+    color: #f43f5e;
+  }
+
+  ul.bullet-list li.check::before {
+    content: "✓";
+    color: #10b981;
+    font-size: 8.5pt;
+  }
+
+  strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .code-pill {
+    font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #38bdf8;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 8pt;
+  }
+
+  .math-box {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    border-radius: 5px;
+    padding: 2.2mm 3mm;
+    text-align: center;
+    font-family: 'Liberation Serif', 'DejaVu Serif', serif;
+    font-size: 10pt;
+    color: #f8fafc;
+    letter-spacing: 0.3px;
+  }
+
+  /* Tabelle stilizzate per slide */
+  table.slide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    text-align: left;
+  }
+
+  table.slide-table th {
+    background: rgba(30, 41, 59, 0.9);
+    color: #38bdf8;
+    font-weight: 700;
+    padding: 2.2mm 2.8mm;
+    border-bottom: 1.5px solid rgba(56, 189, 248, 0.3);
+    text-transform: uppercase;
+    font-size: 7pt;
+    letter-spacing: 0.5px;
+  }
+
+  table.slide-table td {
+    padding: 2mm 2.8mm;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+  }
+
+  table.slide-table tr:nth-child(even) td {
+    background: rgba(30, 41, 59, 0.35);
+  }
+
+  .badge-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 7pt;
+  }
+
+  .badge-danger {
+    background: rgba(244, 63, 94, 0.15);
+    color: #fb7185;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 7pt;
+  }
+
+  .badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 7pt;
+  }
+
+  /* Slide 1 Specifica (Title Slide) */
+  .title-slide {
+    background: radial-gradient(circle at 75% 25%, #1e3a8a 0%, #0b1120 70%);
+    justify-content: space-between;
+    padding: 12mm 16mm;
+  }
+
+  .title-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .title-univ {
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .title-dept {
+    font-size: 8.5pt;
+    color: #38bdf8;
+    font-weight: 600;
+  }
+
+  .title-center {
+    margin: 6mm 0;
+  }
+
+  .main-title {
+    font-size: 21pt;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 3.5mm;
+    letter-spacing: -0.4px;
+  }
+
+  .main-subtitle {
+    font-size: 12pt;
+    color: #93c5fd;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .title-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    padding-top: 4mm;
+  }
+
+  .meta-item-label {
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 0.8mm;
+  }
+
+  .meta-item-val {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: FRONTESPIZIO ==================== -->
+<div class="slide title-slide">
+  <div class="title-top">
+    <div class="title-univ">Università degli Studi di Verona</div>
+    <div class="title-dept">Dipartimento di Informatica</div>
+  </div>
+
+  <div class="title-center">
+    <div class="main-title">Verifica di Proprietà di <em>k</em>-Safety<br>mediante Cartesian Hoare Logic</div>
+    <div class="main-subtitle">Analisi Relazionale di Programmi Java: Metodologia, Fuzzing Empirico e Limiti del Testing</div>
+  </div>
+
+  <div class="title-meta-grid">
+    <div>
+      <div class="meta-item-label">Candidato</div>
+      <div class="meta-item-val">Giovanni Andreotti</div>
+      <div class="meta-item-label" style="margin-top: 1.5mm;">Corso di Laurea</div>
+      <div class="meta-item-val" style="font-size: 8.5pt; font-weight: normal; color: #cbd5e1;">Laurea in Informatica</div>
+    </div>
+    <div style="text-align: right;">
+      <div class="meta-item-label">Anno Accademico</div>
+      <div class="meta-item-val">2025 / 2026</div>
+      <div class="meta-item-label" style="margin-top: 1.5mm;">Framework & Strumenti</div>
+      <div class="meta-item-val" style="font-size: 8.5pt; font-weight: normal; color: #cbd5e1;">Java JVM, CHL, Descartes / SMT Z3</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2: MOTIVAZIONE E TRACE VS HYPER ==================== -->
+<div class="slide" id="slide-2">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 19pt;">Dalle Proprietà di Traccia alle Hyper-properties</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 4mm;">
+    <div class="grid-2">
+      <div class="card card-accent-blue" style="padding: 4.5mm 5.5mm; gap: 3mm;">
+        <div class="card-title" style="font-size: 12pt;">Trace Properties Classiche (1 Traccia)</div>
+        <ul class="bullet-list" style="gap: 2.6mm;">
+          <li style="font-size: 9.8pt; line-height: 1.4;"><strong>Analisi in isolamento:</strong> valutano una singola sequenza di stati &tau; = s<sub>0</sub>, s<sub>1</sub>, ...</li>
+          <li style="font-size: 9.8pt; line-height: 1.4;"><strong>Safety standard:</strong> assenza di crash a runtime (divisioni per zero, <span class="code-pill" style="font-size: 9pt;">NullPointerException</span>).</li>
+          <li style="font-size: 9.8pt; line-height: 1.4;"><strong>Liveness:</strong> garanzia di terminazione o risposta a eventi (starvation freedom).</li>
+          <li class="warn" style="font-size: 9.8pt; line-height: 1.4;"><strong>Limite intrinseco:</strong> incapaci di esprimere correlazioni tra esecuzioni diverse dello stesso software.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-indigo" style="padding: 4.5mm 5.5mm; gap: 3mm;">
+        <div class="card-title" style="font-size: 12pt;">Hyper-properties & k-Safety (Clarkson & Schneider)</div>
+        <ul class="bullet-list" style="gap: 2.6mm;">
+          <li style="font-size: 9.8pt; line-height: 1.4;"><strong>Definizione formale:</strong> insieme di insiemi di tracce <em>H &subseteq; &Pscr;(&Psi;)</em>.</li>
+          <li style="font-size: 9.8pt; line-height: 1.4;"><strong>Vincolo relazionale:</strong> mettono a confronto diretto <em>k</em> esecuzioni parallele del programma.</li>
+          <li style="font-size: 9.8pt; line-height: 1.4;"><strong>Proprietà di k-Safety:</strong> violazione dimostrabile mediante un controesempio di esattamente <em>k</em> tracce contraddittorie.</li>
+          <li class="check" style="font-size: 9.8pt; line-height: 1.4;"><strong>Impatto OOP:</strong> pilastro fondamentale per i contratti tra oggetti (<span class="code-pill" style="font-size: 9pt;">equals</span>, <span class="code-pill" style="font-size: 9pt;">compareTo</span>, hashing, idempotenza).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="math-box" style="font-size: 11pt; padding: 3mm 4mm; margin-top: 1mm;">
+      Programma <em>T</em> soddisfa l'iper-proprietà <em>H</em> &nbsp;&iff;&nbsp; <strong><em>T &in; H</em></strong> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; Violazione di <em>k</em>-Safety &nbsp;&iff;&nbsp; &exist; &tau;<sub>1</sub>, ..., &tau;<sub>k</sub> &in; T : &not; P<sub>rel</sub>(&tau;<sub>1</sub>, ..., &tau;<sub>k</sub>)
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 02 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3: CARTESIAN HOARE LOGIC ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 19pt;">Cartesian Hoare Logic (CHL) in Breve</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 4mm;">
+    <div class="grid-2">
+      <div class="card card-accent-amber" style="padding: 4.5mm 5.5mm; gap: 3mm;">
+        <div class="card-title" style="font-size: 11.5pt;">Dalla Logica di Hoare alla CHL</div>
+        <ul class="bullet-list" style="gap: 2.5mm;">
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Logica di Hoare classica:</strong> tripla <em>{P} C {Q}</em> su una singola istanza del programma <em>C</em>. Non permette asserzioni su esecuzioni concorrenti o alternative.</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>CHL (Sousa & Dillig, PLDI 2016):</strong> introduce la tripla cartesiana su <em>k</em> copie del programma:
+            <div class="math-box" style="margin: 2mm 0; font-size: 10.5pt; padding: 2.5mm;">
+              &lang; &Phi; &rang; &nbsp; C<sub>1</sub> &times; C<sub>2</sub> &times; ... &times; C<sub>k</sub> &nbsp; &lang; &Psi; &rang;
+            </div>
+          </li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Formule relazionali:</strong> &Phi; e &Psi; legano congiuntamente le variabili degli stati iniziali e finali delle <em>k</em> tracce.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-emerald" style="padding: 4.5mm 5.5mm; gap: 3mm;">
+        <div class="card-title" style="font-size: 11.5pt;">Applicazione e Traduzione SMT</div>
+        <ul class="bullet-list" style="gap: 2.5mm;">
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Esempio Determinismo (2-Safety):</strong>
+            <div class="math-box" style="margin: 2mm 0; font-size: 10pt; padding: 2.5mm;">
+              &lang; x<sub>1</sub> = x<sub>2</sub> &rang; &nbsp; f(x<sub>1</sub>) &times; f(x<sub>2</sub>) &nbsp; &lang; ret<sub>1</sub> = ret<sub>2</sub> &rang;
+            </div>
+            <em>"Input uguali su due tracce &rArr; medesimo output prodotto."</em>
+          </li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Ponte verso la Verifica Statica:</strong>
+            Le triple CHL vengono tradotte in vincoli logici del primo ordine risolvibili meccanicamente tramite SMT solver (Z3).
+          </li>
+          <li class="check" style="font-size: 9.5pt; line-height: 1.42;"><strong>Motore di riferimento:</strong> costituisce l'infrastruttura concettuale di tool come <em>Descartes</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 03 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 4: I CONTRATTI RELAZIONALI OOP ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 18pt;">I Contratti Relazionali della Programmazione ad Oggetti</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 3.5mm;">
+    <div class="grid-2">
+      <!-- Colonna 1: Simmetria e Antisimmetria (2-Safety) -->
+      <div class="card card-accent-blue" style="padding: 4mm 5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 11pt;">Simmetria & Antisimmetria (2-Safety)</div>
+        <div class="math-box" style="font-size: 8.8pt; padding: 2mm;">
+          x.equals(y) &iff; y.equals(x) &nbsp;&nbsp;|&nbsp;&nbsp; sgn(x.cmp(y)) == -sgn(y.cmp(x))
+        </div>
+        <ul class="bullet-list" style="gap: 2.5mm;">
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Integrità Collezioni:</strong> contratti vitali per <span class="code-pill">equals</span> e <span class="code-pill">Comparable&lt;T&gt;</span>.</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Spazio di test (2 tracce):</strong> violazione dimostrabile esibendo una coppia di oggetti in contraddizione.</li>
+        </ul>
+      </div>
+
+      <!-- Colonna 2: Transitività (3-Safety) -->
+      <div class="card card-accent-rose" style="padding: 4mm 5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 11pt;">Transitività (3-Safety) - Il Vincolo Più Critico</div>
+        <div class="math-box" style="font-size: 8.8pt; padding: 2mm;">
+          (x &le; y &and; y &le; z) &rArr; x &le; z &nbsp;&nbsp;|&nbsp;&nbsp; (x &equiv; y &and; y &equiv; z) &rArr; x &equiv; z
+        </div>
+        <ul class="bullet-list" style="gap: 2.5mm;">
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Relazione a 3 Tracce:</strong> richiede la correlazione simultanea di 3 esecuzioni distinte.</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Frontiera di Verifica:</strong> spazio combinatorio impenetrabile per il random testing ingenuo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barra orizzontale: Altre proprietà -->
+    <div class="card card-accent-emerald" style="padding: 2.5mm 4mm;">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 8.6pt;">
+        <span style="font-weight: 700; color: #f8fafc;">Altre Proprietà:</span>
+        <span style="color: #cbd5e1;"><strong>Monotonia (2/3-Safety):</strong> preservazione dell'ordine metrico e fiscale</span>
+        <span style="color: #cbd5e1;"><strong>Determinismo (2-Safety):</strong> output identico a parità di stato iniziale</span>
+        <span style="color: #cbd5e1;"><strong>Idempotenza (2-Safety):</strong> f(f(x)) = f(x) e sicurezza nei retry</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 04 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5: ARCHITETTURA BENCHMARK E DISPATCHER ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 18pt;">Struttura dei Benchmark & Dispatcher Polimorfico</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 3.5mm;">
+    <div class="grid-3">
+      <div class="card card-accent-blue" style="padding: 3.8mm 4.5mm; gap: 2.2mm;">
+        <div class="card-title" style="font-size: 10.5pt;">Package `domain`</div>
+        <div class="card-text" style="font-size: 8.8pt;">
+          <strong>Casi di studio ex-novo:</strong>
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 8.8pt; line-height: 1.35;">Copertura completa di tutte le iper-proprietà (Simmetria, Antisimmetria, Monotonia, Determinismo, Idempotenza).</li>
+          <li style="font-size: 8.8pt; line-height: 1.35;">Architettura a coppie speculari: <strong>Safe Oracle</strong> vs <strong>Buggy Class</strong>.</li>
+          <li style="font-size: 8.8pt; line-height: 1.35;">Difetti realistici ispirati a design pattern e standard OOP.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-amber" style="padding: 3.8mm 4.5mm; gap: 2.2mm;">
+        <div class="card-title" style="font-size: 10.5pt;">Package `domain2`</div>
+        <div class="card-text" style="font-size: 8.8pt;">
+          <strong>Benchmark storici Descartes:</strong>
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 8.8pt; line-height: 1.35;">Benchmark canonici della letteratura (PLDI 2016) per 2-Safety e 3-Safety.</li>
+          <li style="font-size: 8.8pt; line-height: 1.35;">Focus sui difetti sottili di antisimmetria e transitività.</li>
+          <li style="font-size: 8.8pt; line-height: 1.35;">Sottoposti a test statistico comparativo per quantificare la probabilità di rilevamento.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-indigo" style="padding: 3.8mm 4.5mm; gap: 2.2mm;">
+        <div class="card-title" style="font-size: 10.5pt;">Package `domain3`</div>
+        <div class="card-text" style="font-size: 8.8pt;">
+          <strong>Ponte tra Codice e SMT:</strong>
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 8.8pt; line-height: 1.35;">Riorganizzazione sui 3 contratti cardine (Simmetria, Antisimmetria, Transitività).</li>
+          <li style="font-size: 8.8pt; line-height: 1.35;">Include i sorgenti in Java idiomatico (<span class="code-pill">originali</span>).</li>
+          <li style="font-size: 8.8pt; line-height: 1.35;">Contiene i codici tradotti tramite <em>primitive lowering</em> pronti per il solver SMT.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-highlight" style="padding: 2.8mm 4.5mm;">
+      <div class="card-title" style="color: #38bdf8; font-size: 9.5pt;">
+        Il Ruolo Chiave del Dispatcher Polimorfico (`programs.java`)
+      </div>
+      <div class="card-text" style="font-size: 8.5pt; line-height: 1.4;">
+        Mediatore neutro con metodi statici generici (<span class="code-pill">compare(Comparable, Comparable)</span>, <span class="code-pill">equals(Object, Object)</span>). Consente di testare decine di classi eterogenee sotto le <strong>medesime precondizioni relazionali</strong>, garantendo rigore assoluto (<em>fairness</em>) tra oracoli corretti e classi fallate.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 05 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 6: METODOLOGIA DI TESTING E FUZZING ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 19pt;">Testing Relazionale: Safe Oracle e Fuzzing</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 4mm;">
+    <div class="grid-2">
+      <div class="card card-accent-emerald" style="padding: 4.5mm 5.5mm; gap: 3mm;">
+        <div class="card-title" style="font-size: 11.5pt;">Il Paradigma del Safe Oracle</div>
+        <ul class="bullet-list" style="gap: 2.5mm;">
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Differential Testing:</strong> esecuzione congiunta dell'oracolo formale corretto e dell'implementazione buggy.</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Assenza di Falsi Allarmi:</strong> validazione matematica della purezza degli oracoli (<span class="code-pill">Safe FP = 0</span>).</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Automazione:</strong> 6 Test Generator dedicati per ogni proprietà relazionale in esame.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-blue" style="padding: 4.5mm 5.5mm; gap: 3mm;">
+        <div class="card-title" style="font-size: 11.5pt;">I Tre Profili di Generazione Input</div>
+        <ul class="bullet-list" style="gap: 2.5mm;">
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Ideale (Relazionale Guidato):</strong> il generatore conosce e attiva la precondizione critica (es. coordinate condivise, collisioni di prefisso, chiavi duplicate).</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Cieco Ristretto:</strong> campionamento pseudocasuale uniforme ristretto a un dominio compatto (es. 2-3 valori discreti).</li>
+          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Cieco Ampio (Naive Fuzzing):</strong> generazione completamente casuale su domini reali estesi (es. 10<sup>6</sup> valori).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-accent-amber" style="padding: 2.8mm 4.5mm;">
+      <div class="card-title" style="font-size: 9.8pt; color: #fbbf24;">Obiettivo Scientifico della Campagna Sperimentale</div>
+      <div class="card-text" style="font-size: 8.6pt; line-height: 1.38;">
+        Quantificare con precisione matematica l'efficacia del testing dinamico nel rilevare violazioni di <em>k</em>-safety al variare della guida relazionale e dell'ampiezza dello spazio degli stati, evidenziando il rischio sistematico di <strong>Falsi Negativi</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 06 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 7: RISULTATI QUANTITATIVI E FALSI NEGATIVI ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 18.5pt;">Risultati Sperimentali: Il Paradosso dei Falsi Negativi</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 3.5mm;">
+    <table class="slide-table" style="font-size: 7.8pt;">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Benchmark / Suite</th>
+          <th style="width: 11%;">Proprietà</th>
+          <th style="width: 19%;">Ideale (Guidato)<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Bug Rilevati</span></th>
+          <th style="width: 17%;">Cieco Ristretto<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Rilevamento</span></th>
+          <th style="width: 16%;">Cieco Ampio<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Bug Rilevati</span></th>
+          <th style="width: 13%;">Safe Oracle<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">Falsi Allarmi</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Suite Simmetria (equals)</strong></td>
+          <td>2-Safety</td>
+          <td><span class="badge-success">100.00% (Bug Rilevati)</span></td>
+          <td><span class="badge-warning">11% - 50% (Parziale)</span></td>
+          <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
+          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Suite Antisimmetria (compareTo)</strong></td>
+          <td>2-Safety</td>
+          <td><span class="badge-success">100.00% (Bug Rilevati)</span></td>
+          <td><span class="badge-warning">7% - 34% (Parziale)</span></td>
+          <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
+          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Monotonia & Determinismo</strong></td>
+          <td>2/3-Safety</td>
+          <td><span class="badge-success">99.9% - 100% (Bug Rilevati)</span></td>
+          <td><span class="badge-warning">3% - 33% (Parziale)</span></td>
+          <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
+          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Suite Transitività (3-Safety)</strong></td>
+          <td>3-Safety</td>
+          <td><span class="badge-success">100.00% (Bug Rilevati)</span></td>
+          <td><span class="badge-warning">7% - 59% (Parziale)</span></td>
+          <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
+          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="card card-accent-rose" style="padding: 2.8mm 4mm;">
+        <div class="card-title" style="font-size: 9.5pt;">Il Fenomeno dell'Ago nel Pagliaio</div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.35;">
+          Per innescare il difetto su spazio ampio, input indipendenti devono collidere casualmente:<br>
+          • <strong>2-Safety (2 tracce):</strong> P &approx; 10<sup>-6</sup> &times; 10<sup>-6</sup> = <strong>10<sup>-12</sup></strong><br>
+          • <strong>Transitività (3 tracce):</strong> allineamento simultaneo con <strong>P &lt; 10<sup>-18</sup></strong>.
+        </div>
+      </div>
+
+      <div class="card card-accent-amber" style="padding: 2.8mm 4mm;">
+        <div class="card-title" style="font-size: 9.5pt;">La Minaccia del Falso Senso di Sicurezza</div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.35;">
+          Un test runner convenzionale non guidato eseguito su milioni di test restituisce un ingannevole responso <strong>PASS</strong> (0 bug rilevati), lasciando il codice in produzione esposto a crash devastanti.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 07 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 8: IL PONTE FORMALE E SMT LOWERING ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 18pt;">Il Ponte verso la Verifica Formale: Descartes e SMT Lowering</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 3.5mm;">
+    <div class="card card-accent-blue" style="padding: 2.8mm 4mm;">
+      <div class="card-text" style="font-size: 8.8pt; line-height: 1.38;">
+        I solutori SMT (es. Z3 alla base di <strong>Descartes</strong>) non analizzano probabilisticamente: invertono la specifica relazionale e ricercano matematicamente un controesempio. Tuttavia, richiedono modelli algebrici privi della complessità dell'heap Java.
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card card-accent-amber" style="padding: 3.5mm 4mm;">
+        <div class="card-title" style="font-size: 9pt;">1. Stripping Librerie</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Rimozione completa di <span class="code-pill">java.util.*</span> per prevenire l'esplosione esponenziale dello stato simbolico.
+        </div>
+      </div>
+
+      <div class="card card-accent-indigo" style="padding: 3.5mm 4mm;">
+        <div class="card-title" style="font-size: 9pt;">2. Primitive Lowering</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Mappatura di tipi complessi, stringhe e flag booleani a interi primitivi (<span class="code-pill">int</span>), gestibili nativamente dal solver.
+        </div>
+      </div>
+
+      <div class="card card-accent-emerald" style="padding: 3.5mm 4mm;">
+        <div class="card-title" style="font-size: 9pt;">3. Loop Unrolling</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Eliminazione di array dinamici non supportati; conversione di cicli e iterazioni in sequenze esplicite di <span class="code-pill">if</span>.
+        </div>
+      </div>
+
+      <div class="card card-accent-rose" style="padding: 3.5mm 4mm;">
+        <div class="card-title" style="font-size: 9pt;">4. Risoluzione Sort</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Scomposizione di predicati logici complessi (<span class="code-pill">||</span>, <span class="code-pill">&amp;&amp;</span>) per evitare conflitti tra tipo <span class="code-pill">Bool</span> e <span class="code-pill">Int</span> in Z3.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 08 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 9: CONFRONTO SINOTTICO ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 18pt;">Confronto Sistematico: Random Testing vs Verifica Formale</h2>
+  </div>
+
+  <div class="slide-body" style="padding-top: 2mm;">
+    <table class="slide-table" style="font-size: 9.3pt;">
+      <thead>
+        <tr>
+          <th style="width: 27%; padding: 3.2mm 3.5mm; font-size: 7.8pt;">Dimensione di Analisi</th>
+          <th style="width: 36.5%; padding: 3.2mm 3.5mm; font-size: 7.8pt;">Random Testing Empirico</th>
+          <th style="width: 36.5%; padding: 3.2mm 3.5mm; font-size: 7.8pt;">Verifica Formale CHL (Descartes / SMT)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding: 2.9mm 3.5mm;"><strong>Approccio Metodologico</strong></td>
+          <td style="padding: 2.9mm 3.5mm;">Campionamento statistico e differential testing</td>
+          <td style="padding: 2.9mm 3.5mm;">Ragionamento deduttivo simbolico su triple CHL</td>
+        </tr>
+        <tr>
+          <td style="padding: 2.9mm 3.5mm;"><strong>Soundness (Zero FP)</strong></td>
+          <td style="padding: 2.9mm 3.5mm;"><span class="badge-success">Garantita</span> (se l'oracolo è matematicamente corretto)</td>
+          <td style="padding: 2.9mm 3.5mm;"><span class="badge-success">Assoluta</span> (dimostrazione logica formale)</td>
+        </tr>
+        <tr>
+          <td style="padding: 2.9mm 3.5mm;"><strong>Completeness (Zero FN)</strong></td>
+          <td style="padding: 2.9mm 3.5mm;"><span class="badge-danger">Assente</span> (non prova l'assenza di bug)</td>
+          <td style="padding: 2.9mm 3.5mm;"><span class="badge-success">Totale</span> (sintetizza sempre il controesempio)</td>
+        </tr>
+        <tr>
+          <td style="padding: 2.9mm 3.5mm;"><strong>Tolleranza Codice Java</strong></td>
+          <td style="padding: 2.9mm 3.5mm;"><span class="badge-success">Nativa</span> (supporta classi complesse e librerie)</td>
+          <td style="padding: 2.9mm 3.5mm;"><span class="badge-warning">Bassa</span> (richiede lowering a primitive matematiche)</td>
+        </tr>
+        <tr>
+          <td style="padding: 2.9mm 3.5mm;"><strong>Scalabilità 2-Safety</strong></td>
+          <td style="padding: 2.9mm 3.5mm;">Estrema (100.000 iterazioni in &lt; 1 secondo)</td>
+          <td style="padding: 2.9mm 3.5mm;">Elevata (risoluzione vincoli SMT in pochi secondi)</td>
+        </tr>
+        <tr>
+          <td style="padding: 2.9mm 3.5mm;"><strong>Scalabilità 3-Safety</strong></td>
+          <td style="padding: 2.9mm 3.5mm;">Rapida in CPU, ma <strong>inefficace nel coverage</strong></td>
+          <td style="padding: 2.9mm 3.5mm;">Esplosione esponenziale delle clausole SMT</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 09 / 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 10: CONCLUSIONI E SVILUPPI FUTURI ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 19pt;">Conclusioni e Sviluppi Futuri</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 4mm;">
+    <div class="grid-2">
+      <div class="card card-accent-emerald" style="padding: 5.5mm 6.5mm; gap: 3.5mm;">
+        <div class="card-title" style="font-size: 12pt;">Riepilogo dei Risultati della Tesi</div>
+        <ul class="bullet-list" style="gap: 3mm;">
+          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Tassonomia Completa:</strong> formalizzazione ed esplorazione delle iper-proprietà di 2-safety e 3-safety su oltre 50 classi ripartite nei 3 domini.</li>
+          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Architettura di Test Rigorosa:</strong> dispatcher polimorfico neutro (<span class="code-pill" style="font-size: 9pt;">programs.java</span>) per differential testing equo e riproducibile.</li>
+          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Dimostrazione Empirica dei Limiti del Fuzzing:</strong> evidenza matematica che il testing cieco non può garantire l'assenza di violazioni relazionali.</li>
+          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Preparazione dei Benchmark Formali:</strong> completamento delle trasformazioni di SMT lowering propedeutiche alla verifica deduttiva.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-blue" style="padding: 5.5mm 6.5mm; gap: 3.5mm;">
+        <div class="card-title" style="font-size: 12pt;">Sviluppi Futuri</div>
+        <ul class="bullet-list" style="gap: 4.5mm;">
+          <li style="font-size: 9.8pt; line-height: 1.48;"><strong>Estensione del Motore Descartes:</strong> arricchire il supporto sintattico per analizzare costrutti ad oggetti complessi ed eccezioni senza lowering manuale.</li>
+          <li style="font-size: 9.8pt; line-height: 1.48;"><strong>Certificazione Deduttiva Automatica:</strong> impiegare solver SMT per validare formalmente l'assenza di violazioni per l'intero dominio dei parametri.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
+    <div class="slide-footer-right">Slide 10 / 10</div>
+  </div>
+</div>
+
+</body>
+</html>
