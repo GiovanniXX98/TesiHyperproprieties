@@ -507,37 +507,27 @@
   <div class="slide-body" style="gap: 3.5mm;">
     <div class="grid-2">
       <!-- Colonna 1: Simmetria e Antisimmetria (2-Safety) -->
-      <div class="card card-accent-blue" style="padding: 4mm 5mm; gap: 2.5mm;">
-        <div class="card-title" style="font-size: 11pt;">Simmetria & Antisimmetria (2-Safety)</div>
-        <div class="math-box" style="font-size: 8.8pt; padding: 2mm;">
+      <div class="card card-accent-blue" style="padding: 5mm 6mm; gap: 3.5mm;">
+        <div class="card-title" style="font-size: 11.5pt;">Simmetria & Antisimmetria (2-Safety)</div>
+        <div class="math-box" style="font-size: 9.5pt; padding: 2.5mm;">
           x.equals(y) &iff; y.equals(x) &nbsp;&nbsp;|&nbsp;&nbsp; sgn(x.cmp(y)) == -sgn(y.cmp(x))
         </div>
-        <ul class="bullet-list" style="gap: 2.5mm;">
-          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Integrità Collezioni:</strong> contratti vitali per <span class="code-pill">equals</span> e <span class="code-pill">Comparable&lt;T&gt;</span>.</li>
-          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Spazio di test (2 tracce):</strong> violazione dimostrabile esibendo una coppia di oggetti in contraddizione.</li>
+        <ul class="bullet-list" style="gap: 3mm;">
+          <li style="font-size: 9.6pt; line-height: 1.45;"><strong>Integrità Collezioni:</strong> contratti vitali per <span class="code-pill">equals</span> e <span class="code-pill">Comparable&lt;T&gt;</span>.</li>
+          <li style="font-size: 9.6pt; line-height: 1.45;"><strong>Spazio di test (2 tracce):</strong> violazione dimostrabile esibendo una coppia di oggetti in contraddizione.</li>
         </ul>
       </div>
 
       <!-- Colonna 2: Transitività (3-Safety) -->
-      <div class="card card-accent-rose" style="padding: 4mm 5mm; gap: 2.5mm;">
-        <div class="card-title" style="font-size: 11pt;">Transitività (3-Safety) - Il Vincolo Più Critico</div>
-        <div class="math-box" style="font-size: 8.8pt; padding: 2mm;">
+      <div class="card card-accent-rose" style="padding: 5mm 6mm; gap: 3.5mm;">
+        <div class="card-title" style="font-size: 11.5pt;">Transitività (3-Safety) - Il Vincolo Più Critico</div>
+        <div class="math-box" style="font-size: 9.5pt; padding: 2.5mm;">
           (x &le; y &and; y &le; z) &rArr; x &le; z &nbsp;&nbsp;|&nbsp;&nbsp; (x &equiv; y &and; y &equiv; z) &rArr; x &equiv; z
         </div>
-        <ul class="bullet-list" style="gap: 2.5mm;">
-          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Relazione a 3 Tracce:</strong> richiede la correlazione simultanea di 3 esecuzioni distinte.</li>
-          <li style="font-size: 9.5pt; line-height: 1.42;"><strong>Frontiera di Verifica:</strong> spazio combinatorio impenetrabile per il random testing ingenuo.</li>
+        <ul class="bullet-list" style="gap: 3mm;">
+          <li style="font-size: 9.6pt; line-height: 1.45;"><strong>Relazione a 3 Tracce:</strong> richiede la correlazione simultanea di 3 esecuzioni distinte.</li>
+          <li style="font-size: 9.6pt; line-height: 1.45;"><strong>Frontiera di Verifica:</strong> spazio combinatorio impenetrabile per il random testing ingenuo.</li>
         </ul>
-      </div>
-    </div>
-
-    <!-- Barra orizzontale: Altre proprietà -->
-    <div class="card card-accent-emerald" style="padding: 2.5mm 4mm;">
-      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 8.6pt;">
-        <span style="font-weight: 700; color: #f8fafc;">Altre Proprietà:</span>
-        <span style="color: #cbd5e1;"><strong>Monotonia (2/3-Safety):</strong> preservazione dell'ordine metrico e fiscale</span>
-        <span style="color: #cbd5e1;"><strong>Determinismo (2-Safety):</strong> output identico a parità di stato iniziale</span>
-        <span style="color: #cbd5e1;"><strong>Idempotenza (2-Safety):</strong> f(f(x)) = f(x) e sicurezza nei retry</span>
       </div>
     </div>
   </div>
