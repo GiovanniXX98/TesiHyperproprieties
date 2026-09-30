@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Discorso di Laurea - Presentazione Tesi (10 Minuti)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 16mm 16mm 16mm;
+      @bottom-right {
+        content: "Pagina " counter(page) " di " counter(pages);
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.55;
+      font-size: 9.8pt;
+    }
+
+    /* Intestazione */
+    .header-box {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 3.5mm;
+      margin-bottom: 4mm;
+    }
+
+    .doc-category {
+      font-family: 'Inter', system-ui, sans-serif;
+      text-transform: uppercase;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #0284c7;
+      margin-bottom: 1mm;
+    }
+
+    .doc-title {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 17pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 1.5mm;
+    }
+
+    .doc-subtitle {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 3mm;
+      padding-top: 2.5mm;
+      border-top: 1px solid #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 8.2pt;
+      color: #334155;
+    }
+
+    /* Strategia Timing */
+    .timing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4mm;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 8.2pt;
+      background: #f8fafc;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .timing-table th {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 2mm 3mm;
+      text-align: left;
+      font-weight: 600;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timing-table td {
+      padding: 1.6mm 3mm;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .timing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Slide Card */
+    .slide-section {
+      margin-bottom: 4.5mm;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 3.5mm 4.5mm;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .slide-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1px solid #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .slide-id {
+      font-weight: 800;
+      font-size: 10.5pt;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .slide-timer {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .cue-words {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 7.8pt;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 1.2mm 2.5mm;
+      border-radius: 4px;
+      margin-bottom: 2mm;
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .cue-label {
+      font-weight: 700;
+      color: #0284c7;
+      text-transform: uppercase;
+      font-size: 6.8pt;
+      letter-spacing: 0.5px;
+    }
+
+    .speech-text {
+      font-size: 9.6pt;
+      color: #1e293b;
+      line-height: 1.55;
+      text-align: justify;
+    }
+
+    .speech-text strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .stage-direction {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      margin: 0 1px;
+      display: inline-block;
+    }
+
+    .pause-mark {
+      color: #dc2626;
+      font-weight: 700;
+      font-size: 7.8pt;
+      background: #fee2e2;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+    }
+
+    .page-break {
+      page-break-after: always;
+    }
+
+    /* Box Consigli */
+    .tips-box {
+      background: #f0fdf4;
+      border-left: 3.5px solid #16a34a;
+      padding: 2.8mm 3.5mm;
+      margin-top: 3mm;
+      margin-bottom: 4mm;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 8pt;
+      color: #166534;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.45;
+    }
+
+    /* Box Domande Commissione */
+    .qa-card {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 0 5px 5px 0;
+      padding: 2.8mm 3.8mm;
+      margin-bottom: 3.2mm;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .qa-q {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 8.8pt;
+      margin-bottom: 1.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+    }
+
+    .qa-q-text {
+      flex: 1;
+    }
+
+    .qa-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 0.5px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .qa-a {
+      font-family: 'Georgia', serif;
+      font-size: 9pt;
+      color: #334155;
+      line-height: 1.48;
+      text-align: justify;
+    }
+
+    .qa-a strong {
+      color: #0f172a;
+    }
+
+    .qa-a code {
+      font-family: 'Consolas', monospace;
+      font-size: 8.4pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .appendix-header {
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 2mm;
+      margin-bottom: 3mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .appendix-title {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .appendix-tag {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .category-divider {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 1.2mm 3mm;
+      border-radius: 4px;
+      margin-top: 1mm;
+      margin-bottom: 2.5mm;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGINA 1: INTRODUZIONE E PIANO DI MARCIA ==================== -->
+  <div class="header-box">
+    <div class="doc-category">Guida Orale Ufficiale &bull; Seduta di Laurea in Informatica</div>
+    <h1 class="doc-title">Discorso di Presentazione della Tesi di Laurea</h1>
+    <div class="doc-subtitle">
+      Script integrale per esposizione di 10 minuti sincronizzato con le 12 slide di <strong>presentazione_tesi.pdf</strong> e Prontuario Q&A Completo per la Commissione
+    </div>
+    <div class="meta-bar">
+      <div><strong>Candidato:</strong> Giovanni Andreotti</div>
+      <div><strong>Corso:</strong> Laurea in Informatica &bull; Univr</div>
+      <div><strong>Durata Target:</strong> 10:00 minuti (Interamente calibrato sulle tue registrazioni vocali)</div>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <strong>Le 3 Regole d'Oro per un'Esposizione Impeccabile:</strong><br>
+    &bull; <strong>Ritmo Naturale:</strong> L'intero discorso (Slide 01 &ndash; 11) ricalca fedelmente le tue registrazioni audio, ripulite e rese fluide. Mantieni il tuo tono spontaneo!<br>
+    &bull; <strong>Il Trabocchetto del Controesempio:</strong> Ricorda che un controesempio dimostra che la proprietà è <strong>violata</strong> (SAT = trovato il bug); se il solver dimostra che <em>non esiste</em> alcun controesempio (UNSAT), allora la proprietà è rispettata.<br>
+    &bull; <strong>Ancore di Memoria (Cue Words):</strong> Se hai un momento di esitazione, butta l'occhio sul riquadro grigio all'inizio della slide per riprendere il filo istantaneamente.
+  </div>
+
+  <table class="timing-table">
+    <thead>
+      <tr>
+        <th style="width: 10%;">Slide</th>
+        <th style="width: 48%;">Argomento Chiave</th>
+        <th style="width: 24%;">Intervallo Cronometro</th>
+        <th style="width: 18%;">Durata Target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Slide 01</strong></td>
+        <td>Frontespizio e Apertura del Problema</td>
+        <td>00:00 &ndash; 00:30</td>
+        <td>30 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 02</strong></td>
+        <td>Dalle Proprietà di Traccia alle Hyperproperties</td>
+        <td>00:30 &ndash; 01:10</td>
+        <td>40 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 03</strong></td>
+        <td>I Contratti Relazionali Java e Formule di Output</td>
+        <td>01:10 &ndash; 01:50</td>
+        <td>40 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 04</strong></td>
+        <td>Quadro Teorico: Decomposizione e k-Safety</td>
+        <td>01:50 &ndash; 02:30</td>
+        <td>40 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 05</strong></td>
+        <td>Cartesian Hoare Logic (CHL) e Descartes</td>
+        <td>02:30 &ndash; 03:30</td>
+        <td>60 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 06</strong></td>
+        <td>La Campagna Sperimentale di Random Fuzzing (3 Package)</td>
+        <td>03:30 &ndash; 04:30</td>
+        <td>60 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 07</strong></td>
+        <td>Risultati Sperimentali: Il Paradosso dei Falsi Negativi</td>
+        <td>04:30 &ndash; 05:40</td>
+        <td>70 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 08</strong></td>
+        <td>Verifica Formale con Descartes su Domain 3 (SAT vs UNSAT)</td>
+        <td>05:40 &ndash; 06:40</td>
+        <td>60 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 09</strong></td>
+        <td>Il Ponte verso SMT: Primitive Lowering e Risoluzione Sort</td>
+        <td>06:40 &ndash; 07:45</td>
+        <td>65 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 10</strong></td>
+        <td>Confronto Metodologico: Random Testing vs Verifica Formale (CHL)</td>
+        <td>07:45 &ndash; 09:00</td>
+        <td>75 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 11</strong></td>
+        <td>Conclusioni: Limiti del Testing e Prospettive per Descartes</td>
+        <td>09:00 &ndash; 10:00</td>
+        <td>60 secondi</td>
+      </tr>
+      <tr>
+        <td><strong>Slide 12</strong></td>
+        <td>Chiusura e Ringraziamenti (Schermata Blu "FINE")</td>
+        <td>10:00+</td>
+        <td>Sessione Q&A</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 2: SLIDE 01 & 02 (DAL TUO AUDIO) ==================== -->
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 01 &bull; Frontespizio e Apertura</div>
+      <div class="slide-timer">00:00 &ndash; 00:30 (30s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Buongiorno &bull; Titolo Tesi &bull; Principale problema del software &bull; Trace vs Hyperproperties
+    </div>
+    <div class="speech-text">
+      &ldquo;Buongiorno a tutti, oggi presento la mia tesi di laurea dal titolo: <strong>&lsquo;Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli&rsquo;</strong>. <span class="pause-mark">[Pausa 1s]</span><br>
+      Partiamo discutendo del principale problema del software che siamo andati ad analizzare: la differenza fondamentale tra una <strong>Trace Property</strong> e una <strong>Hyperproperty</strong>, e come andare a formalizzare e identificare un'iper-proprietà all'interno del codice.&rdquo;
+    </div>
+  </div>
+
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 02 &bull; Dalle Proprietà di Traccia alle Hyper-properties</div>
+      <div class="slide-timer">00:30 &ndash; 01:10 (40s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Singola traccia &bull; Safety (assenza crash) &bull; Liveness (terminazione) &bull; Limite correlazioni &bull; k tracce
+    </div>
+    <div class="speech-text">
+      &ldquo;Passando alla seconda slide, le <strong>Trace Properties</strong> sono proprietà che dipendono da una <strong>singola traccia di esecuzione</strong> del programma. <span class="pause-mark">[Pausa 1s]</span><br>
+      Pertanto, una proprietà di traccia rispetta sia una <em>safety standard</em>, sia una <em>liveness</em>: vale a dire l'<strong>assenza di crash a runtime</strong> da un lato, e la <strong>garanzia di terminazione</strong> dall'altro.<br>
+      Il limite intrinseco di questo tipo di proprietà è che <strong>non vediamo alcuna correlazione con le altre tracce di esecuzione</strong>.<br>
+      Per le <strong>Hyperproperties</strong>, invece, servono <strong>k tracce di esecuzione</strong> simultanee: parliamo in particolare di <em>k-Safety</em> quando, se la proprietà non viene rispettata, è possibile dimostrarne la violazione esibendo un <strong>controesempio composto da esattamente k tracce</strong> finite.&rdquo;
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 3: SLIDE 03 & 04 (DAL TUO AUDIO) ==================== -->
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 03 &bull; Le Proprietà di k-Safety nei Contratti Java</div>
+      <div class="slide-timer">01:10 &ndash; 01:50 (40s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Determinismo &bull; Simmetria &bull; Antisimmetria &bull; Transitività &bull; Formule di output &bull; Crash Timsort
+    </div>
+    <div class="speech-text">
+      &ldquo;Nella terza slide vediamo le applicazioni pratiche di questi concetti. <span class="pause-mark">[Pausa 1s]</span><br>
+      Un'applicazione immediata e fondamentale è quella del <strong>Determinismo</strong>: dove a due input identici passati al programma, dobbiamo ottenere un <strong>output identico</strong>.<br>
+      Possiamo vedere lo stesso tipo di formulazione per i contratti Java: la <strong>Simmetria</strong> per <code style="font-size: 8.5pt;">equals</code>, l'<strong>Antisimmetria</strong> per <code style="font-size: 8.5pt;">compareTo</code>, e la <strong>Transitività</strong>. <span class="stage-direction">[Indica la tabella dei contratti]</span><br>
+      Queste sono le loro formule di output, ciò che dobbiamo rigorosamente garantire. Se un metodo viola queste relazioni, strutture come <code style="font-size: 8.5pt;">TreeSet</code> si corrompono e gli algoritmi di ordinamento della JVM come <strong>Timsort</strong> lanciano eccezioni fatali a runtime, bloccando l'intera applicazione.&rdquo;
+    </div>
+  </div>
+
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 04 &bull; Quadro Teorico: Decomposizione e k-Safety</div>
+      <div class="slide-timer">01:50 &ndash; 02:30 (40s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Teorema Alpern-Schneider &bull; P = S &cap; L &bull; Prefisso finito &bull; Tupla di k prefissi &bull; Prodotto Cartesiano
+    </div>
+    <div class="speech-text">
+      &ldquo;Alla Slide 4 formalizziamo il quadro teorico sottostante. <span class="pause-mark">[Pausa 1s]</span><br>
+      Secondo il teorema fondamentale di Alpern e Schneider del 1985, ogni proprietà di traccia classica <em>P</em> si decompone come intersezione di una <strong>Safety</strong> e una <strong>Liveness</strong>: <em>P = S &cap; L</em>.<br>
+      La safety stabilisce che <em>&lsquo;nulla di male accade&rsquo;</em> e ogni sua violazione è osservabile su un prefisso finito di stati &alpha;.<br>
+      Nelle <strong>Hyperproperties</strong> estendiamo questo principio al prodotto cartesiano: una violazione di <strong>k-safety</strong> si manifesta come una <strong>tupla di k prefissi finiti di tracce</strong> &lang; &tau;<sub>1</sub>, &hellip;, &tau;<sub>k</sub> &rang; che infrange la relazione prescritta.<br>
+      Per verificare che le <em>k</em> esecuzioni rispettino il contratto, la logica di Hoare tradizionale non è più sufficiente: serve una logica capace di operare direttamente sul prodotto cartesiano di programmi.&rdquo;
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 4: SLIDE 05 & 06 (CHL & FUZZING) ==================== -->
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 05 &bull; Cartesian Hoare Logic (CHL): Ragionamento Deduttivo</div>
+      <div class="slide-timer">02:30 &ndash; 03:30 (60s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> CHL &bull; Sousa & Dillig &bull; Phi (input) &bull; c1...ck (k esecuzioni) &bull; Psi (output) &bull; Descartes &bull; Path-Merging
+    </div>
+    <div class="speech-text">
+      &ldquo;Ed è qui che entra in gioco la <strong>Cartesian Hoare Logic (CHL)</strong>, lo strumento formale introdotto da Sousa e Dillig nel 2016 e implementato nel tool <strong>Descartes</strong>. <span class="pause-mark">[Pausa 1s]</span><br>
+      Come vediamo dalla formula in alto: <span class="stage-direction">[Indica la tripla CHL]</span> &models; { &Phi; } &lang; c<sub>1</sub>, &hellip;, c<sub>k</sub> &rang; { &Psi; }:<br>
+      &bull; <strong>&Phi;</strong> è la precondizione, ovvero la relazione sugli <strong>input delle k esecuzioni</strong>;<br>
+      &bull; <strong>c<sub>1</sub>, c<sub>2</sub> fino a c<sub>k</sub></strong> rappresentano le <strong>k esecuzioni parallele</strong> del programma analizzate attraverso Descartes;<br>
+      &bull; <strong>&Psi;</strong> è la postcondizione, ovvero la <strong>regola di output</strong> che deve valere per tutte le <em>k</em> esecuzioni.<br>
+      Questo formalismo ci consente di confrontare più istanze del programma simultaneamente. Inoltre, grazie alla regola del <strong>Path-Merging</strong> nei rami condizionali, la CHL fonde le diramazioni sincronizzate, superando la tradizionale Self-Composition ed evitando l'esplosione esponenziale dei percorsi (2<sup>k</sup>).&rdquo;
+    </div>
+  </div>
+
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 06 &bull; La Campagna Sperimentale di Random Fuzzing</div>
+      <div class="slide-timer">03:30 &ndash; 04:30 (60s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Struttura 3 Package &bull; Buggy vs Safe Oracle &bull; Differential Testing &bull; 3 Profili (Ideale, Cieco Ristretto, Cieco Ampio)
+    </div>
+    <div class="speech-text">
+      &ldquo;Per quanto riguarda la struttura del benchmark nella Slide 6, il progetto è stato articolato in tre package principali: <span class="pause-mark">[Pausa 1s]</span><br>
+      &bull; <strong>package domain:</strong> contiene una serie di classi difettose (<em>buggy</em>) e di <em>safe oracle</em>, ovvero classi corrette implementate da me che fungono da oracolo di riferimento per indicare se un programma rispetta o meno il contratto;<br>
+      &bull; <strong>package domain2:</strong> contiene gli esempi originali di Descartes, ristrutturati attraverso la libreria standard <code style="font-size: 8.5pt;">java.util.*</code>;<br>
+      &bull; <strong>package domain3:</strong> raccoglie i casi cardine del primo e del secondo package, impiegati per il confronto diretto tra i risultati di Descartes e quelli del random testing.<br>
+      Nel testing relazionale applichiamo un <strong>differential testing</strong> confrontando il comportamento della classe buggy con quello dell'oracolo: per i safe oracle osserviamo la totale assenza di falsi allarmi (zero falsi positivi), essendo costruiti in modo corretto.<br>
+      Sulle classi difettose abbiamo invece valutato tre profili di generazione: <span class="stage-direction">[Indica i 3 profili]</span><br>
+      1. <strong>Ideale (guidato):</strong> conoscendo a priori la logica del difetto, impostiamo il test in modo da sollecitare il ramo critico e rilevare il bug con certezza;<br>
+      2. <strong>Cieco ristretto:</strong> campionamento casuale su un dominio numerico ridotto, senza impostare linee guida specifiche;<br>
+      3. <strong>Cieco ampio:</strong> ampliamo la casistica fino a 100.000 o un milione di iterazioni &mdash; come in un simulatore di imposte o in array con entrate estese &mdash; portando lo spazio combinatorio a ordini di grandezza di 10<sup>6</sup>.&rdquo;
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 5: SLIDE 07 & 08 (RISULTATI EMPIRICI & DESCARTES DA AUDIO 2) ==================== -->
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 07 &bull; Risultati Sperimentali: Il Paradosso dei Falsi Negativi</div>
+      <div class="slide-timer">04:30 &ndash; 05:40 (70s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Ideale (100%) &bull; Cieco Ristretto &bull; Cieco Ampio (0.0000%) &bull; 10^-12 (2-Safety) vs 10^-18 (3-Safety) &bull; Falsi Negativi
+    </div>
+    <div class="speech-text">
+      &ldquo;I risultati sperimentali su queste proprietà sono riassunti nella Slide 7: <span class="pause-mark">[Pausa 1s]</span><br>
+      &bull; Nel profilo <strong>Ideale guidato</strong>, rileviamo il difetto immediatamente e con certezza matematica: abbiamo il <strong>100%</strong> di successo su tutti i contratti analizzati.<br>
+      &bull; Nel <strong>Cieco ristretto</strong>, la percentuale di rilevamento diminuisce sensibilmente, poiché lo spazio delle possibilità esplorato dal random test cresce.<br>
+      &bull; Infine, nel <strong>Cieco ampio</strong> (completamente casuale e non guidato), l'efficacia crolla inesorabilmente a <strong>zero (0.0000%)</strong>! <span class="stage-direction">[Indica la colonna rossa]</span><br>
+      La probabilità combinata è infatti di circa <strong>10<sup>-12</sup></strong> per le <em>2-safety</em> (come simmetria e determinismo) e scende addirittura a <strong>10<sup>-18</sup></strong> per le <em>3-safety</em> come la transitività, dove tre tracce indipendenti devono allinearsi simultaneamente su valori critici coincidenti.<br>
+      Come dimostrano i benchmark su <code style="font-size: 8.5pt;">ArrayInt</code> e <code style="font-size: 8.5pt;">PokerHand</code>, in cieco ampio i rami del difetto non vengono mai eseguiti per puro caso, generando sistematici e pericolosi <strong>falsi negativi</strong>.&rdquo;
+    </div>
+  </div>
+
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 08 &bull; Verifica Formale con Descartes: Risultati su Domain 3</div>
+      <div class="slide-timer">05:40 &ndash; 06:40 (60s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Descartes su Domain 3 &bull; Garanzia matematica assoluta &bull; Buggy viola (SAT) &bull; Corretto obbedisce (UNSAT)
+    </div>
+    <div class="speech-text">
+      &ldquo;Passando invece alla verifica formale con <strong>Descartes</strong> nella Slide 8: qui non si parla più di probabilità empirica, ma di <strong>garanzia matematica assoluta</strong> fornita dalla verifica deduttiva. <span class="pause-mark">[Pausa 1s]</span><br>
+      <span class="stage-direction">[Indica la tabella con le colonne SAT / UNSAT]</span><br>
+      I risultati mostrano chiaramente la dicotomia logica:<br>
+      &bull; Il codice buggy <strong>viola</strong> la proprietà: il solver Z3 dimostra che la formula è soddisfacibile, restituendo <strong>SAT (VIOLATES)</strong> e sintetizzando l'esatto controesempio relazionale in meno di mezzo secondo.<br>
+      &bull; Sul codice corretto, il controesempio risulta essere insoddisfacibile: il responso è <strong>UNSAT (OBEYS)</strong>, a certificare che il programma rispetta e <strong>obbedisce rigorosamente all'iper-proprietà</strong> per ogni possibile combinazione di input.&rdquo;
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 6: SLIDE 09 & 10 (LOWERING & CONFRONTO DA AUDIO 2) ==================== -->
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 09 &bull; Il Ponte verso SMT: Primitive Lowering e Risoluzione Sort</div>
+      <div class="slide-timer">06:40 &ndash; 07:45 (65s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> SMT Lowering &bull; Stripping java.util &bull; Primitive Lowering (0 e 1) &bull; Loop Unrolling cicli in if &bull; Risoluzione Sort (Bool vs Int in Z3)
+    </div>
+    <div class="speech-text">
+      &ldquo;Per rendere gli esempi del package <code style="font-size: 8.5pt;">domain2</code> compatibili con Descartes e con il solver Z3, nella Slide 9 illustriamo le quattro trasformazioni di <strong>SMT Lowering</strong>: <span class="pause-mark">[Pausa 1s]</span><br>
+      1. <strong>Stripping di librerie:</strong> eliminare le librerie standard come <code style="font-size: 8.5pt;">java.util.*</code> per rimuovere contorni di dipendenze runtime non gestibili dal motore formale;<br>
+      2. <strong>Primitive Lowering:</strong> convertire i tipi booleani in interi primitivi (<code style="font-size: 8.5pt;">int</code>), dove al posto di true e false si utilizzano i valori 0 e 1;<br>
+      3. <strong>Loop Unrolling:</strong> eliminare i cicli iterativi come <code style="font-size: 8.5pt;">for</code> e <code style="font-size: 8.5pt;">while</code> trasformandoli in sequenze lineari di semplici costrutti condizionali <code style="font-size: 8.5pt;">if</code>;<br>
+      4. <strong>Risoluzione dei Sort:</strong> decomporre e normalizzare i predicati logici complessi in cascate di decisioni, per prevenire errori fatali di <em>Sort Mismatch</em> tra i tipi <code style="font-size: 8.5pt;">Bool</code> e <code style="font-size: 8.5pt;">Int</code> interni a Z3.&rdquo;
+    </div>
+  </div>
+
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 10 &bull; Confronto Metodologico: Random Testing vs Verifica Formale (CHL)</div>
+      <div class="slide-timer">07:45 &ndash; 09:00 (75s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Campionamento statistico vs Deduttivo AST &bull; Soundness vs Completeness &bull; Tolleranza Java (alta vs bassa) &bull; Limite Coverage vs Esplosione SMT
+    </div>
+    <div class="speech-text">
+      &ldquo;Il confronto finale nella Slide 10 mette a fuoco i due paradigmi metodologici: <span class="pause-mark">[Pausa 1s]</span><br>
+      <span class="stage-direction">[Indica la tabella sinottica riga per riga]</span><br>
+      &bull; <strong>Random Testing:</strong> opera mediante <em>campionamento statistico</em> col test differenziale tra safe oracle e buggy. La <strong>soundness</strong> è garantita (se troviamo una discrepanza il bug è reale), ma la <strong>completeness non è garantita</strong> (ciò che è vero non può essere dimostrato, non possiamo provare l'assenza di difetti). La <strong>tolleranza al codice Java</strong> è alta: supporta nativamente <code style="font-size: 8.5pt;">java.util</code>, cicli <code style="font-size: 8.5pt;">for</code>, annotazioni di override e oggetti complessi. La <strong>scalabilità</strong> per le 2-safety e 3-safety a livello di CPU è estrema potendo aumentare all'infinito le iterazioni; tuttavia il limite critico risiede nella <strong>coverage</strong>, che resta cieca e inefficace sui percorsi rari.<br>
+      &bull; <strong>Verifica Formale CHL:</strong> adotta un <em>ragionamento deduttivo</em> mediante traduzione diretta dall'AST (Abstract Syntax Tree) alle formule logiche del programma e del controesempio. Qui abbiamo la garanzia di <strong>soundness e completeness</strong>: ciò che è vero è dimostrato matematicamente (UNSAT) e per ogni difetto viene sintetizzato il controesempio (SAT). La <strong>tolleranza al codice Java</strong> è invece bassa, richiedendo la semplificazione e il lowering descritti. Infine, la <strong>scalabilità</strong> è elevata sulle 2-safety dove i vincoli SMT si risolvono in frazioni di secondo, ma all'aumentare delle <em>k</em> tracce si va incontro all'<strong>esplosione delle clausole SMT</strong> e alla complessità di traduzione.&rdquo;
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 7: SLIDE 11 & 12 (CONCLUSIONI E CHIUSURA) ==================== -->
+  <div class="slide-section">
+    <div class="slide-section-header">
+      <div class="slide-id">Slide 11 &bull; Conclusioni della Tesi</div>
+      <div class="slide-timer">09:00 &ndash; 10:00 (60s)</div>
+    </div>
+    <div class="cue-words">
+      <span class="cue-label">Cue Words:</span> Random Testing non sicuro &bull; Falsi Negativi &bull; Necessità Ampliamento Descartes &bull; Verifica k-Safety del codice &bull; Chiusura
+    </div>
+    <div class="speech-text">
+      &ldquo;Per concludere, la Slide 11 sintetizza i due messaggi chiave di questa tesi di laurea: <span class="pause-mark">[Pausa 1s]</span><br>
+      In primo luogo, <strong>abbiamo dimostrato che il random testing non è sicuro nella rilevazione dei bug relazionali</strong>: il campionamento cieco genera sistematici falsi negativi e, all'aumentare dello spazio combinatorio (con probabilità che crollano fino a 10<sup>-18</sup>), non può in alcun modo garantire l'assenza di difetti.<br>
+      In secondo luogo, la certezza matematica offerta dalla Cartesian Hoare Logic dimostra che <strong>dovremmo ampliare il tool Descartes per verificare le proprietà di k-safety del codice</strong>: la direzione futura è estendere il motore per supportare nativamente l'heap dinamico, oggetti ed eccezioni, automatizzando il lowering per certificare formalmente il software reale.<br>
+      <span class="pause-mark">[Pausa 1s]</span><br>
+      <span class="stage-direction">[Avanza alla Slide 12: Schermata Blu "FINE"]</span><br>
+      Vi ringrazio sentitamente per l'attenzione e sono a completa disposizione per le vostre domande.&rdquo;
+    </div>
+  </div>
+
+  <div class="slide-section" style="border-left: 3.5px solid #2563eb; background: #f8fafc; margin-top: 3.5mm;">
+    <div class="slide-section-header">
+      <div class="slide-id" style="color: #1d4ed8;">Slide 12 &bull; Schermata Finale ("FINE") e Apertura Discussione</div>
+      <div class="slide-timer" style="background: #dbeafe; color: #1e40af;">Fine Esposizione</div>
+    </div>
+    <div class="speech-text" style="font-size: 9.1pt; color: #334155; line-height: 1.5;">
+      <strong>Azione a schermo:</strong> Proietta la Slide 12 (schermata blu con la sola scritta <strong>FINE</strong>). Mantienila fissa per l'intera durata della discussione con la commissione.<br>
+      <strong>Slide di Backup nel file di presentazione (Slide 13 &ndash; 20):</strong> se un docente ti chiede dettagli tecnici (es. sul codice della Risoluzione Sort, sulla formula di Z3, o sulla differenza Safety/Liveness), puoi scorrere in avanti sulle slide di backup dedicate per mostrare visivamente i diagrammi e il codice di supporto!
+    </div>
+  </div>
+
+  <div class="tips-box" style="margin-top: 3.5mm;">
+    <strong>Istruzioni per la Sessione Q&A con la Commissione:</strong><br>
+    Nelle pagine successive troverai le <strong>12 domande più probabili</strong> che i docenti della commissione o il controrelatore possono farti, basate direttamente sulle tematiche di approfondimento teorico, sul codice Haskell di Descartes, sul solver Z3 e sui benchmark sperimentali. Per ogni domanda è fornita la <strong>risposta pronta, rigorosa e naturale</strong> da esporre in prima persona.
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 8: APPENDICE Q&A (PARTE 1) ==================== -->
+  <div class="appendix-header">
+    <div>
+      <div class="doc-category" style="margin-bottom: 0.5mm;">Prontuario Risposte &bull; Commissione di Laurea</div>
+      <div class="appendix-title">Parte 1: Fondamenti Teorici e Iper-proprietà</div>
+    </div>
+    <div class="appendix-tag">Teoria &amp; Modelli</div>
+  </div>
+
+  <div class="category-divider">
+    <span>&bull;</span> Categoria 1: k-Safety, Safety vs Liveness &amp; Decomposizione (Clarkson 2008 &amp; Alpern-Schneider 1985)
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">1. "Qual è la definizione formale di k-Safety e in che cosa si distingue un'iper-proprietà rispetto a una proprietà di traccia classica secondo Clarkson e Schneider (2008)?"</div>
+      <div class="qa-badge">k-Safety &amp; Clarkson 2008</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Nel 2008 Clarkson e Schneider hanno formalizzato il concetto di <strong>Hyperproperties (Iper-proprietà)</strong> definendole matematicamente come <strong>insiemi di insiemi di tracce</strong> (<i>H</i> &sube; &Pscr;(&Sigma;<sup>&omega;</sup>)), superando le proprietà di traccia classiche che valutano una singola esecuzione in isolamento (<i>P</i> &sube; &Sigma;<sup>&omega;</sup>). Un programma soddisfa l'iper-proprietà se l'insieme di tutte le sue tracce vi appartiene: <i>T</i> &models; <i>H</i> &iff; <i>T</i> &isin; <i>H</i>.<br>
+      Un'iper-proprietà è detta di <strong>k-Safety</strong> se ogni sua violazione può essere confutata esibendo un testimone finito di esattamente <i>k</i> tracce che contraddicono la relazione prescritta: <i>T</i> &#8877; <i>H</i> &iff; &exist; &tau;<sub>1</sub>, &hellip;, &tau;<sub><i>k</i></sub> &isin; <i>T</i> : &not;&phi;(&tau;<sub>1</sub>, &hellip;, &tau;<sub><i>k</i></sub>). Nella programmazione ad oggetti, la 1-safety coincide con la safety classica (assenza di crash); la <strong>2-safety</strong> modella contratti a 2 tracce come Simmetria, Antisimmetria, Determinismo e Monotonia; la <strong>3-safety</strong> modella la Transitività, che richiede la correlazione simultanea di 3 esecuzioni distinte.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">2. "Qual è la distinzione teorica formale tra una proprietà di Safety e una di Liveness secondo Alpern e Schneider (1985)? E qual è il Teorema di Decomposizione?"</div>
+      <div class="qa-badge">Teorema Alpern-Schneider</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Nel formalismo classico di Alpern e Schneider (1985), una proprietà di <strong>Safety</strong> esprime che <em>'nulla di male accade mai durante l'esecuzione'</em>: la sua caratteristica matematica fondamentale è che ogni violazione è osservabile e confutabile su un <strong>prefisso finito</strong> di traccia (&alpha; &isin; &Sigma;*): &forall;&tau; &notin; S, &exist;&alpha; &isin; Pref(&tau;) : &forall;&sigma; &isin; &Sigma;<sup>&omega;</sup>, &alpha;&sigma; &notin; S. Al contrario, una proprietà di <strong>Liveness</strong> esprime che <em>'qualcosa di buono prima o poi accadrà'</em> (come la terminazione o l'assenza di starvation) e non può mai essere confutata su un prefisso finito, poiché Pref(L) = &Sigma;* e il sistema potrebbe sempre soddisfarla in un istante futuro (&forall;&alpha;, &exist;&sigma; : &alpha;&sigma; &isin; L).<br>
+      Il fondamentale <strong>Teorema di Decomposizione (1985)</strong> stabilisce che qualsiasi proprietà temporale classica <i>P</i> è data dall'intersezione tra un requisito di safety e uno di liveness: <strong>P = S &cap; L</strong>. La <i>k</i>-safety rientra pienamente nella classe delle Safety, poiché qualsiasi violazione si manifesta sempre su una tupla di <i>k</i> prefissi finiti.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">3. "Anche le Iper-proprietà si scompongono in Safety e Liveness? E perché nei contratti della nostra tesi la k-Liveness è vuota (banale)?"</div>
+      <div class="qa-badge">Decomposizione &amp; k-Liveness</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Sì, nel 2008 Clarkson e Schneider hanno generalizzato il teorema alle Iper-proprietà: <strong>qualsiasi iper-proprietà <i>H</i> si decompone sempre nell'intersezione tra una Hyper-Safety e una Hyper-Liveness</strong> (<i>H</i> = <i>H<sub>S</sub></i> &cap; <i>H<sub>L</sub></i>).<br>
+      Tuttavia, <strong>nelle proprietà analizzate nella nostra tesi (Simmetria, Transitività, Determinismo), la componente di <i>k</i>-Liveness è banale (vuota, <i>H<sub>L</sub></i> = True)</strong>, per cui l'iper-proprietà coincide al 100% con una <strong>pura <i>k</i>-Safety</strong>.<br>
+      <strong>Esempio concreto (Simmetria su ColorPoint):</strong> la simmetria richiede che <code>equals(o1, o2) == equals(o2, o1)</code>. Se l'esecuzione 1 produce <code>true</code> e l'esecuzione 2 produce <code>false</code>, la proprietà è confutata all'istante e per sempre su 2 prefissi finiti: nessuna prosecuzione futura all'infinito potrà mai sanare la discrepanza! Poiché non modelliamo sistemi reattivi continui o asincroni (nessuna <code>Promise</code> o <code>await</code>), non vi sono obblighi all'infinito, rendendo il contratto una <i>k</i>-safety pura.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 9: APPENDICE Q&A (PARTE 2) ==================== -->
+  <div class="appendix-header">
+    <div>
+      <div class="doc-category" style="margin-bottom: 0.5mm;">Prontuario Risposte &bull; Commissione di Laurea</div>
+      <div class="appendix-title">Parte 2: Modelli Relazionali, Cartesian Hoare Logic e Haskell</div>
+    </div>
+    <div class="appendix-tag">Hoare, CHL &amp; Haskell</div>
+  </div>
+
+  <div class="category-divider">
+    <span>&bull;</span> Categoria 2: Limiti di Hoare &bull; Cartesian Hoare Logic &bull; Architettura Haskell
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">4. "Perché la logica di Hoare classica non basta per verificare la Non-Interferenza o la Simmetria? Cos'è formalmente un'iper-proprietà?"</div>
+      <div class="qa-badge">Hyperproperties 2008</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;La logica di Hoare classica <code>{P} c {Q}</code> è stata concepita per verificare <strong>proprietà di traccia</strong>, cioè predicati che valutano una singola esecuzione alla volta (<i>P</i> &sube; &Sigma;<sup>&omega;</sup>). Tuttavia, proprietà fondamentali per la sicurezza e la correttezza algoritmica non possono essere espresse isolando una singola esecuzione.<br>
+      La <strong>Non-Interferenza</strong> (sicurezza del flusso informativo) richiede che due esecuzioni con input segreti diversi producano gli stessi identici output pubblici; la <strong>Simmetria</strong> richiede che scambiando l'ordine degli argomenti tra due invocazioni distinte il risultato sia identico. La logica di Hoare classica è inadeguata perché è intrinsecamente monodimensionale, mentre le iper-proprietà richiedono un quadro deduttivo multidimensionale capace di comporre ed esaminare simultaneamente <i>k</i> esecuzioni parallele del codice.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">5. "Che cos'è la Cartesian Hoare Logic (CHL) e in che modo il Path-Merging evita l'esplosione esponenziale della Self-Composition?"</div>
+      <div class="qa-badge">Sousa &amp; Dillig 2016</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Prima della Cartesian Hoare Logic, per verificare <i>k</i> tracce l'approccio standard era la <strong>Self-Composition</strong>: duplicare sequenzialmente il codice del programma <i>k</i> volte (<code>c1; c2; ...; ck</code>) e applicare Hoare classico. Tuttavia, la Self-Composition soffre dell'<strong>esplosione esponenziale dei percorsi</strong>: se un programma contiene <i>n</i> diramazioni condizionali, <i>k</i> tracce generano fino a 2<sup><i>n</i> &times; <i>k</i></sup> cammini distinti, mandando in timeout qualsiasi analizzatore.<br>
+      La <strong>Cartesian Hoare Logic (CHL)</strong>, introdotta da Sousa e Dillig nel 2016, introduce una tripla cartesiana &models; {&Phi;} &lang; <i>c</i><sub>1</sub>, &hellip;, <i>c</i><sub><i>k</i></sub> &rang; {&Psi;} ed estende il quadro con la regola fondamentale del <strong>Path-Merging (fusione sincrona dei cammini)</strong>: allinea ed esegue in parallelo i rami condizionali equivalenti sulle <i>k</i> copie. Invece di moltiplicare i percorsi (2 &times; 2 = 4), fonde i cammini quando le condizioni sono concordi, riducendo drasticamente il numero di formule logiche da sottoporre al solver.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">6. "Perché Descartes è stato implementato in Haskell anziché in Java o C++? Che vantaggi offrono gli ADT?"</div>
+      <div class="qa-badge">Architettura Haskell</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Descartes è a tutti gli effetti un compilatore formale che manipola e riscrive simbolicamente il codice sorgente. Haskell è stato scelto per tre motivi determinanti:<br>
+      1. <strong>Tipi di Dato Algebrici (ADT):</strong> grazie alla libreria <code>Language.Java</code>, l'AST Java (Abstract Syntax Tree) è modellato come un albero matematico immutabile, ricorsivo e fortemente tipizzato;<br>
+      2. <strong>Pattern Matching Esaustivo:</strong> il compilatore GHC controlla a tempo di compilazione che ogni singola forma sintattica dell'AST sia gestita. Se una regola di riscrittura dimentica un costrutto o un operatore, il compilatore genera un errore: questo elimina i bachi logici nel trasformatore cartesiano;<br>
+      3. <strong>Purezza Funzionale:</strong> la costruzione del prodotto cartesiano, l'unrolling e la generazione delle clausole SMT avvengono senza effetti collaterali né stato mutabile, garantendo che la semantica del programma verificato resti inalterata.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 10: APPENDICE Q&A (PARTE 3) ==================== -->
+  <div class="appendix-header">
+    <div>
+      <div class="doc-category" style="margin-bottom: 0.5mm;">Prontuario Risposte &bull; Commissione di Laurea</div>
+      <div class="appendix-title">Parte 3: Solver Z3, SMT Lowering e Scalabilità</div>
+    </div>
+    <div class="appendix-tag">Z3 &amp; SMT Lowering</div>
+  </div>
+
+  <div class="category-divider">
+    <span>&bull;</span> Categoria 3: Formula Z3 &amp; Refutazione &bull; SMT Lowering &amp; Risoluzione Sort &bull; Scalabilità 3-Safety
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">7. "Come formula Z3 la verifica? Cosa significano esattamente i verdetti SAT e UNSAT nel contesto della tesi?"</div>
+      <div class="qa-badge">Z3 &amp; Refutazione</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Descartes e Z3 operano mediante il <strong>Principio Logico di Refutazione (dimostrazione per assurdo)</strong>. Poiché lo spazio dei dati di input è infinito, non possiamo verificare direttamente che la postcondizione valga per tutti gli input ammissibili (&forall; <i>x</i>, &Psi;(<i>x</i>)). Il solver inverte il problema e ricerca se <strong>esiste almeno un'assegnazione che violi la proprietà</strong>:<br>
+      <div style="background: #0f172a; color: #f8fafc; padding: 1.5mm 3mm; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 8.4pt; margin: 1.2mm 0; text-align: center;">
+        &phi;<sub>SMT</sub> &equiv; &Phi;<sub>pre</sub>(x<sub>1</sub>, &hellip;, x<sub>k</sub>) &nbsp;&and;&nbsp; Semantica(c<sub>1</sub>, &hellip;, c<sub>k</sub>) &nbsp;&and;&nbsp; &not;&Psi;<sub>post</sub>(y<sub>1</sub>, &hellip;, y<sub>k</sub>)
+      </div>
+      I due possibili esiti di Z3 hanno un significato matematico preciso:<br>
+      &bull; <strong>UNSAT (Unsatisfiable):</strong> la formula è insoddisfacibile. È matematicamente impossibile che la negazione della proprietà si verifichi in alcun caso. La proprietà di <i>k</i>-safety è dimostrata formalmente per <em>tutti</em> gli input possibili con certezza assoluta (zero falsi negativi);<br>
+      &bull; <strong>SAT (Satisfiable):</strong> il solver ha trovato un'assegnazione che rende vera la negazione. La proprietà è quindi <strong>violata</strong> e Z3 restituisce il <strong>Model</strong>: la tupla esatta di input concreti che genera il difetto (il controesempio sintetizzato e immediatamente riproducibile).&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">8. "Perché le classi originali (Domain 2) non erano digeribili da Z3? Quali sono le 4 fasi di SMT Lowering applicate in Domain 3?"</div>
+      <div class="qa-badge">SMT Lowering &amp; Sort</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;I solver SMT moderni sono potentissimi sulle teorie logiche algebriche (interi lineari QF_LIA, bitvectors, array funzionali), ma <strong>non dispongono dell'ambiente a runtime della Java Virtual Machine</strong>: non gestiscono librerie dinamiche, heap polimorfico né garbage collection. Per consentire a Descartes e Z3 di analizzare i benchmark abbiamo applicato le quattro fasi di <strong>SMT Lowering</strong>:<br>
+      1. <strong>Stripping di librerie:</strong> rimozione di <code>java.util.*</code> (ad esempio <code>Arrays.sort()</code> o <code>ArrayList</code>), sostituite con logica algoritmica elementare su tipi primitivi;<br>
+      2. <strong>Primitive Lowering:</strong> conversione dei booleani (<code>boolean</code>) in interi primitivi (<code>int</code> 0 e 1), unificando i domini di calcolo;<br>
+      3. <strong>Loop Unrolling:</strong> srotolamento completo dei cicli iterativi (<code>for</code>, <code>while</code>) in sequenze finite di semplici costrutti condizionali <code>if</code>, eliminando la necessità di sintetizzare invarianti di ciclo induttivi;<br>
+      4. <strong>Risoluzione dei Sort:</strong> in logica e in Z3 un 'Sort' è il tipo di dato (es. Sort Bool, Sort Int). Quando il codice Java presentava operatori logici composti (<code>&&</code>, <code>||</code>) mescolati a confronti numerici, Z3 andava in crash per <em>Sort Mismatch</em> (atteso Bool, ricevuto Int). Abbiamo decomposto i predicati complessi in cascate sequenziali di decisioni binarie su interi, normalizzando i tipi a monte.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">9. "Perché il passaggio da 2-Safety (Simmetria) a 3-Safety (Transitività) provoca una crescita così ripida della complessità?"</div>
+      <div class="qa-badge">Scalabilità &amp; Esplosione</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Il salto da <i>k</i>=2 a <i>k</i>=3 rappresenta una transizione esponenziale per entrambi i paradigmi:<br>
+      &bull; <strong>Nel Random Testing:</strong> lo spazio di campionamento cresce con l'esponente di <i>k</i>. Con 2 tracce su interi a 32 bit lo spazio combinatorio è 2<sup>64</sup>; con 3 tracce diventa 2<sup>96</sup> (circa 10<sup>28</sup> combinazioni). La probabilità di trovare casualmente una terna di input che violi la transitività (<i>x</i> &le; <i>y</i> &and; <i>y</i> &le; <i>z</i> &and; <i>x</i> &gt; <i>z</i>) crolla a 10<sup>-18</sup>: il testing empirico diventa del tutto inefficace;<br>
+      &bull; <strong>In Z3 e nella CHL:</strong> analizzare la transitività richiede di comporre contemporaneamente 3 copie simboliche del programma (<i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>, <i>c</i><sub>3</sub>). La combinazione delle biforcazioni condizionali su 3 tracce moltiplica le clausole logiche con un fattore cubico. Mentre in 2-safety Z3 risolve i vincoli in frazioni di secondo (0.1s &ndash; 0.3s), in 3-safety la formula richiede una convergenza di vincoli molto più fitta, rendendo necessarie tecniche di astrazione o sintesi di invarianti per prevenire il timeout del solver.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== PAGINA 11: APPENDICE Q&A (PARTE 4) ==================== -->
+  <div class="appendix-header">
+    <div>
+      <div class="doc-category" style="margin-bottom: 0.5mm;">Prontuario Risposte &bull; Commissione di Laurea</div>
+      <div class="appendix-title">Parte 4: Soundness, Benchmark Sperimentali e Futuro</div>
+    </div>
+    <div class="appendix-tag">Soundness, Benchmark &amp; Futuro</div>
+  </div>
+
+  <div class="category-divider">
+    <span>&bull;</span> Categoria 4: Soundness &amp; Dijkstra &bull; Paradosso Falsi Negativi &bull; Sviluppi Descartes
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">10. "Cosa significano Soundness e Completeness nel confronto tra Random Testing e CHL? Qual è il principio enunciato da Dijkstra?"</div>
+      <div class="qa-badge">Dijkstra &amp; Soundness</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Nel contesto dell'analisi e della verifica del software:<br>
+      &bull; <strong>Soundness (Correttezza):</strong> ogni bug segnalato è un bug effettivo (zero falsi positivi / zero falsi allarmi). Sia il Random Testing differenziale che la CHL/Z3 sono <strong>Sound</strong>: se il test trova una discrepanza tra oracolo e buggy, il bug è reale; se Z3 restituisce SAT, il controesempio è concreto ed eseguibile;<br>
+      &bull; <strong>Completeness (Completezza):</strong> ogni programma corretto può essere certificato come privo di difetti (zero falsi negativi).<br>
+      Qui risiede il confine insormontabile del testing. Nel 1970 Edsger W. Dijkstra pronunciò la celebre massima: <em>'Program testing can be used to show the presence of bugs, but never to show their absence!'</em> (Il testing può dimostrare la presenza di bug, ma mai la loro assenza). Il random testing non potrà mai garantire la completezza perché non può esplorare infiniti input; la Cartesian Hoare Logic con Z3 garantisce invece la completezza algoritmica sul modello, certificando con l'UNSAT l'assoluta assenza di difetti.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">11. "Nei risultati sperimentali (Slide 07), perché il Random Testing ha avuto 0% di rilevazione in ArrayInt e PokerHand, ma esattamente il 12.5% in Node?"</div>
+      <div class="qa-badge">Paradosso Falsi Negativi</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Questo risultato conferma sperimentalmente il <strong>Paradosso dei Falsi Negativi</strong> causato dalla densità probabilistica dei cammini:<br>
+      &bull; In <strong>ArrayInt</strong> e <strong>PokerHand</strong>, il bug relazionale è annidato in un ramo condizionale estremamente specifico (ad esempio elementi duplicati posizionati esattamente agli estremi dell'array o una combinazione rara di carte distribuite su mani diverse). Nello spazio delle configurazioni a 32 bit, la probabilità combinatoria di estrarre a caso proprio quella tupla di input è nell'ordine di 10<sup>-12</sup>. Anche con 10.000 iterazioni casuali, la probabilità di colpire il bug resta praticamente nulla: il test produce il <strong>100% di falsi negativi</strong> (0% bug trovati), dando una pericolosa illusione di correttezza;<br>
+      &bull; In <strong>Node</strong>, invece, il difetto dipende da tre condizioni booleane indipendenti su puntatori/valori, ciascuna con probabilità uniforme del 50% (1/2). Il bug scatta solo quando tutte e tre le condizioni sono simultaneamente soddisfatte: la probabilità combinatoria esatta è (1/2)<sup>3</sup> = 1/8 = 12.5%. Il generatore casuale con 100.000 iterazioni ha rispecchiato esattamente questa soglia statistica (12.5%).<br>
+      Descartes e Z3, al contrario, non procedono per tentativi: eseguendo l'analisi simbolica esaustiva dell'AST, sintetizzano il controesempio in frazioni di secondo a prescindere dalla sua rarità probabilistica.&rdquo;</em>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">
+      <div class="qa-q-text">12. "Quali sono i limiti attuali di Descartes e quali estensioni future sarebbero necessarie per verificare codice Java industriale?"</div>
+      <div class="qa-badge">Sviluppi Futuri Descartes</div>
+    </div>
+    <div class="qa-a">
+      <em>&ldquo;Descartes è un solido prototipo di ricerca accademico che dimostra l'efficacia formale della Cartesian Hoare Logic, ma richiede che il codice sia preventivamente semplificato mediante abbassamento (Domain 3). Per renderlo un tool applicabile direttamente in ambienti industriali, i tre sviluppi futuri primari sono:<br>
+      1. <strong>Supporto all'Heap Dinamico e ai Puntatori:</strong> modellare la memoria Java a oggetti mediante la teoria formale SMT degli array (approccio 'Memory as Array'), permettendo di verificare proprietà relazionali su strutture dati dinamiche ad albero o a grafo senza dover ricorrere a matrici statiche;<br>
+      2. <strong>Gestione di Polimorfismo ed Eccezioni:</strong> estendere il parser e il trasformatore in Haskell per supportare il dynamic dispatch dei metodi, l'ereditarietà delle classi e i blocchi <code>try-catch-finally</code> del runtime Java standard;<br>
+      3. <strong>Pipeline di Lowering Completamente Automatica:</strong> integrare le 4 regole di trasformazione (stripping di <code>java.util</code>, primitive lowering dei booleani, loop unrolling e risoluzione dei sort) direttamente all'interno delle passate di compilazione dell'AST in Descartes. In questo modo lo sviluppatore potrà fornire in input codice Java standard, delegando al tool la generazione trasparente dei vincoli per Z3.&rdquo;</em>
+    </div>
+  </div>
+
+  <!-- Box Strategico Finale: Le 5 Pillole Chiave per la Discussione -->
+  <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border-radius: 6px; padding: 3.5mm 4.5mm; margin-top: 2.5mm; border: 1.5px solid #0284c7; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-family: 'Inter', system-ui, sans-serif;">
+    <div style="font-size: 9.5pt; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2mm; display: flex; align-items: center; gap: 2mm;">
+      <span>&bull;</span> Checklist Strategica: Le 5 Pillole d'Oro per Rispondere alla Commissione
+    </div>
+    <div style="font-size: 8.2pt; color: #cbd5e1; line-height: 1.5; display: flex; flex-direction: column; gap: 1.5mm;">
+      <div>
+        <strong style="color: #f8fafc;">1. Il Segno di Z3 (SAT vs UNSAT):</strong> Ricorda con assoluta sicurezza: <strong>SAT = Bug Trovato</strong> (la negazione della postcondizione è soddisfacibile, Z3 estrae il controesempio); <strong>UNSAT = Codice Corretto al 100%</strong> (è insoddisfacibile violare la proprietà).
+      </div>
+      <div>
+        <strong style="color: #f8fafc;">2. Il Principio di Dijkstra:</strong> Se ti chiedono del testing, cita con fermezza: <em>"Il testing empirico dimostra la presenza di difetti, mai la loro assenza."</em>
+      </div>
+      <div>
+        <strong style="color: #f8fafc;">3. I 4 Pilastri di SMT Lowering:</strong> Ricorda a memoria i passaggi: <em>Stripping java.util &rarr; Primitive Lowering (0 e 1) &rarr; Loop Unrolling (cicli in if) &rarr; Risoluzione dei Sort (evitare Sort Mismatch tra Bool e Int in Z3)</em>.
+      </div>
+      <div>
+        <strong style="color: #f8fafc;">4. Perché Path-Merging batte Self-Composition:</strong> La Self-Composition esplode esponenzialmente (2<sup><i>n</i>&times;<i>k</i></sup> cammini); la CHL fonde ed esegue in sincrono i rami condizionali equivalenti, abbattendo la complessità.
+      </div>
+      <div>
+        <strong style="color: #f8fafc;">5. La Matematica dei Benchmark:</strong> Spiega lo 0% di ArrayInt e PokerHand con la combinatoria rara (10<sup>-12</sup> e 10<sup>-18</sup>, ago nel pagliaio) e il 12.5% di Node con il prodotto esatto di 3 decisioni binarie equiprobabili: (1/2)<sup>3</sup> = 1/8.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

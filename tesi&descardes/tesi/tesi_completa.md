@@ -1,5 +1,5 @@
 ---
-title: "Verifica di Proprietà di $k$-Safety mediante Cartesian Hoare Logic: Analisi Relazionale di Programmi Java"
+title: "Rilevazione di violazioni $k$-safety nel codice Java tramite scenari di test multipli"
 subtitle: "Tesi di Laurea in Informatica"
 author: "Candidato: Giovanni Andreotti"
 date: "Università degli Studi di Verona - Dipartimento di Informatica, Anno Accademico 2025/2026"

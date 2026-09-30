@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<title>Verifica di Proprietà di k-Safety mediante Cartesian Hoare Logic</title>
+<title>Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</title>
 <style>
   @page {
     size: 297mm 167mm; /* Rapporto 16:9 widescreen standard per presentazioni */
@@ -315,15 +315,18 @@
 
   /* Slide 1 Specifica (Title Slide) */
   .title-slide {
-    background: radial-gradient(circle at 75% 25%, #1e3a8a 0%, #0b1120 70%);
+    background: radial-gradient(circle at 50% 42%, #1e3a8a 0%, #0b1120 75%);
     justify-content: space-between;
     padding: 12mm 16mm;
   }
 
   .title-top {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1.2mm;
   }
 
   .title-univ {
@@ -342,30 +345,38 @@
 
   .title-center {
     margin: 6mm 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .main-title {
-    font-size: 21pt;
+    font-size: 22pt;
     font-weight: 900;
     color: #ffffff;
     line-height: 1.25;
     margin-bottom: 3.5mm;
     letter-spacing: -0.4px;
+    text-align: center;
   }
 
   .main-subtitle {
-    font-size: 12pt;
+    font-size: 11.5pt;
     color: #93c5fd;
     font-weight: 400;
     line-height: 1.4;
+    text-align: center;
+    max-width: 90%;
   }
 
   .title-meta-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6mm;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
     border-top: 1px solid rgba(148, 163, 184, 0.25);
     padding-top: 4mm;
+    text-align: center;
   }
 
   .meta-item-label {
@@ -393,7 +404,7 @@
   </div>
 
   <div class="title-center">
-    <div class="main-title">Verifica di Proprietà di <em>k</em>-Safety<br>mediante Cartesian Hoare Logic</div>
+    <div class="main-title">Rilevazione di violazioni <em>k</em>-Safety nel codice Java<br>tramite scenari di test multipli</div>
     <div class="main-subtitle">Analisi Relazionale di Programmi Java: Metodologia, Fuzzing Empirico e Limiti del Testing</div>
   </div>
 
@@ -401,14 +412,18 @@
     <div>
       <div class="meta-item-label">Candidato</div>
       <div class="meta-item-val">Giovanni Andreotti</div>
-      <div class="meta-item-label" style="margin-top: 1.5mm;">Corso di Laurea</div>
-      <div class="meta-item-val" style="font-size: 8.5pt; font-weight: normal; color: #cbd5e1;">Laurea in Informatica</div>
     </div>
-    <div style="text-align: right;">
+    <div>
+      <div class="meta-item-label">Corso di Laurea</div>
+      <div class="meta-item-val" style="font-size: 8.8pt; font-weight: 600; color: #cbd5e1;">Laurea in Informatica</div>
+    </div>
+    <div>
       <div class="meta-item-label">Anno Accademico</div>
       <div class="meta-item-val">2025 / 2026</div>
-      <div class="meta-item-label" style="margin-top: 1.5mm;">Framework & Strumenti</div>
-      <div class="meta-item-val" style="font-size: 8.5pt; font-weight: normal; color: #cbd5e1;">Java JVM, CHL, Descartes / SMT Z3</div>
+    </div>
+    <div>
+      <div class="meta-item-label">Framework & Strumenti</div>
+      <div class="meta-item-val" style="font-size: 8.5pt; font-weight: 600; color: #cbd5e1;">Java JVM, CHL, Descartes / SMT Z3</div>
     </div>
   </div>
 </div>
@@ -448,8 +463,8 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 02 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 02 / 11</div>
   </div>
 </div>
 
@@ -493,8 +508,8 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 03 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 03 / 11</div>
   </div>
 </div>
 
@@ -533,15 +548,15 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 04 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 04 / 11</div>
   </div>
 </div>
 
-<!-- ==================== SLIDE 5: ARCHITETTURA BENCHMARK E DISPATCHER ==================== -->
+<!-- ==================== SLIDE 5: STRUTTURA DEL PROGETTO ==================== -->
 <div class="slide">
   <div class="slide-header" style="padding-bottom: 2.5mm;">
-    <h2 class="slide-title" style="font-size: 18pt;">Struttura dei Benchmark & Dispatcher Polimorfico</h2>
+    <h2 class="slide-title" style="font-size: 18pt;">Struttura del Progetto</h2>
   </div>
 
   <div class="slide-body" style="gap: 3.5mm;">
@@ -594,8 +609,8 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 05 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 05 / 11</div>
   </div>
 </div>
 
@@ -635,8 +650,8 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 06 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 06 / 11</div>
   </div>
 </div>
 
@@ -650,12 +665,11 @@
     <table class="slide-table" style="font-size: 7.8pt;">
       <thead>
         <tr>
-          <th style="width: 24%;">Benchmark / Suite</th>
-          <th style="width: 11%;">Proprietà</th>
-          <th style="width: 19%;">Ideale (Guidato)<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Bug Rilevati</span></th>
-          <th style="width: 17%;">Cieco Ristretto<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Rilevamento</span></th>
-          <th style="width: 16%;">Cieco Ampio<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Bug Rilevati</span></th>
-          <th style="width: 13%;">Safe Oracle<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">Falsi Allarmi</span></th>
+          <th style="width: 28%;">Benchmark / Suite</th>
+          <th style="width: 12%;">Proprietà</th>
+          <th style="width: 22%;">Ideale (Guidato)<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Bug Rilevati</span></th>
+          <th style="width: 20%;">Cieco Ristretto<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Rilevamento</span></th>
+          <th style="width: 18%;">Cieco Ampio<br><span style="font-size: 6.5pt; color: #94a3b8; font-weight: normal; text-transform: none;">% Bug Rilevati</span></th>
         </tr>
       </thead>
       <tbody>
@@ -665,7 +679,6 @@
           <td><span class="badge-success">100.00% (Bug Rilevati)</span></td>
           <td><span class="badge-warning">11% - 50% (Parziale)</span></td>
           <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
-          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
         </tr>
         <tr>
           <td><strong>Suite Antisimmetria (compareTo)</strong></td>
@@ -673,7 +686,6 @@
           <td><span class="badge-success">100.00% (Bug Rilevati)</span></td>
           <td><span class="badge-warning">7% - 34% (Parziale)</span></td>
           <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
-          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
         </tr>
         <tr>
           <td><strong>Monotonia & Determinismo</strong></td>
@@ -681,7 +693,6 @@
           <td><span class="badge-success">99.9% - 100% (Bug Rilevati)</span></td>
           <td><span class="badge-warning">3% - 33% (Parziale)</span></td>
           <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
-          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
         </tr>
         <tr>
           <td><strong>Suite Transitività (3-Safety)</strong></td>
@@ -689,7 +700,6 @@
           <td><span class="badge-success">100.00% (Bug Rilevati)</span></td>
           <td><span class="badge-warning">7% - 59% (Parziale)</span></td>
           <td><span class="badge-danger">0.0000% (FN: Falso Negativo)</span></td>
-          <td><span class="badge-success">0 / 100k (Zero FP)</span></td>
         </tr>
       </tbody>
     </table>
@@ -714,10 +724,126 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 07 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 07 / 11</div>
   </div>
 </div>
+
+<!-- ==================== SLIDE 8: RISULTATI FORMALI DESCARTES (DOMAIN 3) ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <h2 class="slide-title" style="font-size: 18.5pt;">Verifica Formale con Descartes: Risultati su Domain 3</h2>
+  </div>
+
+  <div class="slide-body" style="gap: 3.2mm;">
+    <table class="slide-table" style="font-size: 7.6pt;">
+      <thead>
+        <tr>
+          <th style="width: 27%;">Benchmark (Domain 3)</th>
+          <th style="width: 15%;">Proprietà Verificata</th>
+          <th style="width: 29%;">Codice Buggy (Inversione Specifica)</th>
+          <th style="width: 29%;">Codice Corretto (Dimostrazione)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>CaseInsensitiveString</strong><br>
+            <strong>ColorPoint</strong>, <strong>DateTimestamp</strong>
+          </td>
+          <td>
+            <strong>Simmetria</strong><br>
+            (2-Safety &bull; <em>equals</em>)
+          </td>
+          <td>
+            <span class="badge-danger">Sat: VIOLATES</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Controesempio sintetizzato &lt; 0.3s</span>
+          </td>
+          <td>
+            <span class="badge-success">Unsat: OBEYS</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Correttezza dimostrata &lt; 0.3s</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Container</strong>, <strong>Match</strong>, <strong>NameItem</strong><br>
+            <strong>Time</strong>, <strong>Word</strong>
+          </td>
+          <td>
+            <strong>Antisimmetria</strong><br>
+            (2-Safety &bull; <em>compareTo</em>)
+          </td>
+          <td>
+            <span class="badge-danger">Sat: VIOLATES</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Controesempio sintetizzato &lt; 0.4s</span>
+          </td>
+          <td>
+            <span class="badge-success">Unsat: OBEYS</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Correttezza dimostrata &lt; 0.4s</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>ArrayInt</strong>, <strong>DefaultCookie</strong><br>
+            <strong>PokerHand</strong>
+          </td>
+          <td>
+            <strong>Transitività</strong><br>
+            (3-Safety &bull; <em>compareTo</em>)
+          </td>
+          <td>
+            <span class="badge-danger">Sat: VIOLATES</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Controesempio sintetizzato &lt; 0.6s</span>
+          </td>
+          <td>
+            <span class="badge-success">Unsat: OBEYS</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Correttezza dimostrata &lt; 0.6s</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Node</strong><br>
+            <span style="font-size: 6.8pt; color: #94a3b8;">(Isolamento tie-breaker univoco)</span>
+          </td>
+          <td>
+            <strong>Transitività</strong><br>
+            (3-Safety &bull; <em>compareTo</em>)
+          </td>
+          <td>
+            <span class="badge-danger">Sat: VIOLATES (Wildcard 0)</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Infrange transitività su nodi spaiati</span>
+          </td>
+          <td>
+            <span class="badge-success">Unsat: OBEYS (Con Tie-Breaker)</span><br>
+            <span style="font-size: 6.8pt; color: #cbd5e1;">Ordine totale deterministico</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="card card-accent-emerald" style="padding: 2.8mm 4mm;">
+        <div class="card-title" style="font-size: 9.5pt; color: #34d399;">Risoluzione dell'Ago nel Pagliaio</div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.35;">
+          Mentre il testing casuale cieco fallisce sistematicamente (<strong>0% bug rilevati</strong>, <em>P</em> &lt; 10<sup>-18</sup>), Descartes applica la CHL con Z3 e genera il testimone formale di violazione (<strong>Sat</strong>) in <strong>meno di un secondo</strong>.
+        </div>
+      </div>
+
+      <div class="card card-accent-blue" style="padding: 2.8mm 4mm;">
+        <div class="card-title" style="font-size: 9.5pt; color: #38bdf8;">Garanzia Matematica Assoluta (Zero FN)</div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.35;">
+          Sulle varianti corrette, il responso <strong>Unsat</strong> non indica una temporanea assenza di crash empirici, ma una <strong>prova deduttiva universale</strong>: nessuna combinazione di istanze potrà mai infrangere il contratto.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 08 / 11</div>
+  </div>
+</div>
+
 
 <!-- ==================== SLIDE 8: IL PONTE FORMALE E SMT LOWERING ==================== -->
 <div class="slide">
@@ -764,8 +890,8 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 08 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 09 / 11</div>
   </div>
 </div>
 
@@ -820,42 +946,616 @@
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 09 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 10 / 11</div>
   </div>
 </div>
 
-<!-- ==================== SLIDE 10: CONCLUSIONI E SVILUPPI FUTURI ==================== -->
+<!-- ==================== SLIDE 11: CONCLUSIONI ==================== -->
 <div class="slide">
   <div class="slide-header" style="padding-bottom: 2.5mm;">
-    <h2 class="slide-title" style="font-size: 19pt;">Conclusioni e Sviluppi Futuri</h2>
+    <h2 class="slide-title" style="font-size: 19pt;">Conclusioni</h2>
   </div>
 
-  <div class="slide-body" style="gap: 4mm;">
-    <div class="grid-2">
-      <div class="card card-accent-emerald" style="padding: 5.5mm 6.5mm; gap: 3.5mm;">
-        <div class="card-title" style="font-size: 12pt;">Riepilogo dei Risultati della Tesi</div>
-        <ul class="bullet-list" style="gap: 3mm;">
-          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Tassonomia Completa:</strong> formalizzazione ed esplorazione delle iper-proprietà di 2-safety e 3-safety su oltre 50 classi ripartite nei 3 domini.</li>
-          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Architettura di Test Rigorosa:</strong> dispatcher polimorfico neutro (<span class="code-pill" style="font-size: 9pt;">programs.java</span>) per differential testing equo e riproducibile.</li>
-          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Dimostrazione Empirica dei Limiti del Fuzzing:</strong> evidenza matematica che il testing cieco non può garantire l'assenza di violazioni relazionali.</li>
-          <li class="check" style="font-size: 9.8pt; line-height: 1.45;"><strong>Preparazione dei Benchmark Formali:</strong> completamento delle trasformazioni di SMT lowering propedeutiche alla verifica deduttiva.</li>
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 7mm;">
+      <div class="card card-accent-rose" style="padding: 8.5mm 8.5mm; gap: 4mm;">
+        <div class="card-title" style="font-size: 13pt; color: #f43f5e;">1. Il Random Testing non è sicuro per i bug relazionali</div>
+        <p style="font-size: 10pt; color: var(--color-slate-600); line-height: 1.55; margin: 0;">
+          Abbiamo dimostrato empiricamente che il campionamento casuale non è sicuro né affidabile per rilevare violazioni di iper-proprietà.
+        </p>
+        <ul class="bullet-list" style="gap: 3.5mm; margin-top: 1.5mm;">
+          <li style="font-size: 9.6pt; line-height: 1.5;"><strong>Rischio sistematico di falsi negativi:</strong> anche dopo centinaia di migliaia di test, i bug relazionali rimangono silenti.</li>
+          <li style="font-size: 9.6pt; line-height: 1.5;"><strong>Crollo statistico del coverage:</strong> la probabilità di colpire combinazioni critiche a 2 o 3 tracce crolla a valori irrisori (<span class="code-pill" style="font-size: 8.8pt;">10<sup>-12</sup></span> e <span class="code-pill" style="font-size: 8.8pt;">10<sup>-18</sup></span>).</li>
+          <li style="font-size: 9.6pt; line-height: 1.5;"><strong>Nessuna garanzia di correttezza:</strong> il testing non può in alcun modo certificare l'assenza di difetti (principio di Dijkstra).</li>
         </ul>
       </div>
 
-      <div class="card card-accent-blue" style="padding: 5.5mm 6.5mm; gap: 3.5mm;">
-        <div class="card-title" style="font-size: 12pt;">Sviluppi Futuri</div>
-        <ul class="bullet-list" style="gap: 4.5mm;">
-          <li style="font-size: 9.8pt; line-height: 1.48;"><strong>Estensione del Motore Descartes:</strong> arricchire il supporto sintattico per analizzare costrutti ad oggetti complessi ed eccezioni senza lowering manuale.</li>
-          <li style="font-size: 9.8pt; line-height: 1.48;"><strong>Certificazione Deduttiva Automatica:</strong> impiegare solver SMT per validare formalmente l'assenza di violazioni per l'intero dominio dei parametri.</li>
+      <div class="card card-accent-blue" style="padding: 8.5mm 8.5mm; gap: 4mm;">
+        <div class="card-title" style="font-size: 13pt; color: #38bdf8;">2. Ampliamento del Tool Descartes per la k-Safety</div>
+        <p style="font-size: 10pt; color: var(--color-slate-600); line-height: 1.55; margin: 0;">
+          La risposta indispensabile risiede nella verifica deduttiva formale, che necessita di essere potenziata ed estesa.
+        </p>
+        <ul class="bullet-list" style="gap: 3.5mm; margin-top: 1.5mm;">
+          <li style="font-size: 9.6pt; line-height: 1.5;"><strong>Garanzia matematica assoluta:</strong> Cartesian Hoare Logic e SMT (Z3) provano formalmente l'assenza di bug o sintetizzano il controesempio.</li>
+          <li style="font-size: 9.6pt; line-height: 1.5;"><strong>Estensione a costrutti complessi:</strong> ampliare Descartes con il supporto nativo all'heap dinamico, oggetti ed eccezioni.</li>
+          <li style="font-size: 9.6pt; line-height: 1.5;"><strong>Verifica di k-safety automatica:</strong> integrare le regole di lowering direttamente nel compilatore per analizzare codice Java reale senza riscritture manuali.</li>
         </ul>
       </div>
     </div>
   </div>
 
   <div class="slide-footer">
-    <div class="slide-footer-left">Tesi di Laurea: Verifica di Proprietà di k-Safety mediante CHL</div>
-    <div class="slide-footer-right">Slide 10 / 10</div>
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Slide 11 / 11</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 12: CHIUSURA ==================== -->
+<div class="slide" style="background: radial-gradient(circle at center, #1e40af 0%, #0b1120 80%); display: flex; justify-content: center; align-items: center; text-align: center; padding: 0;">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+    <div style="font-family: 'Inter', system-ui, sans-serif; font-size: 76pt; font-weight: 900; letter-spacing: 14px; color: #38bdf8; text-shadow: 0 4px 35px rgba(56, 189, 248, 0.5);">
+      FINE
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 13: BACKUP Q&A - FONDAMENTI TEORICI ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Fondamenti Teorici &bull; Domande 1 &amp; 2</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Definizione di k-Safety e Tassonomia Safety vs Liveness</h2>
+      <div class="slide-subtitle">Formalizzazione matematica di Clarkson-Schneider (2008) e Alpern-Schneider (1985)</div>
+    </div>
+    <div class="slide-badge">Backup Commissione</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 5mm;">
+      <!-- Card Q1 -->
+      <div class="card card-accent-blue" style="padding: 3.2mm 4.2mm; gap: 1.8mm;">
+        <div class="card-title" style="font-size: 9.6pt; color: #38bdf8;">
+          Domanda 1: Definizione Formale di k-Safety e Hyper-properties
+        </div>
+        <div class="card-text" style="font-size: 7.8pt; line-height: 1.35;">
+          Formalizzazione matematica di Clarkson e Schneider (2008):
+        </div>
+        <div class="math-box" style="font-size: 8.5pt; padding: 1.4mm 2mm; margin: 0.5mm 0; background: #090d16;">
+          H &sube; &Pscr;(&Sigma;<sup>&omega;</sup>) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; T &models; H &iff; T &isin; H
+        </div>
+        <div class="math-box" style="font-size: 8.5pt; padding: 1.4mm 2mm; margin: 0.5mm 0; background: #090d16; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);">
+          T &#8877; H &iff; &exist; &tau;<sub>1</sub>, &hellip;, &tau;<sub>k</sub> &isin; T : &not; &phi;(&tau;<sub>1</sub>, &hellip;, &tau;<sub>k</sub>)
+        </div>
+        <ul class="bullet-list" style="gap: 1.5mm;">
+          <li style="font-size: 7.6pt; line-height: 1.3;">
+            <strong>Hyper-property:</strong> predicato su <em>insiemi di tracce</em>. Modella requisiti globali di sistema non riducibili a singole esecuzioni isolate.
+          </li>
+          <li style="font-size: 7.6pt; line-height: 1.3;">
+            <strong>k-Safety:</strong> ogni violazione è confutabile esibendo un testimone finito di esattamente <i>k</i> tracce che contraddicono la relazione relazionale &phi;.
+          </li>
+          <li style="font-size: 7.6pt; line-height: 1.3;">
+            <strong>Tassonomia OOP:</strong> 1-safety = crash; 2-safety = Simmetria, Antisimmetria, Determinismo, Monotonia; 3-safety = Transitività.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card Q2 -->
+      <div class="card card-accent-rose" style="padding: 3.2mm 4.2mm; gap: 1.8mm;">
+        <div class="card-title" style="font-size: 9.6pt; color: #fb7185;">
+          Domanda 2: Safety vs Liveness di Alpern-Schneider (1985)
+        </div>
+        <div class="card-text" style="font-size: 7.8pt; line-height: 1.35;">
+          Formule matematiche della tassonomia classica di Alpern &amp; Schneider:
+        </div>
+        <div class="math-box" style="font-size: 7.8pt; padding: 1.2mm 1.8mm; margin: 0.4mm 0; color: #fda4af; border-color: rgba(244, 63, 94, 0.4);">
+          Safety: &forall; &tau; &notin; S, &nbsp; &exist; &alpha; &isin; Pref(&tau;) : &forall; &sigma; &isin; &Sigma;<sup>&omega;</sup>, &nbsp; &alpha;&sigma; &notin; S
+        </div>
+        <div class="math-box" style="font-size: 7.8pt; padding: 1.2mm 1.8mm; margin: 0.4mm 0; color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4);">
+          Liveness: &forall; &alpha; &isin; &Sigma;*, &nbsp; &exist; &sigma; &isin; &Sigma;<sup>&omega;</sup> : &alpha;&sigma; &isin; L &nbsp;&hArr;&nbsp; Pref(L) = &Sigma;*
+        </div>
+        <div class="math-box" style="font-size: 8.5pt; font-weight: 700; padding: 1.2mm 2mm; margin: 0.4mm 0; color: #38bdf8; border-color: rgba(56, 189, 248, 0.5);">
+          Teorema di Decomposizione: &forall; P &sube; &Sigma;<sup>&omega;</sup>, &nbsp; <strong>P = S &cap; L</strong>
+        </div>
+        <ul class="bullet-list" style="gap: 1.5mm;">
+          <li style="font-size: 7.6pt; line-height: 1.3;">
+            <strong>Safety (&ldquo;Bad Thing Never Happens&rdquo;):</strong> violazione irrevocabile su prefisso finito &alpha;. Nessun &sigma; potrà mai sanarla (es. crash).
+          </li>
+          <li style="font-size: 7.6pt; line-height: 1.3;">
+            <strong>Liveness (&ldquo;Good Thing Eventually Happens&rdquo;):</strong> nessun prefisso finito è fatale (Pref(L) = &Sigma;*). Riscatto sempre possibile (es. stop).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 13</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 14: BACKUP Q&A - DECOMPOSIZIONE E HOARE ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Modelli di Esecuzione &bull; Domande 3 &amp; 4</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Decomposizione Hyperproperties e Limite di Hoare Classico</h2>
+      <div class="slide-subtitle">Perché k-Liveness è banale sui nostri contratti e perché Hoare classico fallisce</div>
+    </div>
+    <div class="slide-badge">Backup Commissione</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 5mm;">
+      <!-- Card Q3 -->
+      <div class="card card-accent-purple" style="padding: 3.5mm 4.5mm; gap: 2mm;">
+        <div class="card-title" style="font-size: 9.8pt; color: #c084fc;">
+          Domanda 3: Decomposizione Iper-proprietà e k-Liveness Vuota
+        </div>
+        <div class="card-text" style="font-size: 7.8pt; line-height: 1.35;">
+          Estensione di Clarkson-Schneider (2008) e specificità dei contratti della tesi:
+        </div>
+        <div class="math-box" style="font-size: 8.5pt; padding: 1.5mm 2.5mm; margin: 0.5mm 0; background: #090d16; color: #c084fc;">
+          H = H<sub>S</sub> &cap; H<sub>L</sub> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; H<sub>L</sub> = True &nbsp;&rArr;&nbsp; <strong>H &equiv; H<sub>S</sub></strong>
+        </div>
+        <ul class="bullet-list" style="gap: 1.6mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Teorema per Iper-proprietà:</strong> ogni iper-proprietà <i>H</i> si scompone sempre come <span class="code-pill">H = H<sub>S</sub> &cap; H<sub>L</sub></span> (Hyper-Safety &cap; Hyper-Liveness).
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Perché nei nostri contratti H<sub>L</sub> è vuota (True)?</strong> Verifichiamo contratti algoritmici (Simmetria, Transitività, Determinismo): non richiediamo promesse o eventi futuri all'infinito (nessun vincolo di reattività).
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Esempio concreto (Simmetria su ColorPoint):</strong> se l'invocazione 1 dà <code>true</code> e l'invocazione 2 dà <code>false</code>, la proprietà è confutata per sempre su 2 prefissi finiti: nessuna prosecuzione futura potrà sanarla.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Conclusione:</strong> non essendoci obblighi nel tempo infinito, l'iper-proprietà coincide al 100% con una <strong>pura k-Safety</strong>.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card Q4 -->
+      <div class="card card-accent-amber" style="padding: 3.5mm 4.5mm; gap: 2mm;">
+        <div class="card-title" style="font-size: 9.8pt; color: #fbbf24;">
+          Domanda 4: Hyperproperties vs Hoare Classico
+        </div>
+        <div class="card-text" style="font-size: 7.8pt; line-height: 1.35;">
+          La logica di Hoare tradizionale <span class="code-pill">{P} c {Q}</span> fallisce sui contratti relazionali moderni:
+        </div>
+        <div class="math-box" style="font-size: 8.5pt; padding: 1.5mm 2.5mm; margin: 0.5mm 0; background: #090d16; color: #fbbf24;">
+          {P} c {Q} &sube; &Sigma;<sup>&omega;</sup> &nbsp;&nbsp;&ne;&nbsp;&nbsp; H &sube; &Pscr;(&Sigma;<sup>&omega;</sup>)
+        </div>
+        <ul class="bullet-list" style="gap: 1.6mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Limite 1-Dimensionale:</strong> Hoare classico valuta una singola esecuzione isolata alla volta (proprietà di traccia: <i>P</i> &sube; &Sigma;<sup>&omega;</sup>).
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Necessità Relazionale:</strong> Non-Interferenza (sicurezza), Determinismo e Simmetria richiedono di confrontare contemporaneamente <strong>2 o più tracce</strong>.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Definizione Clarkson-Schneider (2008):</strong> un'Iper-proprietà è un predicato su <strong>insiemi di tracce</strong>: <span class="code-pill">H &sube; 2<sup>&Sigma;<sup>&omega;</sup></sup></span>.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Soluzione:</strong> serve un quadro di inferenza multidimensionale capace di comporre <i>k</i> copie del codice (Cartesian Hoare Logic).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 14</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 15: BACKUP Q&A - CHL E HASKELL ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Cartesian Hoare Logic &amp; Haskell &bull; Domande 5 &amp; 6</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Cartesian Hoare Logic (CHL) e Architettura Haskell di Descartes</h2>
+      <div class="slide-subtitle">Path-Merging contro l'esplosione dei cammini e manipolazione funzionale dell'AST</div>
+    </div>
+    <div class="slide-badge">Backup Commissione</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 5mm;">
+      <!-- Card Q5 -->
+      <div class="card card-accent-emerald" style="padding: 3.8mm 4.8mm; gap: 2.2mm;">
+        <div class="card-title" style="font-size: 9.8pt; color: #34d399;">
+          Domanda 5: CHL e il Vantaggio del Path-Merging
+        </div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Perché la Cartesian Hoare Logic (Sousa &amp; Dillig, 2016) supera la Self-Composition classica:
+        </div>
+        <div class="math-box" style="font-size: 8.5pt; padding: 1.5mm 2.5mm; margin: 0.5mm 0; background: #090d16; color: #34d399;">
+          &models; {&Phi;} &lang;c<sub>1</sub>, &hellip;, c<sub>k</sub>&rang; {&Psi;} &nbsp;&nbsp;&ll;&nbsp;&nbsp; 2<sup>n &times; k</sup>
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Self-Composition:</strong> concatena sequenzialmente <i>k</i> copie (<span class="code-pill">c1; c2; ...; ck</span>), provocando l'esplosione esponenziale dei percorsi (<span class="code-pill">2<sup>n &times; k</sup></span>).
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Tripla Cartesiana:</strong> esegue parallelamente le <i>k</i> tracce sotto pre/post condizioni relazionali &Phi; e &Psi;.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Regola del Path-Merging:</strong> fonde e sincronizza i rami condizionali quando le condizioni sulle tracce sono concordi, abbattendo drasticamente le formule sottoposte a Z3.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card Q6 -->
+      <div class="card card-accent-indigo" style="padding: 3.8mm 4.8mm; gap: 2.2mm;">
+        <div class="card-title" style="font-size: 9.8pt; color: #818cf8;">
+          Domanda 6: Perché Haskell per Descartes?
+        </div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Descartes è un compilatore di riscrittura simbolica. Haskell offre garanzie matematiche uniche:
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Tipi di Dato Algebrici (ADT):</strong> tramite la libreria <span class="code-pill">Language.Java</span>, la grammatica Java è rappresentata come un albero matematico immutabile e ricorsivo.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Pattern Matching Esaustivo:</strong> il compilatore GHC verifica a compile-time che ogni singolo nodo Java sia gestito, prevenendo bachi nella riscrittura cartesiana.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Purezza Funzionale:</strong> trasformazioni cartesiane, loop unrolling e generazione vincoli SMT avvengono senza mutazioni di stato spurie.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 15</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 16: BACKUP Q&A - FORMULA Z3 E REFUTAZIONE ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Solver Z3 &bull; Domanda 7</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Il Solver Z3: Dimostrazione per Refutazione ed Esplorazione Simbolica</h2>
+      <div class="slide-subtitle">Come Z3 trasforma il problema di verifica relazionale in soddisfacibilità logica del controesempio</div>
+    </div>
+    <div class="slide-badge">Backup Commissione</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 5mm;">
+      <!-- Card Principio di Refutazione -->
+      <div class="card card-accent-blue" style="padding: 4mm 5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 10pt; color: #38bdf8;">
+          Domanda 7: Principio di Refutazione e Formula SMT
+        </div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.4;">
+          Z3 dimostra la correttezza universale su infiniti input mediante <strong>dimostrazione per assurdo</strong> (refutazione):
+        </div>
+        <div class="math-box" style="padding: 2.5mm 3.5mm; font-size: 9.2pt; background: #090d16; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); margin: 1mm 0;">
+          &phi;<sub>SMT</sub> &equiv; &Phi;<sub>pre</sub>(x<sub>1</sub>, &hellip;, x<sub>k</sub>) &nbsp;&and;&nbsp; Semantica(c<sub>1</sub>, &hellip;, c<sub>k</sub>) &nbsp;&and;&nbsp; <span style="color: #f43f5e; font-weight: 700;">&not;&Psi;<sub>post</sub>(y<sub>1</sub>, &hellip;, y<sub>k</sub>)</span>
+        </div>
+        <ul class="bullet-list" style="gap: 2mm;">
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Inversione Logica:</strong> non si tenta di enumerare tutti gli input validi (&forall;x), ma si chiede al solver se <em>esiste almeno un caso patologico</em> (&exist;x) che infrange la postcondizione.
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Analisi Simbolica Esaustiva:</strong> Z3 esplora simultaneamente tutti i cammini logici astratti determinati dall'AST, senza eseguire concretamente il codice.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card Verdetti SAT vs UNSAT -->
+      <div class="card card-accent-purple" style="padding: 4mm 5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 10pt; color: #c084fc;">
+          I Due Verdetti di Z3: SAT vs UNSAT
+        </div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.4;">
+          Il significato matematico rigoroso degli esiti restituiti dal solver:
+        </div>
+        <ul class="bullet-list" style="gap: 2.5mm; margin-top: 1mm;">
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong style="color: #34d399;">UNSAT (Unsatisfiable):</strong> la formula del controesempio è intrinsecamente insoddisfacibile. È matematicamente impossibile che la negazione della proprietà si verifichi in alcun caso. <strong>Correttezza certificata al 100% con zero falsi negativi</strong>.
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong style="color: #f43f5e;">SAT (Satisfiable):</strong> il solver ha identificato un'assegnazione che soddisfa la negazione. La proprietà è violata e Z3 sintetizza istantaneamente il <strong>Model</strong>: la tupla esatta di input concreti che genera il difetto relazionale (controesempio riproducibile in frazioni di secondo).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 16</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 17: BACKUP Q&A - RISOLUZIONE SORT E CODICE ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; SMT Lowering &bull; Domanda 8</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Risoluzione dei Sort: Superare il Conflitto Bool vs Int in Z3</h2>
+      <div class="slide-subtitle">Esempio concreto di codice Java reale (Domain 2) vs codice abbassato per Z3 (Domain 3)</div>
+    </div>
+    <div class="slide-badge" style="background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.35);">Sort Mismatch Solved</div>
+  </div>
+
+  <div class="slide-body" style="gap: 2.5mm;">
+    <!-- Banner spiegazione sort -->
+    <div class="card" style="padding: 2.2mm 3.5mm; background: rgba(15, 23, 42, 0.7); border-left: 3.5px solid #38bdf8;">
+      <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+        <strong>Cos'è un "Sort" in Z3?</strong> È il tipo di dato formale (es. <span class="code-pill">Sort Bool</span> vs <span class="code-pill">Sort Int</span>). Quando il metodo Java <span class="code-pill">equals()</span> originale combina predicati logici complessi (<span class="code-pill">&amp;&amp;</span>, <span class="code-pill">||</span>) e tipi booleani, la traduzione genera un errore fatale di <em>Sort Mismatch</em> in Z3. La Risoluzione dei Sort scompone i predicati in cascate di decisioni che operano e ritornano solo interi <span class="code-pill">0</span> e <span class="code-pill">1</span>.
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap: 4mm;">
+      <!-- Codice originale -->
+      <div class="card card-accent-rose" style="padding: 2.8mm 3.5mm; gap: 1.8mm;">
+        <div class="card-title" style="font-size: 9pt; color: #fb7185; justify-content: space-between;">
+          <span>1. Codice Originale (Domain 2: Conflitto Sort)</span>
+          <span style="font-size: 6.8pt; background: rgba(244, 63, 94, 0.2); padding: 1px 5px; border-radius: 3px;">ColorPoint.java</span>
+        </div>
+        <pre style="font-family: 'Liberation Mono', monospace; font-size: 7.1pt; line-height: 1.3; background: #090d16; border: 1px solid rgba(244, 63, 94, 0.25); border-radius: 4px; padding: 2.2mm 2.8mm; color: #e2e8f0; margin: 0; overflow: hidden;"><code>// Operatori logici composti && e tipi boolean
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) 
+        return false;
+    ColorPoint cp = (ColorPoint) o;
+    <span style="color: #fb7185; font-weight: 700;">// CONFLITTO SORT: && genera predicati misti</span>
+    <span style="color: #fb7185; font-weight: 700;">return point.equals(cp.point) && color.equals(cp.color);</span>
+}</code></pre>
+        <div style="font-size: 7.2pt; color: #f43f5e; line-height: 1.3; background: rgba(244, 63, 94, 0.1); padding: 1.5mm 2.5mm; border-radius: 3px; border-left: 2px solid #f43f5e;">
+          <strong>Crash in Z3:</strong> <code>fatal: (error "Sort mismatch: expected Bool, got Int")</code>. Il motore SMT fallisce perché riceve operatori logici mescolati ad assegnazioni intere.
+        </div>
+      </div>
+
+      <!-- Codice abbassato con risoluzione sort -->
+      <div class="card card-accent-emerald" style="padding: 2.8mm 3.5mm; gap: 1.8mm;">
+        <div class="card-title" style="font-size: 9pt; color: #34d399; justify-content: space-between;">
+          <span>2. Risoluzione Sort (Domain 3: Cascate su Int)</span>
+          <span style="font-size: 6.8pt; background: rgba(16, 185, 129, 0.2); padding: 1px 5px; border-radius: 3px;">ColorPoint.java (Lowered)</span>
+        </div>
+        <pre style="font-family: 'Liberation Mono', monospace; font-size: 7.1pt; line-height: 1.3; background: #090d16; border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 4px; padding: 2.2mm 2.8mm; color: #e2e8f0; margin: 0; overflow: hidden;"><code>// Tipi omogenei: solo interi primitivi (0 e 1)
+public int equals(ColorPoint o1, ColorPoint o2) {
+    if (o1.isColorPoint == o2.isColorPoint) {
+        if (o1.isColorPoint == 0) {
+            if (o1.x == o2.x) return 1; else return 0;
+        } else {
+            <span style="color: #34d399; font-weight: 700;">// RISOLTO: predicati complessi scomposti in cascate if</span>
+            if (o1.x == o2.x) {
+                if (o1.color == o2.color) return 1;
+            }
+            return 0;
+        }
+    } else {
+        if (o1.x == o2.x) return 1; else return 0;
+    }
+}</code></pre>
+        <div style="font-size: 7.2pt; color: #34d399; line-height: 1.3; background: rgba(16, 185, 129, 0.1); padding: 1.5mm 2.5mm; border-radius: 3px; border-left: 2px solid #10b981;">
+          <strong>Successo in Z3:</strong> Tutti i termini appartengono al <span class="code-pill" style="font-size: 6.8pt;">Sort Int</span>. Nessuna ambiguità di tipo: Z3 sintetizza controesempi in <strong>0.18s</strong>!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 17</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 18: BACKUP Q&A - SCALABILITÀ E DIJKSTRA ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Scalabilità e Fondamenti &bull; Domande 9 &amp; 10</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Scalabilità 2-to-3 Safety, Soundness e Principio di Dijkstra</h2>
+      <div class="slide-subtitle">Complessità combinatoria cubica e il limite insormontabile del testing empirico</div>
+    </div>
+    <div class="slide-badge">Backup Commissione</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 5mm;">
+      <!-- Card Q9 -->
+      <div class="card card-accent-amber" style="padding: 4mm 5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 10pt; color: #fbbf24;">
+          Domanda 9: Scalabilità dal 2-Safety al 3-Safety
+        </div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.4;">
+          Il salto da 2 a 3 tracce rappresenta una crescita combinatoria cubica:
+        </div>
+        <ul class="bullet-list" style="gap: 2mm;">
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Nel Random Testing:</strong> lo spazio cresce da <span class="code-pill">2<sup>64</sup></span> a <span class="code-pill">2<sup>96</sup></span> (~10<sup>28</sup> combinazioni). La probabilità di colpire casualmente una violazione di transitività crolla a <span class="code-pill">10<sup>-18</sup></span>.
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>In Z3:</strong> comporre 3 esecuzioni contemporanee moltiplica in modo cubico i vincoli condizionali.
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Risoluzione:</strong> in 2-safety Z3 impiega ~0.2s; in 3-safety la combinazione richiede sintesi di invarianti per evitare il timeout.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card Q10 -->
+      <div class="card card-accent-blue" style="padding: 4mm 5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 10pt; color: #38bdf8;">
+          Domanda 10: Soundness, Completeness e Dijkstra
+        </div>
+        <div class="card-text" style="font-size: 8.2pt; line-height: 1.4;">
+          Definizione formale delle garanzie di rilevazione difetti:
+        </div>
+        <ul class="bullet-list" style="gap: 2mm;">
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Soundness (Correttezza):</strong> ogni bug segnalato è reale (zero falsi positivi). <strong>Sia il Testing differenziale che Z3 sono Sound</strong>.
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Completeness (Completezza):</strong> certificazione dell'assenza di bug (zero falsi negativi). Il testing <strong>non può mai essere Complete</strong>.
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Principio di Dijkstra (1970):</strong> <em>&ldquo;Program testing can be used to show the presence of bugs, but never to show their absence!&rdquo;</em>
+          </li>
+          <li style="font-size: 8pt; line-height: 1.35;">
+            <strong>Verifica CHL:</strong> offrendo Completezza, il verdetto UNSAT garantisce al 100% l'assoluta assenza di difetti relazionali.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 18</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 19: BACKUP Q&A - BENCHMARK E PARADOSSO ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Benchmark Sperimentali &bull; Domanda 11</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">Il Paradosso dei Falsi Negativi: 0% in ArrayInt/PokerHand vs 12.5% in Node</h2>
+      <div class="slide-subtitle">Analisi combinatoria della densità dei percorsi difettosi rispetto allo spazio di campionamento</div>
+    </div>
+    <div class="slide-badge" style="background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.35);">Benchmark Paradox</div>
+  </div>
+
+  <div class="slide-body" style="gap: 3mm;">
+    <div class="grid-2" style="gap: 4.5mm;">
+      <!-- Card ArrayInt / PokerHand -->
+      <div class="card card-accent-rose" style="padding: 3.5mm 4.5mm; gap: 2mm;">
+        <div class="card-title" style="font-size: 9.6pt; color: #fb7185;">
+          ArrayInt &amp; PokerHand (0% Rilevati &bull; 100% Falsi Negativi)
+        </div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Perché 10.000 test non hanno trovato alcun bug:
+        </div>
+        <ul class="bullet-list" style="gap: 1.6mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Bug in percorsi rari:</strong> il difetto relazionale scatta solo con elementi duplicati posizionati esattamente agli estremi dell'array o configurazioni di mani insolite.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Spazio combinatorio a 32 bit:</strong> la probabilità di estrarre a caso proprio quella tupla di input è nell'ordine di <span class="code-pill">10<sup>-12</sup></span>.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Falsa sicurezza:</strong> il testing genera una pericolosa illusione di correttezza (tutti i test passano, ma il bug è presente!).
+          </li>
+        </ul>
+      </div>
+
+      <!-- Card Node -->
+      <div class="card card-accent-amber" style="padding: 3.5mm 4.5mm; gap: 2mm;">
+        <div class="card-title" style="font-size: 9.6pt; color: #fbbf24;">
+          Node (12.5% Rilevati &bull; Esatta Soglia Statistica)
+        </div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Perché qui il testing ha rilevato esattamente il 12.5%:
+        </div>
+        <ul class="bullet-list" style="gap: 1.6mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Tre condizioni binarie indipendenti:</strong> il difetto dipende da tre decisioni equiprobabili (puntatori e valori), ciascuna con probabilità <span class="code-pill">P = 1/2</span>.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Calcolo combinatorio:</strong> il bug si attiva solo quando tutte e tre le condizioni sono simultaneamente vere:
+            <div class="math-box" style="padding: 1mm 2mm; font-size: 8pt; margin: 1mm 0; background: #090d16;">
+              P(bug) = (1/2) &times; (1/2) &times; (1/2) = (1/2)<sup>3</sup> = 1/8 = <strong>12.5%</strong>
+            </div>
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            I 100.000 test riflettono con precisione millimetrica la probabilità combinatoria uniforme.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Banner Z3 superiorità -->
+    <div class="card card-accent-blue" style="padding: 2.2mm 4mm; background: rgba(15, 23, 42, 0.85); border-left: 3.5px solid #38bdf8;">
+      <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+        <strong>Perché la Cartesian Hoare Logic con Z3 vince:</strong> Descartes non procede &ldquo;a tentativi&rdquo; statistici. Attraverso l'analisi simbolica esaustiva dell'AST, Z3 individua i vincoli del percorso difettoso e <strong>sintetizza il controesempio in frazioni di secondo (0.18s)</strong>, indipendentemente dalla rarità probabilistica del bug (100% bug trovati su tutti i benchmark).
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 19</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 20: BACKUP Q&A - SVILUPPI FUTURI PER DESCARTES ==================== -->
+<div class="slide">
+  <div class="slide-header" style="padding-bottom: 2.5mm;">
+    <div class="slide-header-left">
+      <div class="slide-category">Backup Q&A &bull; Sviluppi Futuri &bull; Domanda 12</div>
+      <h2 class="slide-title" style="font-size: 16.5pt;">I 3 Pilastri per l'Evoluzione Industriale di Descartes</h2>
+      <div class="slide-subtitle">Come estendere il tool per verificare software Java standard in ambiente di produzione</div>
+    </div>
+    <div class="slide-badge">Backup Commissione</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="grid-3" style="gap: 4mm;">
+      <!-- Pilastro 1 -->
+      <div class="card card-accent-blue" style="padding: 4mm 4.5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 9.5pt; color: #38bdf8;">1. Supporto all'Heap Dinamico</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Modellare la memoria a oggetti e puntatori Java mediante la <strong>Teoria SMT degli Array</strong> (tecnica <em>Memory as Array</em> di McCarthy):
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            Trattare l'Heap come mappa globale: <span class="code-pill">Select(Mem, addr)</span> per leggere e <span class="code-pill">Store(Mem, addr, val)</span> per scrivere.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            Supportare strutture dati dinamiche reali (liste concatenate, alberi, grafi) risolvendo l'aliasing.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Pilastro 2 -->
+      <div class="card card-accent-purple" style="padding: 4mm 4.5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 9.5pt; color: #c084fc;">2. Polimorfismo ed Eccezioni</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Estendere il trasformatore in Haskell per supportare il runtime completo del linguaggio Java:
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Dynamic Dispatch:</strong> risoluzione polimorfica delle gerarchie di classi e delle annotazioni <span class="code-pill">@Override</span>.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            <strong>Control-Flow Non-Locale:</strong> gestione formale dei blocchi <span class="code-pill">try-catch-finally</span> ed eccezioni runtime.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Pilastro 3 -->
+      <div class="card card-accent-emerald" style="padding: 4mm 4.5mm; gap: 2.5mm;">
+        <div class="card-title" style="font-size: 9.5pt; color: #34d399;">3. Lowering Automatico</div>
+        <div class="card-text" style="font-size: 8pt; line-height: 1.35;">
+          Automatizzare interamente la pipeline di trasformazione del codice sorgente:
+        </div>
+        <ul class="bullet-list" style="gap: 1.8mm;">
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            Integrare le 4 regole (stripping librerie, primitive lowering, unrolling cicli e risoluzione sort) nell'AST visitor.
+          </li>
+          <li style="font-size: 7.8pt; line-height: 1.3;">
+            Analizzare codice Java standard senza alcuna riscrittura o semplificazione manuale a monte.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <div class="slide-footer-left">Tesi di Laurea: Rilevazione di violazioni k-safety nel codice Java tramite scenari di test multipli</div>
+    <div class="slide-footer-right">Backup Q&A &bull; Slide 20</div>
   </div>
 </div>
 
