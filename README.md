@@ -1,36 +1,54 @@
-# Tesi di Laurea: Verifica di Proprietà di k-Safety tra Analisi Formale (Descartes) e Fuzzing
+# Verifica di Proprietà di k-Safety: tra Analisi Formale (Descartes), Induzione e Fuzzing Genetico
 
-Questo repository contiene il codice, i benchmark e la documentazione relativi al progetto di tesi sviluppato presso l'Università di Verona (UniVR). Il progetto esplora la verifica di **iperproprietà** (*k-safety properties*) su programmi Java — come simmetria, antisimmetria, monotonicità, determinismo e idempotenza — confrontando e integrando l'approccio di verifica formale basato su **Descartes** (*Cartesian Hoare Logic*) con un framework di **testing e fuzzing automatizzato**.
-
----
-
-## Struttura del Progetto
-
-- **`tesi&descardes/`**: Directory principale contenente il codice sorgente e gli elaborati.
-  - **`tesi/`**: Framework Java per il testing e il fuzzing delle proprietà relazionali:
-    - `domain/`: Test per le proprietà fondamentali (*Symmetry*, *Antisymmetry*, *Monotonicity*, *Determinism*, *Idempotence*).
-    - `domain2/` & `domain3/`: Test e benchmark ripresi e adattati dai casi di studio originali di Descartes.
-    - `programs/` & `testing/`: Programmi target e infrastruttura di generazione/esecuzione dei test.
-    - `Main.java`: Entry point principale per l'esecuzione della suite di test.
-    - Documentazione della tesi (`tesi_completa.md`, `presentazione_tesi.html`, `Paper_Casi_Originali.md`, ecc.).
-  - **`scratch_descartes/`**: Ambiente con il tool **Descartes** (in Haskell), i relativi `benchmarks/`, le dipendenze e gli script di configurazione.
-  - **`run.sh`**: Script automatizzato per la compilazione e l'esecuzione dell'intera suite di test Java.
-- **`contorno/`**: Materiale bibliografico e di supporto (paper di riferimento tra cui *PLDI16 - Cartesian Hoare Logic for Verifying k-Safety Properties*, *ICSE24*, *Hyperproperties*, grafici ed esempi).
-- **`tesi&descardes con while/`**: Tentativo di implementare in **Haskell** la deduzione statica per i cicli `while` attraverso **unrolling in `if` annidati** con un numero di iterazioni limitato e scelto a priori ($N$) e verifica per **induzione** (*k-induction* sullo stato congiunto delle $k$ esecuzioni), con fallback automatico verso un **fuzzer basato su Algoritmo Genetico (GA)** nei casi in cui il ciclo superi la soglia $N$ e l'induzione non converga.
+Repository del progetto di Tesi di Laurea sviluppato presso l'**Università di Verona (UniVR)**.  
+Il lavoro affronta il problema della verifica di **iperproprietà relazionali (*k-safety*)** — come *monotonicità*, *simmetria*, *antisimmetria*, *determinismo* e *idempotenza* — confrontando e integrando l'approccio formale basato su **Descartes** (*Cartesian Hoare Logic*) con tecniche di **Bounded Loop Unrolling**, **k-Induction** e **Fuzzing basato su Algoritmi Genetici (GA)**.
 
 ---
 
-## Come Eseguire i Test (Framework Java)
+## Architettura e Struttura della Repository
 
-Per compilare ed eseguire tutti i test sui domini configurati, posizionarsi nella directory `tesi&descardes/` ed eseguire lo script `run.sh`:
+### 1. `tesi&descardes con while/` — Verificatore Ibrido (Haskell + Z3 + GA Fuzzer)
+Prototipo di verificatore automatico pensato per superare il limite classico dei cicli `while` non limitati nella *Cartesian Hoare Logic*:
+- **Frontend & Parser (`src/Parser.hs`, `src/AST.hs`):** analizza file Python completi supportando funzioni `def` multiple, classi e `self.x`, liste/array (`[...]`, `a[i]`, `len(a)`, `.append`), dizionari (`{...}`, `d[k]`), `for`, `while`, `if`/`else`, `break`/`continue` e ignorando i blocchi `if __name__ == "__main__":`.
+- **Bounded Loop Unrolling (`src/Unroll.hs`):** srotola i cicli `while` in una sequenza finita di $N$ `if` annidati (scelta a priori tramite `--bound N`), marcando il superamento della soglia.
+- **Deduzione Statica & Induzione (`src/SmtLib.hs`, `src/Symbolic.hs`):**
+  - Genera formule SMT-LIB2 per **Z3** (con fallback simbolico integrato se `z3` non è disponibile).
+  - Quando un `while` supera il bound $N$, tenta la conferma per **induzione** (*caso base* $n=0$ + *passo induttivo* $n \to n+1$ sullo stato congiunto delle $k$ esecuzioni, restituendo `VERIFIED_BY_INDUCTION`).
+- **Fallback Dinamico (`fuzzer/ga_fuzzer.py`):** se l'induzione non converge, il tool restituisce `BYPASS_TO_FUZZER` e attiva automaticamente un **Algoritmo Genetico** in Python per cercare controesempi oltre la soglia $N$.
 
+#### Esecuzione rapida (`tesi&descardes con while/`)
+```bash
+cd "tesi&descardes con while"
+cabal build
+./run_all.sh
+```
+Oppure su un singolo file:
+```bash
+cabal run -v0 descartes-ga -- --file examples/trap_1_reset_at_6.py --property monotonicity --bound 5 --smt
+```
+
+---
+
+### 2. `tesi&descardes/` — Framework Java, Benchmark Descartes e Tesi
+- **`tesi/`**: Framework Java per il testing e il fuzzing delle proprietà relazionali su più domini (`domain/`, `domain2/`, `domain3/`, `programs/`, `testing/`, `Main.java`), insieme agli elaborati finali della tesi (`tesi_completa.md`, `presentazione_tesi.html`, `Paper_Casi_Originali.md`).
+- **`scratch_descartes/`**: Ambiente con il tool **Descartes** (Haskell) e i benchmark originali.
+- **`run.sh`**: Script per compilare ed eseguire l'intera suite di test Java.
+
+#### Esecuzione rapida (`tesi&descardes/`)
 ```bash
 cd "tesi&descardes"
 ./run.sh
 ```
 
-Lo script si occupa di:
-1. Pulire i file dei risultati precedenti (`test_results_*.txt`).
-2. Compilare i sorgenti Java in `bin/`.
-3. Eseguire `it.univr.tesi.Main`.
-4. Stampare a schermo i report suddivisi per proprietà e dominio di benchmark.
+---
+
+### 3. `contorno/` — Materiale Bibliografico
+Paper accademici di riferimento (*PLDI16 - Cartesian Hoare Logic for Verifying k-Safety Properties*, *ICSE24*, *Hyperproperties*), grafici ed esempi di supporto.
+
+---
+
+## Requisiti
+- **GHC / Cabal** (testato con GHC 9.10.3, Cabal 3.12.1.0)
+- **Z3** (`/usr/bin/z3`, opzionale ma consigliato per la verifica SMT simbolica completa)
+- **Python 3** (per il fuzzer GA e gli esempi)
+- **JDK** (per la suite Java in `tesi&descardes/`)
