@@ -3,4 +3,6 @@
 
 # Eccezioni: non ignorare queste
 !/tesi&descardes/
+!/tesi&descardes con while/
+!/README.md
 !/.gitignore
